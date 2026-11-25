@@ -19,17 +19,22 @@
 
 ## 2. Как течёт работа
 
-**Шаг раз в секунду.** `server/CulinaryService.onPlayerTick` → `step`: ядро `core/Metabolism` (переваривание
-желудка, расход энергии и воды, нутриенты, вес и жир) → стадии голода и жажды → `server/BodyEffects.step`
-(переполнение, последствия нехватки — `core/Conditions`) → `applyEffects` (модификаторы скорости, удара,
-выносливости) или `withoutBody` (простые эффекты, если мода тела нет) → `stageMessages` → `sync` клиенту.
+**Шаг раз в секунду (Вес 2.0, `docs/08`).** `server/CulinaryService.onPlayerTick` → `step`: тело игрока для формул
+(`body`: анкета Core, перк телосложения, сырые Сила и Телосложение через `skillBase`) и перки обмена (`perks`) →
+ядро `core/Metabolism.tick`: шкала сытости `sat` (пустеет от расхода, аппетит со стадией и уставкой жира), желудок
+`gut` → пул калорий `pool`, мёртвая зона [L, U] → вес (жир и мышцы), мышцы к цели, адаптация обмена, нутриенты за
+RP-сутки, вода → `server/BodyEffects.step` (зоны переедания по шкале, последствия нехватки — `core/Conditions`) →
+`applyEffects` («нет сил», стадии баланса, телосложение) или `withoutBody` → `stageMessages` → `sync` клиенту.
+Первое знакомство и переход старых данных — `CulinaryService.ensureInit` (`start`, `migrate`).
 
 **Съел.** `LivingEntityUseItemEvent` → `server/CulinaryEating.onUseStart / onUseTick / onUseFinish`: предмет едят
 укусами (`bite`) и пьют глотками (`server/Sips`, `sip`) → `eatPortion(игрок, данные, предмет, доля)` →
 состав порции — `server/NutritionTable` (базовые ингредиенты из датапака `nutrition` + разбор рецептов + вид мяса
-`core/MeatFood`) → `consume`: в желудок, «приелось» (`core/Boredom`), вкусы → `foodPoisoning` →
+`core/MeatFood`) → сытость порции «для всех» `CulinaryEating.satBase` (плотность, качество, свежесть) × перки едока
+`CulinaryService.satMult` → `consume`: в шкалу и желудок, «приелось» (`core/Boredom`), вкусы → `foodPoisoning` →
 `server/ExoticEffects.afterEating` (группы экзотики) → события Core `FoodEatenEvent`, `RpConsumeEvent`.
-Еда с блока (торт и т. п.) — `CulinaryEating.onRightClickBlock` → `eatFromBlock`.
+Еда с блока (торт и т. п.) — `CulinaryEating.onRightClickBlock` → `eatFromBlock`. Укусы: 1/8 шкалы, не меньше укуса
+на 250 г (`Metabolism.bites`, `CulinaryEating.bitesFor`), доля укуса 1/n.
 
 **Покормить другого.** `server/Feeding.onEntityInteract` (ПКМ едой по игроку или телу вышедшего) → таймер в
 `Feeding.onServerTick` → `CulinaryEating.feedPortion`.
@@ -41,9 +46,11 @@
 **Мясо.** туша Butchery → `server/Butchering` (разделка, добыча по навыку — `SkillYield`) → `server/Processing`
 (мясорубка, миска, колбаски; вид мяса `core/Source` идёт по всей цепочке) → блюдо. Подкраска — `client/MeatColors`.
 
-**Клиенту.** `network/SyncPacket` (свои полоски и окно «Питание»), `FoodTablePacket` (состав всей еды для
-подсказок — на входе и после `/reload`), `PortionDonePacket`, `FeedPosePacket` → `client/ClientNutrition` →
-`CulinaryHud`, `NutritionScreen` (клавиша K), `FoodTooltips`.
+**Клиенту.** `network/SyncPacket` (шкала, стадия баланса, тренд, состояние тела с сервера, мышцы, расход и съеденное
+за день), `FoodTablePacket` (состав всей еды для подсказок — на входе и после `/reload`), `PortionDonePacket`,
+`FeedPosePacket`, `PatientCardPacket` (карта пациента Диетологу после осмотра: событие Core `PatientExaminedEvent`
+→ `CulinaryPlayerEvents.onPatientExamined`) → `client/ClientNutrition` → `CulinaryHud`, `NutritionScreen`
+(клавиша K), `FoodTooltips` (Alt — «для пациента»).
 
 **Данные игрока.** `capability/NutritionData.register()` → `PlayerStore` RP Core. Правило возрождения —
 `CulinaryPlayerEvents.copyOnClone`; что слать клиенту — `CulinaryPlayerEvents.resync` (вход: таблица еды и снимок;
@@ -93,7 +100,7 @@
 
 | Что | Где хранится | Ключ | Что при смерти | Как попадает клиенту |
 |---|---|---|---|---|
-| питание игрока (`NutritionState` + отметки тела) | у игрока, `PlayerStore` RP Core | `rpculinary:nutrition` | переносится; желудок пуст, энергия не ниже половины резерва, вода не ниже 50, счётчики голода сброшены | `SyncPacket` |
+| питание игрока (`NutritionState` + отметки тела), формат `v` = 2 (Вес 2.0; старое — переход в `CulinaryService.migrate`) | у игрока, `PlayerStore` RP Core | `rpculinary:nutrition` | переносится; желудок пуст, сытость не ниже 50 %, пул не ниже нижней границы, вода не ниже 50, счётчики голода сброшены | `SyncPacket` |
 | качество, состав, вид мяса, укусы и глотки | NBT предмета | `rpculinary_bites`, `rpculinary_bites_n` и ключи `Source`, `Cooking` | — | с предметом |
 | что лежит в мешке или ящике | блок и предмет (`ContainerFill`) | таблица `containers.json` | — | — |
 
@@ -102,25 +109,28 @@
 
 ## 6. Связи
 
-- Берёт из Core: `body()` (обморок, заражение, последствия, ощущения, вес и жир при первом знакомстве),
-  `stamina()`, `skill` и `practice` («Кулинария»), `hasTrait`, `grantKnowledge`, `stressImpulse`, `sanityHit`,
-  `profile` и `taste`, `dayLengthSeconds`, `Consumables`, `Matcher`; события
-  `StaminaRestoredEvent`, `RpTimeSkipEvent`, `RpCharacterWipeEvent`; `PlayerStore`, `SettingsBinder`.
-- Даёт в Core: `NutritionProvider` (`server/CulinaryProvider`), строки осмотра (`CulinaryStatus`); шлёт
-  `FoodEatenEvent`, `RpConsumeEvent`, `RpMoodEvent`.
+- Берёт из Core (≥ 0.16): `body()` (обморок, заражение, последствия, ощущения), `stamina()`, `skill` и `practice`
+  («Кулинария»), `skillBase` (сырые Сила и Телосложение — цель мышц), `hasTrait`, `grantKnowledge`, `stressImpulse`,
+  `sanityHit`, `profile`, `bodyState`, `BodyNorms`, `taste`, `dayLengthSeconds`, `Consumables`, `Matcher`; события
+  `StaminaRestoredEvent`, `RpTimeSkipEvent`, `RpCharacterWipeEvent`, `PatientExaminedEvent`; `PlayerStore`, `SettingsBinder`.
+- Даёт в Core: `NutritionProvider` (`server/CulinaryProvider`; в том числе `energyBalance` и `muscleRealization` —
+  множитель действующих Силы и Телосложения от потери мышц), строки осмотра (`CulinaryStatus`: голод, стадия
+  баланса, мышечный потенциал); шлёт `FoodEatenEvent`, `RpConsumeEvent`, `RpMoodEvent`.
 - Соседей по семейству не импортирует и не ищет отражением (до 0.9.3 так было с Psyche, Medicine, Perks).
 - Чужие: Legendary Survival Overhaul (жажда: `integration/Lso`), Butchery, Farm & Charm, Let's Do Candlelight
   (миксины и id), Mekanism (доза облучения — отражением в его API, `ExoticEffects.Mekanism`).
 
 ## 7. Конфиги
 
-`serverconfig/rpculinary-server.toml` — 196 ключей, по одному на поле `Settings` с пометкой `@Cfg`; раздел и
-описание — из пометки. Описание в файле пишется с пробелом в начале и границы чисел −1e9…1e9 — так сложилось,
-менять нельзя (файл на сервере). Команда `/rpculinary` меняет `consumptionSpeed` на ходу через `CulinaryConfig.setDouble`.
+`serverconfig/rpculinary-server.toml` — по одному ключу на поле `Settings` с пометкой `@Cfg`; раздел и описание —
+из пометки. Вес 2.0 (24.11) заменил разделы `energy`, `hunger`, `weight`, `overfill` и добавил `satiety`,
+`body_effects` (таблица — `docs/08` §12). Описание в файле пишется с пробелом в начале и границы чисел −1e9…1e9.
+Команды `/rpculinary speed` и `bar` меняют `consumptionSpeed` и `fullBarRpHours` на ходу через `CulinaryConfig.setDouble`.
 
 ## 8. Сеть
 
-`network/Net`. Клиенту: `SyncPacket`, `FoodTablePacket`, `PortionDonePacket`, `FeedPosePacket`. На сервер:
+`network/Net` (протокол 6). Клиенту: `SyncPacket`, `FoodTablePacket`, `PortionDonePacket`, `FeedPosePacket`,
+`PatientCardPacket`. На сервер:
 `CookbookPacket` (переписать рецепт в личную книгу) — сервер сам проверяет книгу в руках и рецепт.
 
 ## 9. Ловушки
@@ -136,20 +146,28 @@
   (паразиты, поганка) считаются от них.
 - **Встроенный пак `FoodPack` всегда выше остальных** (`PackRepositoryMixin`): правки рецептов чужих модов идут туда.
 - Капельница (питание через мод тела) переживает смерть — известная находка, не исправлена.
+- **Масса блюда.** Плотность еды (сытость на калорию) считается по граммам из `weights.json`; готовых блюд там нет —
+  у супов и похлёбок по названию порция `soup_portion_g` (500 г), у остального без записи плотность не учитывается.
+- **Слова телосложения на клиенте** — только по состоянию из `SyncPacket` (гистерезис на сервере), не считать заново.
 
 ## 10. Тесты
 
-`python ../_family/family.py verify --tests "RP Culinary"` — 26 игровых тестов: `CulinaryGameTests` (еда из руки
-и с блока, вода, замок сытости, API для соседей), `CulinaryEdgeTests` + `NbtCoverage` (каждое поле в сохранении,
-смерть, возврат из Края, перезаход, связи через Core). Модульные (`gradlew.bat test`): `MetabolismTest`,
-`CookingTest` — числа обмена веществ; при правке `core/` должны проходить без изменения ожиданий.
+`python ../_family/family.py verify --tests "RP Culinary"` — игровые тесты: `CulinaryGameTests` (еда из руки
+и с блока, вода, замок сытости, укусы, API для соседей, сохранение и переход старых данных), `CulinaryEdgeTests` +
+`NbtCoverage` (каждое поле в сохранении, смерть, возврат из Края, перезаход, связи через Core). Модульные
+(`gradlew.bat test`): `MetabolismTest` — числа спецификации Веса 2.0 и модели `docs/08_weight_v2_sim.py` (набор,
+потеря, аппетит с уставкой, мышцы и уровень, Дистрофичка, `setBody`, прокрутка, укусы, истощение), `CookingTest`.
+При правке `core/` сначала модель, потом ожидания.
 
 ## 11. Документы в docs/
 
 | Файл | Состояние |
 |---|---|
 | `MAP.md`, `INDEX.md`, `test_findings.md` | действуют |
-| `01_design.md` | действует как общий дизайн (§3 обмен веществ, §6 кулинария); частности уточнены решениями ниже |
+| `01_design.md` | действует как общий дизайн (§6 кулинария); §3 обмен веществ и вес **заменены** Весом 2.0 (`08`) |
+| `06_weight_review_2026-11-22.md`, `07_pz_nutrition_source_2026-11-22.md` | основа Веса 2.0: разбор проблем и анализ PZ |
+| `08_weight_v2_spec_2026-11-24.md`, `08_weight_v2_sim.py` | **действующая спецификация обмена веществ, веса и сытости** (ред. 4, принята 24.11, сделана в 1.0.0); модель для подбора чисел |
+| `09_weight_v2_plan_2026-11-24.md` | план работ Веса 2.0 по запросам (Core, Culinary, Perks, Medicine, интерфейс, проверка, игра) |
 | `groups_2026-10-29.md`, `drinks_2026-10-26.md`, `ingredients_2026-10-28.md`, `butchery_carcasses_2026-10-28.md` | действуют: справочники состава и решений Алекса |
 | `02_plan_rework_2026-10-29.md`, `03_audit_and_plan_2026-10-29.md` | история: план переделки, выполнен |
 | `04_recipes_visibility_2026-11-02.md` | действует: поваренные книги |

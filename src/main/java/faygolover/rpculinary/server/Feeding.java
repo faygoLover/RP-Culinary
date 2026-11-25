@@ -158,17 +158,15 @@ public final class Feeding {
         Settings s = Settings.get();
         boolean drink = held.getUseAnimation() == UseAnim.DRINK;
         int n, left;
-        double kcal = 0;
         if (drink) {
             n = Sips.total(held);
             left = Sips.left(held);
         } else {
             n = held.hasTag() && held.getTag().contains(CulinaryService.BITES_N) ? held.getTag().getInt(CulinaryService.BITES_N) : CulinaryEating.bitesFor(feeder, held, s);
             left = held.hasTag() && held.getTag().contains(CulinaryService.BITES) ? held.getTag().getInt(CulinaryService.BITES) : n;
-            kcal = CulinaryEating.dishKcal(feeder, held, s);
         }
-        boolean more = n > 1 && left > 1 && (drink || kcal > 0);
-        double fraction = n <= 1 ? 1 : drink ? 1.0 / n : kcal <= 0 ? 1 : more ? s.biteKcal / kcal : Math.max(0.05, 1 - (n - 1) * s.biteKcal / kcal);
+        boolean more = n > 1 && left > 1;
+        double fraction = n <= 1 ? 1 : 1.0 / n;
         ItemStack used = held.copyWithCount(1);
         if (more) {
             ItemStack piece = held.getCount() > 1 ? held.split(1) : held;

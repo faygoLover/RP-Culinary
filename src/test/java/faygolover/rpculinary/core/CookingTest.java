@@ -87,10 +87,10 @@ class CookingTest {
         assertTrue(Cooking.apply(f, Cooking.BURNT, s).kcal() < f.kcal());
         assertTrue(Cooking.apply(f, Cooking.MASTERPIECE, s).vitamins() > f.vitamins());
         NutritionState a = new NutritionState(), b = new NutritionState();
-        a.init(s, 70, 20);
-        b.init(s, 70, 20);
-        Metabolism.eat(a, f, 0, s, 1);
-        Metabolism.eat(b, f, 0, s, Cooking.monotonyWeight(Cooking.EXCELLENT));
+        a.resetFood(s);
+        b.resetFood(s);
+        Metabolism.eat(a, f, 10, new Boredom.Meal(0, -1, "", 1, false, false), s);
+        Metabolism.eat(b, f, 10, new Boredom.Meal(0, -1, "", Cooking.monotonyWeight(Cooking.EXCELLENT), false, false), s);
         assertTrue(b.monotony[0] < a.monotony[0], "вкусное приедается медленнее");
     }
 }

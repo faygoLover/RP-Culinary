@@ -10,11 +10,11 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 import java.util.Optional;
 
-/** Сеть мода: состояние питания игроку и таблица состава еды для подсказок. */
+/** Сеть мода: состояние питания игроку, таблица состава еды для подсказок, карта пациента Диетологу. */
 public final class Net {
     private Net() {}
 
-    private static final String PROTOCOL = "5";
+    private static final String PROTOCOL = "6";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(RpCulinary.MODID, "main"),
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -29,6 +29,8 @@ public final class Net {
         CHANNEL.registerMessage(id++, FeedPosePacket.class, FeedPosePacket::encode, FeedPosePacket::decode, FeedPosePacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, PortionDonePacket.class, PortionDonePacket::encode, PortionDonePacket::decode, PortionDonePacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, PatientCardPacket.class, PatientCardPacket::encode, PatientCardPacket::decode, PatientCardPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 

@@ -46,52 +46,186 @@ public final class Settings {
     public double consumptionSpeed = 1;
     /** Сутки RP в часах от RP Core (сервер ставит каждый тик); 0 — неизвестно. Не настройка. */
     public double liveDayHours = 0;
-    @Cfg(section = "general", doc = "Ускорение изменения веса: 1 — как в жизни (1 кг жира ≈ 7700 ккал), 3 — втрое быстрее.")
-    public double weightChangeSpeed = 1;
 
-    // ------------------------------------------------------------------ энергия
-    @Cfg(section = "energy", doc = "Запас энергии при полной сытости (100 %), ккал.")
-    public double reserveKcal = 2000;
-    @Cfg(section = "energy", doc = "Желудок: сколько ккал влезает за раз.")
-    public double stomachKcal = 1500;
-    @Cfg(section = "energy", doc = "За сколько часов игры переваривается полный желудок.")
-    public double stomachEmptyHours = 1.5;
-    @Cfg(section = "energy", doc = "Сытость нового игрока, 0–1.")
-    public double startSatiety = 0.8;
+    // ------------------------------------------------------------------ сытость S (Вес 2.0, docs/08 §3)
+    @Cfg(section = "satiety", doc = "За сколько RP-часов пустеет шкала сытости на покое (24 / это = сколько раз за сутки). Это ритм еды, не баланс: калории те же. Команда: /rpculinary bar <часов>.")
+    public double fullBarRpHours = 30;
+    @Cfg(section = "satiety", doc = "Эталонный расход, ккал за RP-сутки: шкала и подсказки «+N % сытости» считаются от него.")
+    public double krefKcal = 2000;
+    @Cfg(section = "satiety", doc = "Плотность еды (ккал на грамм): сытость × (эталон / плотность)^степень, в пределах мин…макс. Суп и овощи сытнее на калорию, масло и шоколад — наоборот.")
+    public double satDensityRef = 1.2;
+    @Cfg(section = "satiety", doc = "Плотность еды (ккал на грамм): сытость × (эталон / плотность)^степень, в пределах мин…макс. Суп и овощи сытнее на калорию, масло и шоколад — наоборот.")
+    public double satDensityExp = 0.5;
+    @Cfg(section = "satiety", doc = "Плотность еды (ккал на грамм): сытость × (эталон / плотность)^степень, в пределах мин…макс. Суп и овощи сытнее на калорию, масло и шоколад — наоборот.")
+    public double satMMin = 0.45;
+    @Cfg(section = "satiety", doc = "Плотность еды (ккал на грамм): сытость × (эталон / плотность)^степень, в пределах мин…макс. Суп и овощи сытнее на калорию, масло и шоколад — наоборот.")
+    public double satMMax = 2.0;
+    @Cfg(section = "satiety", doc = "Белок сытнее: × (1 + это · (доля белка в калориях − 0,2)), не меньше 1.")
+    public double satProteinBonus = 0.5;
+    @Cfg(section = "satiety", doc = "Сытость нового персонажа, %.")
+    public double startSatiety = 70;
+    @Cfg(section = "satiety", doc = "Во сне шкала пустеет медленнее: множитель.")
+    public double sleepHunger = 0.3;
+    @Cfg(section = "satiety", doc = "Выше 100 % шкала пустеет во столько раз быстрее (переевший быстрее приходит в норму).")
+    public double over100Drain = 1.5;
+    @Cfg(section = "satiety", doc = "Аппетит при недоборе (×(1 + это·глубина)) и при избытке (×(1 − это·глубина)).")
+    public double appetiteDeficit = 0.25;
+    @Cfg(section = "satiety", doc = "Аппетит при недоборе (×(1 + это·глубина)) и при избытке (×(1 − это·глубина)).")
+    public double appetiteSurplus = 0.15;
+    @Cfg(section = "satiety", doc = "Уставка жира: аппетит × (1 − это · (жир% − уставка%)) в пределах мин…макс. Тело держит своё телосложение, если есть «по аппетиту».")
+    public double appetiteFatK = 0.05;
+    @Cfg(section = "satiety", doc = "Уставка жира: аппетит × (1 − это · (жир% − уставка%)) в пределах мин…макс. Тело держит своё телосложение, если есть «по аппетиту».")
+    public double appetiteFatMin = 0.7;
+    @Cfg(section = "satiety", doc = "Уставка жира: аппетит × (1 − это · (жир% − уставка%)) в пределах мин…макс. Тело держит своё телосложение, если есть «по аппетиту».")
+    public double appetiteFatMax = 1.4;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatBurnt = 0.85;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatOvercooked = 0.6;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatCharcoal = 0.3;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatUndercooked = 0.9;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatExcellent = 1.1;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatMasterpiece = 1.2;
+    @Cfg(section = "satiety", doc = "Сытость порции по качеству готовки и свежести: подгорело, пережарено, уголь, недожарено, отлично, шедевр, испорченное.")
+    public double qualitySatSpoiled = 0.5;
+    @Cfg(section = "satiety", doc = "Тяжесть в животе с такой сытости, %.")
+    public double heavyS = 110;
+    @Cfg(section = "satiety", doc = "Тошнота выше такой сытости, %; у Слабого и Железного желудка — свои.")
+    public double nauseaS = 140;
+    @Cfg(section = "satiety", doc = "Боль в животе выше такой сытости, %; у Слабого и Железного желудка — свои.")
+    public double painS = 170;
+    @Cfg(section = "satiety", doc = "Рвота с такой сытости, % (сытость → 100, желудок пустеет).")
+    public double vomitS = 200;
+    @Cfg(section = "satiety", doc = "Слабый желудок: тошнота и боль с такой сытости, %.")
+    public double weakStomachNausea = 125;
+    @Cfg(section = "satiety", doc = "Слабый желудок: тошнота и боль с такой сытости, %.")
+    public double weakStomachPain = 150;
+    @Cfg(section = "satiety", doc = "Железный желудок: тошнота и боль с такой сытости, %.")
+    public double ironStomachNausea = 170;
+    @Cfg(section = "satiety", doc = "Железный желудок: тошнота и боль с такой сытости, %.")
+    public double ironStomachPain = 190;
+    @Cfg(section = "satiety", doc = "Укус при сытости 100–140 % естся во столько раз дольше.")
+    public double eatSlowOver100 = 2;
+    @Cfg(section = "satiety", doc = "Укус при сытости выше 140 % естся во столько раз дольше.")
+    public double eatSlowOver140 = 3;
+
+    // ------------------------------------------------------------------ расход и пул калорий (docs/08 §2, §4, §5)
     @Cfg(section = "energy", doc = "Обычная активность (ходьба, работа руками) — множитель к обмену веществ в покое.")
     public double activityFactor = 1.3;
     @Cfg(section = "energy", doc = "Сон — множитель расхода.")
     public double sleepFactor = 0.9;
     @Cfg(section = "energy", doc = "Холод (LSO) — множитель расхода.")
     public double coldFactor = 1.15;
+    @Cfg(section = "energy", doc = "Обмен веществ в покое: основа + за кг сухой массы + за кг жира, ккал за RP-сутки.")
+    public double bmrBase = 300;
+    @Cfg(section = "energy", doc = "Обмен веществ в покое: основа + за кг сухой массы + за кг жира, ккал за RP-сутки.")
+    public double bmrLeanPerKg = 21.6;
+    @Cfg(section = "energy", doc = "Обмен веществ в покое: основа + за кг сухой массы + за кг жира, ккал за RP-сутки.")
+    public double bmrFatPerKg = 4.5;
     @Cfg(section = "energy", doc = "RP Stamina: ккал на каждые 100 ВОССТАНОВЛЕННОЙ выносливости (калории уходят на отдых после нагрузки; минута бега ≈ 960).")
     public double kcalPer100Stamina = 5;
     @Cfg(section = "energy", doc = "Без RP Stamina: ккал за минуту бега.")
     public double sprintKcalPerMinute = 50;
-    @Cfg(section = "energy", doc = "Сколько ккал в килограмме жира.")
+    @Cfg(section = "energy", doc = "Нагрузка тяжёлого стоит больше: × (вес / 70)^это.")
+    public double moveWeightExp = 0.7;
+    @Cfg(section = "energy", doc = "Адаптация обмена: при недоборе обмен × (1 − это·глубина), при избытке × (1 + это·глубина); инерция в RP-сутках.")
+    public double adaptDeficit = 0.12;
+    @Cfg(section = "energy", doc = "Адаптация обмена: при недоборе обмен × (1 − это·глубина), при избытке × (1 + это·глубина); инерция в RP-сутках.")
+    public double adaptSurplus = 0.06;
+    @Cfg(section = "energy", doc = "Адаптация обмена: при недоборе обмен × (1 − это·глубина), при избытке × (1 + это·глубина); инерция в RP-сутках.")
+    public double adaptTauRpDays = 2;
+    @Cfg(section = "energy", doc = "Желудок переваривается за столько RP-часов (калории доходят до пула с задержкой).")
+    public double stomachEmptyRpHours = 4;
+    @Cfg(section = "energy", doc = "Пул калорий: нижняя и верхняя граница (запасаться впрок и копить долг без дна нельзя).")
+    public double poolMin = -2000;
+    @Cfg(section = "energy", doc = "Пул калорий: нижняя и верхняя граница (запасаться впрок и копить долг без дна нельзя).")
+    public double poolMax = 3000;
+    @Cfg(section = "energy", doc = "Мёртвая зона пула на идеальном весе: верх, низ (ккал). Между ними вес стоит.")
+    public double deadHigh0 = 900;
+    @Cfg(section = "energy", doc = "Мёртвая зона пула на идеальном весе: верх, низ (ккал). Между ними вес стоит.")
+    public double deadLow0 = -500;
+    @Cfg(section = "energy", doc = "Верх мёртвой зоны не ниже, ккал.")
+    public double deadHighMin = 200;
+    @Cfg(section = "energy", doc = "Мёртвая зона: верх + это за кг сверх идеального веса; низ + за кг ниже «тонкого» веса и + за кг сверх идеального.")
+    public double kUp = 60;
+    @Cfg(section = "energy", doc = "Мёртвая зона: верх + это за кг сверх идеального веса; низ + за кг ниже «тонкого» веса и + за кг сверх идеального.")
+    public double kLowUnder = 100;
+    @Cfg(section = "energy", doc = "Мёртвая зона: верх + это за кг сверх идеального веса; низ + за кг ниже «тонкого» веса и + за кг сверх идеального.")
+    public double kLowOver = 30;
+    @Cfg(section = "energy", doc = "Скорость ухода пула за мёртвую зону в вес, доля в RP-сутки: набор, потеря.")
+    public double etaGain = 1.5;
+    @Cfg(section = "energy", doc = "Скорость ухода пула за мёртвую зону в вес, доля в RP-сутки: набор, потеря.")
+    public double etaLoss = 1.0;
+    @Cfg(section = "energy", doc = "Истощение: пул ниже этой доли нижней границы (−2000 · 0,75 = −1500).")
+    public double exhaustionPoolShare = 0.75;
+
+    // ------------------------------------------------------------------ вес и тело (docs/08 §5, §7, §9)
+    @Cfg(section = "weight", doc = "Один множитель скорости веса: набор и потеря жира и мышц. 2,5 = 3080 ккал на кг жира и 720 на кг мышц.")
+    public double weightSpeed = 2.5;
+    @Cfg(section = "weight", doc = "Сколько ккал в килограмме жира.")
     public double kcalPerKgFat = 7700;
-    @Cfg(section = "energy", doc = "Сколько ккал даёт килограмм мышц, когда жира почти не осталось.")
+    @Cfg(section = "weight", doc = "Сколько ккал в килограмме мышц.")
     public double kcalPerKgLean = 1800;
-    @Cfg(section = "energy", doc = "Ниже этой доли жира (%) голодающий теряет мышцы.")
-    public double minFatPercent = 5;
-    @Cfg(section = "energy", doc = "Ниже этой доли жира (%) голодающий теряет мышцы.")
-    public double defaultWeightKg = 70;
-    @Cfg(section = "energy", doc = "Ниже этой доли жира (%) голодающий теряет мышцы.")
-    public double defaultFatPercent = 20;
-    @Cfg(section = "energy", doc = "Не легче, кг.")
-    public double minWeightKg = 35;
-    @Cfg(section = "energy", doc = "Жира не больше, %.")
+    @Cfg(section = "weight", doc = "ИМТ: идеальный, «тонкий» (граница мёртвой зоны), не ниже.")
+    public double idealBmi = 22;
+    @Cfg(section = "weight", doc = "ИМТ: идеальный, «тонкий» (граница мёртвой зоны), не ниже.")
+    public double thinBmi = 19;
+    @Cfg(section = "weight", doc = "ИМТ: идеальный, «тонкий» (граница мёртвой зоны), не ниже.")
+    public double minBmi = 12.5;
+    @Cfg(section = "weight", doc = "Жира не больше, %.")
     public double maxFatPercent = 60;
-    @Cfg(section = "energy", doc = "Еда, чей состав неизвестен: ккал за единицу ванильной сытости.")
+    @Cfg(section = "weight", doc = "Жира не меньше: такая доля нижней нормы пола и возраста (М 4,8 %, Ж 12 %).")
+    public double essFatShare = 0.6;
+    @Cfg(section = "weight", doc = "Потолок потери мышц, доля сухой массы за RP-сутки.")
+    public double leanLossCapPerRpDay = 0.006;
+    @Cfg(section = "weight", doc = "Стартовый жир, %: мужчина, женщина, пол не указан.")
+    public double startFatMale = 15;
+    @Cfg(section = "weight", doc = "Стартовый жир, %: мужчина, женщина, пол не указан.")
+    public double startFatFemale = 27;
+    @Cfg(section = "weight", doc = "Стартовый жир, %: мужчина, женщина, пол не указан.")
+    public double startFatNone = 21;
+    @Cfg(section = "weight", doc = "Сухая масса на квадрат роста (кг/м²) при Силе и Телосложении 3: мужчина, женщина, пол не указан.")
+    public double refLmiMale = 18.5;
+    @Cfg(section = "weight", doc = "Сухая масса на квадрат роста (кг/м²) при Силе и Телосложении 3: мужчина, женщина, пол не указан.")
+    public double refLmiFemale = 15.5;
+    @Cfg(section = "weight", doc = "Сухая масса на квадрат роста (кг/м²) при Силе и Телосложении 3: мужчина, женщина, пол не указан.")
+    public double refLmiNone = 17;
+    @Cfg(section = "weight", doc = "Мышцы: за уровень Силы и за уровень Телосложения сверх 3, кг на м² роста.")
+    public double kLeanStrength = 0.15;
+    @Cfg(section = "weight", doc = "Мышцы: за уровень Силы и за уровень Телосложения сверх 3, кг на м² роста.")
+    public double kLeanFitness = 0.08;
+    @Cfg(section = "weight", doc = "Мышцы растут к цели: доля разницы за RP-сутки; тренировка ускоряет в (1 + бонус) раз.")
+    public double leanRegrowPerRpDay = 0.09;
+    @Cfg(section = "weight", doc = "Мышцы растут к цели: доля разницы за RP-сутки; тренировка ускоряет в (1 + бонус) раз.")
+    public double leanTrainBonus = 2;
+    @Cfg(section = "weight", doc = "Лишние мышцы (выше цели) уходят: доля разницы за RP-сутки.")
+    public double leanDecayPerRpDay = 0.10;
+    @Cfg(section = "weight", doc = "Мышцы не растут при недоборе глубже этого (0–1); мельче — рост × (1 − недобор / это).")
+    public double regrowMaxDeficit = 0.5;
+    @Cfg(section = "weight", doc = "Мышцы растут, только если белка в запасе не меньше.")
+    public double regrowMinProtein = 40;
+    @Cfg(section = "weight", doc = "Потеря мышц снижает действующие Силу и Телосложение: при полной потере потенциала — на такую долю (временно, до возврата мышц).")
+    public double detrainK = 0.7;
+    @Cfg(section = "weight", doc = "Полная «тренировка» — нагрузка не меньше такой доли суточного расхода.")
+    public double trainMinShare = 0.15;
+    @Cfg(section = "weight", doc = "Дистрофик: мышцы × это; стартовый жир — такая доля нижней нормы пола.")
+    public double buildDystrophic = 0.92;
+    @Cfg(section = "weight", doc = "Дистрофик: мышцы × это; стартовый жир — такая доля нижней нормы пола.")
+    public double dystrophicFatShare = 0.7;
+    @Cfg(section = "weight", doc = "Жирный: мышцы × это.")
+    public double buildObese = 1.05;
+    @Cfg(section = "weight", doc = "Анорексичка: уставка жира выше стартового на столько п.п.")
+    public double anorexiaSetShift = 5;
+    @Cfg(section = "weight", doc = "Еда, чей состав неизвестен: ккал за единицу ванильной сытости.")
     public double kcalPerFoodPoint = 90;
 
     // ------------------------------------------------------------------ голод
-    @Cfg(section = "hunger", doc = "Сытость ниже — «голоден».")
-    public double hungryBelow = 0.3;
-    @Cfg(section = "hunger", doc = "Ниже — «очень голоден», нет сил.")
-    public double veryHungryBelow = 0.1;
-    @Cfg(section = "hunger", doc = "Через сколько минут игры на нуле начинаются голодные обмороки.")
-    public double faintAfterMinutes = 120;
+    @Cfg(section = "hunger", doc = "Голодные обмороки: сытость на нуле или истощение дольше стольких RP-часов.")
+    public double faintAfterRpHours = 16;
     @Cfg(section = "hunger", doc = "Обмороки: промежуток между ними, минут игры.")
     public double faintIntervalMinMinutes = 10;
     @Cfg(section = "hunger", doc = "Обмороки: промежуток между ними, минут игры.")
@@ -136,18 +270,28 @@ public final class Settings {
     public double dehydrationFaintAfterMinutes = 30;
 
     // ------------------------------------------------------------------ аппетит
-    @Cfg(section = "appetite", doc = "Анорексия (черта rpcore:anorexic): желудок меньше во столько раз.")
-    public double anorexicStomach = 0.6;
-    @Cfg(section = "appetite", doc = "Анорексия: обмен веществ выше во столько раз.")
-    public double anorexicMetabolism = 1.1;
-    @Cfg(section = "appetite", doc = "Быстрый обмен веществ (черта rpcore:fast_metabolism): расход во столько раз.")
-    public double fastMetabolism = 1.15;
-    @Cfg(section = "appetite", doc = "Склонность к полноте (черта rpcore:slow_metabolism): расход во столько раз.")
-    public double slowMetabolism = 0.85;
+    @Cfg(section = "appetite", doc = "Анорексия (черта rpcore:anorexic): обмен веществ во столько раз.")
+    public double perkAnorexiaMetab = 1.1;
+    @Cfg(section = "appetite", doc = "Быстрый обмен веществ (rpcore:fast_metabolism): расход во столько раз; верх мёртвой зоны выше на столько (набрать труднее).")
+    public double perkFastMetab = 1.1;
+    @Cfg(section = "appetite", doc = "Быстрый обмен веществ (rpcore:fast_metabolism): расход во столько раз; верх мёртвой зоны выше на столько (набрать труднее).")
+    public double perkFastDeadHigh = 400;
+    @Cfg(section = "appetite", doc = "Склонность к полноте (rpcore:slow_metabolism): расход во столько раз; верх мёртвой зоны на столько (ниже — набрать легче); набор жира во столько раз.")
+    public double perkGainMetab = 0.9;
+    @Cfg(section = "appetite", doc = "Склонность к полноте (rpcore:slow_metabolism): расход во столько раз; верх мёртвой зоны на столько (ниже — набрать легче); набор жира во столько раз.")
+    public double perkGainDeadHigh = -300;
+    @Cfg(section = "appetite", doc = "Склонность к полноте (rpcore:slow_metabolism): расход во столько раз; верх мёртвой зоны на столько (ниже — набрать легче); набор жира во столько раз.")
+    public double perkGainSpeed = 1.15;
+    @Cfg(section = "appetite", doc = "Сытость порции: Обжора, Малоежка, Анорексичка, плохой аппетит (после капельницы, сильно приелось).")
+    public double satGlutton = 0.8;
+    @Cfg(section = "appetite", doc = "Сытость порции: Обжора, Малоежка, Анорексичка, плохой аппетит (после капельницы, сильно приелось).")
+    public double satSmallEater = 1.2;
+    @Cfg(section = "appetite", doc = "Сытость порции: Обжора, Малоежка, Анорексичка, плохой аппетит (после капельницы, сильно приелось).")
+    public double satAnorexia = 1.25;
+    @Cfg(section = "appetite", doc = "Сытость порции: Обжора, Малоежка, Анорексичка, плохой аппетит (после капельницы, сильно приелось).")
+    public double satPoorAppetite = 1.5;
     @Cfg(section = "appetite", doc = "Гурман (черта rpcore:gourmet): обычная еда приедается во столько раз быстрее.")
     public double gourmetMonotony = 1.5;
-    @Cfg(section = "appetite", doc = "Плохой аппетит: желудок меньше во столько раз.")
-    public double poorAppetiteStomach = 0.7;
     @Cfg(section = "appetite", doc = "После внутривенного питания плохой аппетит столько часов игры.")
     public double ivPoorAppetiteHours = 3;
 
@@ -160,14 +304,14 @@ public final class Settings {
     public double carbsPerGram = 0.1;
     @Cfg(section = "nutrients", doc = "Запас за грамм белка, жира, углеводов и за единицу витаминов.")
     public double vitaminsPerUnit = 0.22;
-    @Cfg(section = "nutrients", doc = "Трата запаса в час игры при обычной активности (при «сутках» 6 часов; иначе пересчитывается).")
-    public double proteinDecayPerHour = 5.5;
-    @Cfg(section = "nutrients", doc = "Трата запаса в час игры при обычной активности (при «сутках» 6 часов; иначе пересчитывается).")
-    public double fatDecayPerHour = 3.3;
-    @Cfg(section = "nutrients", doc = "Трата запаса в час игры при обычной активности (при «сутках» 6 часов; иначе пересчитывается).")
-    public double carbsDecayPerHour = 6.7;
-    @Cfg(section = "nutrients", doc = "Трата запаса в час игры при обычной активности (при «сутках» 6 часов; иначе пересчитывается).")
-    public double vitaminsDecayPerHour = 2.7;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
+    public double proteinPerRpDay = 14;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
+    public double fatPerRpDay = 17;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
+    public double carbsPerRpDay = 26;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
+    public double vitaminsPerRpDay = 16;
     @Cfg(section = "nutrients", doc = "Предел запаса нутриента.")
     public double nutrientMax = 120;
     @Cfg(section = "nutrients", doc = "Запас нутриентов нового игрока.")
@@ -222,8 +366,14 @@ public final class Settings {
     public double contentStaminaRegen = 0.1;
     @Cfg(section = "portions", doc = "Еда по частям: большое блюдо (от двух шагов) естся укусами по столько ккал; остаток от 1 до 2 шагов — последним укусом. Это же — «порция» для счётчиков «приелось».")
     public double portionStepKcal = 400;
-    @Cfg(section = "portions", doc = "Укус большого блюда, ккал (решение Alex 29.10): укусов — к ближайшему числу (299 — один, 300 — два: 200 + 100), последний — остаток.")
-    public double biteKcal = 200;
+    @Cfg(section = "portions", doc = "Укус — такая доля шкалы сытости, % (от сытности еды «для всех»).")
+    public double bitePercent = 12.5;
+    @Cfg(section = "portions", doc = "Не меньше одного укуса на столько граммов (миску супа не съесть за раз).")
+    public double biteMassG = 250;
+    @Cfg(section = "portions", doc = "Суп, похлёбка, рагу, каша без веса в таблице весов: порция столько граммов (для сытости по плотности и укусов).")
+    public double soupPortionG = 500;
+    @Cfg(section = "portions", doc = "Укусов у одного предмета не больше.")
+    public double bitesMax = 16;
     @Cfg(section = "portions", doc = "Еда по частям включена.")
     public boolean bitesEnabled = true;
 
@@ -359,33 +509,31 @@ public final class Settings {
     @Cfg(section = "butchery", doc = "Туши в инвентаре: максимальное замедление, доля скорости (0 — без замедления).")
     public double carcassSlowMax = 0.8;
 
-    // ------------------------------------------------------------------ вес плавно (решение 14.10.2026)
-    @Cfg(section = "weight", doc = "Сытость выше этой доли — часть съеденного сразу уходит в жир (толстеет).")
-    public double fatGainAbove = 0.8;
-    @Cfg(section = "weight", doc = "При полной сытости в жир уходит такая доля перевариваемого (плавно от fat_gain_above).")
-    public double fatGainShare = 0.5;
-    @Cfg(section = "weight", doc = "Сытость ниже этой доли — часть расхода тело берёт из жира (худеет); чем голоднее, тем больше, при 0 — весь.")
-    public double fatBurnBelow = 0.2;
-    @Cfg(section = "weight", doc = "Вес выше нормы (по полу и возрасту, RP Core): минус к скорости.")
-    public double overweightSpeedPenalty = 0.03;
-    @Cfg(section = "weight", doc = "Ожирение: минус к скорости.")
-    public double obeseSpeedPenalty = 0.07;
+    // ------------------------------------------------------------------ стадии баланса и телосложение (docs/08 §6, §8.2)
+    @Cfg(section = "body_effects", doc = "Недобор: скорость −это·глубина; восстановление выносливости × (1 − это·глубина); запас × (1 − это·глубина).")
+    public double stageSpeedDeficit = 0.03;
+    @Cfg(section = "body_effects", doc = "Недобор: скорость −это·глубина; восстановление выносливости × (1 − это·глубина); запас × (1 − это·глубина).")
+    public double stageRegenDeficit = 0.15;
+    @Cfg(section = "body_effects", doc = "Недобор: скорость −это·глубина; восстановление выносливости × (1 − это·глубина); запас × (1 − это·глубина).")
+    public double stageStaminaDeficit = 0.05;
+    @Cfg(section = "body_effects", doc = "Избыток: восстановление выносливости × (1 − это·глубина).")
+    public double stageRegenSurplus = 0.05;
+    @Cfg(section = "body_effects", doc = "Телосложение: скорость −это за полный «высокий жир», за «низкий жир», за слабые мышцы.")
+    public double bodySpeedFatHigh = 0.05;
+    @Cfg(section = "body_effects", doc = "Телосложение: скорость −это за полный «высокий жир», за «низкий жир», за слабые мышцы.")
+    public double bodySpeedFatLow = 0.02;
+    @Cfg(section = "body_effects", doc = "Телосложение: скорость −это за полный «высокий жир», за «низкий жир», за слабые мышцы.")
+    public double bodySpeedMuscleLow = 0.03;
+    @Cfg(section = "body_effects", doc = "Телосложение: запас выносливости × (1 + это · отклонение мышц от нормы, −1…1).")
+    public double bodyStaminaMuscle = 0.10;
+    @Cfg(section = "body_effects", doc = "Телосложение: восстановление выносливости × (1 − это · высокий жир) · (1 − это · низкий жир).")
+    public double bodyRegenFatHigh = 0.15;
+    @Cfg(section = "body_effects", doc = "Телосложение: восстановление выносливости × (1 − это · высокий жир) · (1 − это · низкий жир).")
+    public double bodyRegenFatLow = 0.25;
 
     // ------------------------------------------------------------------ еда и питьё через силу
-    @Cfg(section = "overfill", doc = "Желудок полон — еда всё равно естся, но во столько раз медленнее (и питьё, когда воды больше 100 %).")
-    public double forcedEatSlow = 2;
-    @Cfg(section = "overfill", doc = "Переполнение (доля сверх желудка): до этой — тяжесть, дальше — тошнота.")
-    public double overfillNausea = 0.3;
-    @Cfg(section = "overfill", doc = "Переполнение: дальше этой — сильная боль в животе.")
-    public double overfillPain = 0.6;
-    @Cfg(section = "overfill", doc = "Железный желудок: тошнота с такого переполнения.")
-    public double overfillNauseaIron = 0.6;
-    @Cfg(section = "overfill", doc = "Железный желудок: боль с такого переполнения.")
-    public double overfillPainIron = 0.8;
-    @Cfg(section = "overfill", doc = "Слабый желудок: тошнота с такого переполнения.")
-    public double overfillNauseaWeak = 0.15;
-    @Cfg(section = "overfill", doc = "Слабый желудок: боль с такого переполнения.")
-    public double overfillPainWeak = 0.4;
+    @Cfg(section = "overfill", doc = "Вода больше 100 % — питьё во столько раз медленнее.")
+    public double forcedDrinkSlow = 2;
     @Cfg(section = "overfill", doc = "Тошнота: шанс рвоты в минуту.")
     public double nauseaVomitPerMinute = 0.1;
     @Cfg(section = "overfill", doc = "Боль: шанс рвоты в минуту.")
@@ -394,7 +542,7 @@ public final class Settings {
     public double heavySpeedPenalty = 0.1;
     @Cfg(section = "overfill", doc = "Тяжесть: минус к восстановлению выносливости.")
     public double heavyRegenPenalty = 0.2;
-    @Cfg(section = "overfill", doc = "Второе «до предела» за сутки тела — травма желудка.")
+    @Cfg(section = "overfill", doc = "Столько рвот от переедания за сутки тела — травма желудка.")
     public double stomachInjuryAfter = 2;
     @Cfg(section = "water", doc = "Пить через силу: вода до стольких процентов.")
     public double maxWater = 150;
@@ -436,18 +584,19 @@ public final class Settings {
     public double weakStomachPoison = 1.5;
     @Cfg(section = "traits", doc = "Слабый желудок: любая еда — такой шанс отравиться.")
     public double weakStomachAnyFood = 0.05;
-    @Cfg(section = "traits", doc = "Малоежка: желудок и переваривание во столько раз (меньше и медленнее — голод позже).")
-    public double lightEaterStomach = 0.8;
-    @Cfg(section = "traits", doc = "Обжора: желудок и переваривание во столько раз.")
-    public double bigEaterStomach = 1.2;
     @Cfg(section = "traits", doc = "Мало пьёт: вода тратится во столько раз.")
     public double lowThirstWater = 0.75;
     @Cfg(section = "traits", doc = "Много пьёт: вода тратится во столько раз.")
     public double highThirstWater = 1.25;
-    @Cfg(section = "traits", doc = "Плохие зубы: шанс боли при еде (плюс доля от калорий порции на 2000 ккал).")
+    @Cfg(section = "traits", doc = "Плохие зубы: шанс боли на укус.")
     public double badTeethChance = 0.2;
 
     // ------------------------------------------------------------------ производные
+
+    /** Сколько раз за RP-сутки пустеет шкала сытости на покое (N). */
+    public double barsPerRpDay() {
+        return 24.0 / Math.max(1, fullBarRpHours);
+    }
 
     /** Во сколько раз тело живёт быстрее реального времени. */
     public double bodyTimeScale() {
@@ -460,7 +609,7 @@ public final class Settings {
         return Math.max(0.5, h);
     }
 
-    /** Нутриенты настроены на «сутки» 6 часов: при других сутках трата пересчитывается. */
+    /** Вода и «приелось» настроены на «сутки» 6 часов: при других сутках трата пересчитывается. */
     public double nutrientTimeScale() {
         return 6.0 / rpDayHours() * Math.max(0, consumptionSpeed);
     }

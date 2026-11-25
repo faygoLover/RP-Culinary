@@ -102,12 +102,18 @@ public final class NutritionData {
         return p.getCapability(CAP).resolve().orElse(null);
     }
 
+    /** Версия формата сохранения: 2 — Вес 2.0 (шкала, пул, адаптация, мышцы). Старое — формат 1 (без ключа). */
+    public static final int FORMAT = 2;
+
     public CompoundTag save() {
         NutritionState m = state;
         CompoundTag t = new CompoundTag();
+        t.putInt("v", FORMAT);
         t.putBoolean("init", m.initialized);
-        t.putDouble("energy", m.energy);
-        t.putDouble("stomach", m.stomach);
+        t.putDouble("sat", m.sat);
+        t.putDouble("pool", m.pool);
+        t.putDouble("adapt", m.adapt);
+        t.putDouble("gut_kcal", m.gut);
         t.putDouble("water", m.water);
         for (int i = 0; i < NutritionState.COUNT; i++) t.putDouble(NutritionState.NUTRIENTS[i], m.nutrients[i]);
         for (int i = 0; i < NutritionState.CATEGORIES.length; i++)
@@ -120,10 +126,18 @@ public final class NutritionData {
         t.putLong("variety_day", m.varietyDay);
         t.putInt("variety_mask", m.varietyMask);
         t.putBoolean("content_given", m.contentGiven);
-        t.putDouble("recent_kcal", m.recentKcal);
         t.putDouble("fat_kg", m.fatKg);
         t.putDouble("lean_kg", m.leanKg);
-        t.putDouble("starving", m.starvingSeconds);
+        t.putDouble("lean_offset", m.leanOffset);
+        t.putDouble("fat_set", m.fatSet);
+        t.putDouble("skill_part", m.skillPart);
+        t.putDouble("lean_base", m.baseLean);
+        t.putDouble("day_spent", m.daySpent);
+        t.putDouble("day_eaten", m.dayEaten);
+        t.putDouble("day_load", m.dayLoad);
+        t.putDouble("trend", m.trend);
+        t.putDouble("s_zero_h", m.satZeroHours);
+        t.putDouble("exhaust_h", m.exhaustHours);
         t.putDouble("dehydrated", m.dehydratedSeconds);
         t.putDouble("faint_in", m.faintCountdown);
         t.putDouble("poor_appetite", m.poorAppetiteSeconds);
@@ -166,8 +180,6 @@ public final class NutritionData {
         sweetPortions = t.getDouble("sweet_portions");
         NutritionState m = state;
         m.initialized = t.getBoolean("init");
-        m.energy = t.getDouble("energy");
-        m.stomach = t.getDouble("stomach");
         m.water = t.contains("water") ? t.getDouble("water") : 100;
         for (int i = 0; i < NutritionState.COUNT; i++)
             if (t.contains(NutritionState.NUTRIENTS[i])) m.nutrients[i] = t.getDouble(NutritionState.NUTRIENTS[i]);
@@ -179,10 +191,30 @@ public final class NutritionData {
         m.varietyDay = t.contains("variety_day") ? t.getLong("variety_day") : -1;
         m.varietyMask = t.getInt("variety_mask");
         m.contentGiven = t.getBoolean("content_given");
-        m.recentKcal = t.getDouble("recent_kcal");
         m.fatKg = t.getDouble("fat_kg");
         m.leanKg = t.getDouble("lean_kg");
-        m.starvingSeconds = t.getDouble("starving");
+        if (t.getInt("v") >= FORMAT) {
+            m.sat = t.getDouble("sat");
+            m.pool = t.getDouble("pool");
+            m.adapt = t.contains("adapt") ? t.getDouble("adapt") : 1;
+            m.gut = t.getDouble("gut_kcal");
+            m.leanOffset = t.getDouble("lean_offset");
+            m.fatSet = t.getDouble("fat_set");
+            m.skillPart = t.getDouble("skill_part");
+            m.baseLean = t.getDouble("lean_base");
+            m.daySpent = t.getDouble("day_spent");
+            m.dayEaten = t.getDouble("day_eaten");
+            m.dayLoad = t.getDouble("day_load");
+            m.trend = t.getDouble("trend");
+            m.satZeroHours = t.getDouble("s_zero_h");
+            m.exhaustHours = t.getDouble("exhaust_h");
+            m.migrate = false;
+        } else if (m.initialized) {
+            // До Веса 2.0 (формат 1): сытость была «запас + желудок» в ккал. Тело переводит сервер, когда знает рост,
+            // пол и перки ({@code CulinaryService.migrate}); прежние ключи energy и stomach читаются только здесь.
+            m.legacyKcal = t.getDouble("energy") + t.getDouble("stomach");
+            m.migrate = true;
+        }
         m.dehydratedSeconds = t.getDouble("dehydrated");
         m.faintCountdown = t.contains("faint_in") ? t.getDouble("faint_in") : -1;
         m.poorAppetiteSeconds = t.getDouble("poor_appetite");

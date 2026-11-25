@@ -96,6 +96,7 @@ public class RpCulinary {
         bus.addListener(CulinaryPlayerEvents::onStaminaRestored);
         bus.addListener(CulinaryPlayerEvents::onAttack);
         bus.addListener(CulinaryPlayerEvents::onDatapackSync);
+        bus.addListener(CulinaryPlayerEvents::onPatientExamined);
         bus.addListener(CookingService::onRightClickBlock);
         bus.addListener(CookingService::onContainerOpen);
         bus.addListener(CookingService::onContainerClose);

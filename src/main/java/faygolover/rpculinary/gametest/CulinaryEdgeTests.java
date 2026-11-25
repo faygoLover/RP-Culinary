@@ -34,7 +34,9 @@ public final class CulinaryEdgeTests {
             "ateItemTick", "clickedTick", "cookField", "cookHeat", "cookMenu", "cookUntil", "drowsyUntil",
             "edemaFaintTick", "exertionStamina", "extraKcal", "forcedNoted", "lastHungerStage", "lastRoom",
             "lastSyncHash", "lastThirstStage", "mirroredFood", "sprintTicks", "stepTicks", "sugarUntil",
-            "state.exhaustionTimer", "state.lsoWaterDebt", "state.regenTimer");
+            "state.exhaustionTimer", "state.lsoWaterDebt", "state.regenTimer",
+            // Вес 2.0: пометка перехода старых данных и старая сытость — только между чтением и первым шагом.
+            "state.legacyKcal", "state.migrate");
     /** Поля, которые пишутся только вместе с другим полем. */
     static final Set<String> SAVED_WITH_OTHER = Set.of(
             "state.condRecover[0]", "state.condRecover[last]", "state.ivCarbs", "state.ivFat", "state.ivKcal",
@@ -76,10 +78,12 @@ public final class CulinaryEdgeTests {
 
     static void mark(NutritionData d) {
         NutritionState m = d.state;
-        m.stomach = 500;
-        m.energy = 10;
+        m.gut = 500;
+        m.sat = 10;
+        m.pool = -1900;
         m.water = 5;
-        m.starvingSeconds = 30;
+        m.satZeroHours = 30;
+        m.exhaustHours = 20;
         m.dehydratedSeconds = 40;
         m.faintCountdown = 7;
         d.insectMeals = 3;
@@ -90,8 +94,8 @@ public final class CulinaryEdgeTests {
     }
 
     /**
-     * Смерть: желудок пуст, энергия не ниже половины резерва, вода не ниже 50, счётчики голода сброшены; привычки и
-     * отложенные последствия остаются.
+     * Смерть (Вес 2.0, §9): желудок пуст, сытость не ниже 50 %, пул не ниже нижней границы, вода не ниже 50, счётчики
+     * голода сброшены; привычки и отложенные последствия остаются.
      */
     @GameTest(template = T, batch = "culinary_edge_death")
     public static void deathResetsHungerKeepsHabits(GameTestHelper h) {
@@ -105,10 +109,12 @@ public final class CulinaryEdgeTests {
             NutritionData nd = NutritionData.get(n);
             if (nd == null) { h.fail("Нет данных питания после возрождения"); return; }
             NutritionState m = nd.state;
-            if (m.stomach != 0) h.fail("Желудок после смерти: " + m.stomach);
-            if (m.energy < s.reserveKcal * 0.5 - 1e-6) h.fail("Энергия после смерти: " + m.energy);
+            if (m.gut != 0) h.fail("Желудок после смерти: " + m.gut);
+            if (m.sat < 50 - 1e-6) h.fail("Сытость после смерти: " + m.sat);
+            if (m.pool < Math.min(0, s.deadLow0) - 1e-6) h.fail("Пул после смерти: " + m.pool);
             if (m.water < 50 - 1e-6) h.fail("Вода после смерти: " + m.water);
-            if (m.starvingSeconds != 0 || m.dehydratedSeconds != 0 || m.faintCountdown != -1) h.fail("Счётчики голода после смерти не сброшены");
+            if (m.satZeroHours != 0 || m.exhaustHours != 0 || m.dehydratedSeconds != 0 || m.faintCountdown != -1)
+                h.fail("Счётчики голода после смерти не сброшены");
             if (nd.insectMeals != 3 || nd.sweetPortions != 2 || nd.parasitesAt != 12345 || nd.liverPoisonAt != 23456 || nd.bodyClock != 999)
                 h.fail("Привычки или отложенные последствия после смерти потеряны");
         } finally {

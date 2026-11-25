@@ -123,10 +123,16 @@ public final class CulinaryGameTests {
         h.assertTrue(n != null, "питание зарегистрировано в RP Core");
         h.assertTrue(RpCoreAPI.nutritionHandles(RpIds.FOOD_HUNGER) && RpCoreAPI.nutritionHandles(RpIds.FOOD_WEIGHT), "голод и вес — Кулинарии");
         ServerPlayer p = player(h);
-        h.assertTrue(Math.abs(n.satiety(p) - Settings.get().startSatiety) < 1e-6, "новый игрок сыт на " + n.satiety(p));
-        h.assertTrue(Math.abs(n.weightKg(p) - 70) < 1e-6 && Math.abs(n.bodyFatPercent(p) - 20) < 1e-6, "вес 70 кг, жир 20 %");
+        Settings s = Settings.get();
+        h.assertTrue(Math.abs(n.satiety(p) - s.startSatiety / 100) < 1e-6, "новый игрок сыт на " + n.satiety(p));
+        // Старт по анкете (пол не указан, 175 см): сухая масса 17 · 1,75², жир 21 % (Вес 2.0, §9).
+        double lean = s.refLmiNone * 1.75 * 1.75;
+        h.assertTrue(Math.abs(n.weightKg(p) - lean / (1 - s.startFatNone / 100)) < 0.05 && Math.abs(n.bodyFatPercent(p) - s.startFatNone) < 0.05,
+                "старт по росту: " + n.weightKg(p) + " кг, " + n.bodyFatPercent(p) + " %");
+        h.assertTrue(Math.abs(RpCoreAPI.muscleRealization(p) - 1) < 1e-9 && RpCoreAPI.energyBalance(p) == 0, "на старте мышцы целы, баланс");
         n.setBody(p, 90, 30);
         h.assertTrue(Math.abs(n.weightKg(p) - 90) < 1e-6 && Math.abs(n.bodyFatPercent(p) - 30) < 1e-6, "ГМ выставил 90 кг, 30 %");
+        h.assertTrue(Math.abs(RpCoreAPI.muscleRealization(p) - 1) < 1e-9, "выставленные мышцы — новая норма");
         remove(h, p);
         h.succeed();
     }
@@ -151,7 +157,7 @@ public final class CulinaryGameTests {
         h.succeed();
     }
 
-    /** Съел хлеб: калории в желудок, событие соседям; полный желудок — ванильная сытость-замок 20. */
+    /** Съел хлеб: калории в желудок, сытость в шкалу, событие соседям; на пороге рвоты — ванильная сытость-замок 20. */
     @GameTest(template = T)
     public static void eatingFillsStomachAndLocks(GameTestHelper h) {
         ServerPlayer p = player(h);
@@ -162,18 +168,19 @@ public final class CulinaryGameTests {
             if (e.getEntity() == p) heard.set(heard.get() + e.kcal());
         };
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, FoodEatenEvent.class, listener);
-        double before = m.stomach;
+        double before = m.gut, satBefore = m.sat;
         finish(p, new ItemStack(Items.BREAD));
         MinecraftForge.EVENT_BUS.unregister(listener);
-        h.assertTrue(Math.abs(m.stomach - before - bread.kcal()) < 1e-6, "хлеб в желудке: " + m.stomach);
+        h.assertTrue(Math.abs(m.gut - before - bread.kcal()) < 1e-6, "хлеб в желудке: " + m.gut);
+        h.assertTrue(m.sat > satBefore, "шкала сытости выросла: " + satBefore + " → " + m.sat);
         h.assertTrue(Math.abs(heard.get() - bread.kcal()) < 1e-6, "Medicine и другие услышали «съел»: " + heard.get());
         tick(p, 1);
         h.assertTrue(p.getFoodData().getFoodLevel() == CulinaryService.FOOD_ROOM, "есть место — замок " + CulinaryService.FOOD_ROOM);
         h.assertTrue(p.getFoodData().getSaturationLevel() == 0, "насыщения нет");
-        // С 0.3.0 полный желудок не мешает есть (через силу); не лезет только «до предела» — вдвое больше объёма.
-        m.stomach = Settings.get().stomachKcal * 2;
+        // Сытость выше 100 % не мешает есть (через силу); не лезет только на пороге рвоты.
+        m.sat = Settings.get().vomitS;
         tick(p, 1);
-        h.assertTrue(p.getFoodData().getFoodLevel() == CulinaryService.FOOD_FULL, "желудок до предела — ванильная еда не лезет");
+        h.assertTrue(p.getFoodData().getFoodLevel() == CulinaryService.FOOD_FULL, "на пороге рвоты — ванильная еда не лезет");
         h.assertFalse(p.canEat(false), "есть нельзя");
         h.assertTrue(p.canEat(true), "золотое яблоко — можно");
         remove(h, p);
@@ -189,20 +196,20 @@ public final class CulinaryGameTests {
         h.setBlock(rel, Blocks.CAKE);
         BlockPos pos = h.absolutePos(rel);
         tick(p, 1);
-        double before = m.stomach;
+        double before = m.gut;
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
         MinecraftForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, pos, hit));
         h.getLevel().getBlockState(pos).use(h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
         tick(p, 1);
-        double got = m.stomach - before;
+        double got = m.gut - before;
         h.assertTrue(Math.abs(got - 2 * Settings.get().kcalPerFoodPoint) < 1e-6, "кусок торта = 2 ед. × ккал, было " + got);
         h.assertTrue(p.getFoodData().getFoodLevel() == CulinaryService.FOOD_ROOM, "замок вернулся");
         // Без клика прирост ванильной сытости (подкормка на «Мирной») — не еда.
-        double s2 = m.stomach;
+        double s2 = m.gut;
         p.getFoodData().setFoodLevel(CulinaryService.FOOD_ROOM + 3);
         NutritionData.get(p).clickedTick = -100;
         tick(p, 1);
-        h.assertTrue(m.stomach == s2, "подкормка «Мирной» не считается едой");
+        h.assertTrue(m.gut == s2, "подкормка «Мирной» не считается едой");
         remove(h, p);
         h.succeed();
     }
@@ -238,43 +245,41 @@ public final class CulinaryGameTests {
         h.succeed();
     }
 
-    /** Еда по частям: большое блюдо — укус шагом, предмет остаётся с пометкой; последний укус — ровно остаток. */
+    /** Еда по частям (§3.4): укус — 1/8 шкалы, но не меньше укуса на 250 г; предмет остаётся с пометкой. */
     @GameTest(template = T)
     public static void bigDishIsEatenInBites(GameTestHelper h) {
         ServerPlayer p = player(h);
         NutritionState m = state(p);
         Settings s = Settings.get();
         ItemStack stew = new ItemStack(Items.RABBIT_STEW);
-        // Шаг поменьше, чтобы тушёный кролик (сколько бы ни дала таблица) точно елся укусами.
-        double oldStep = s.biteKcal;
-        s.biteKcal = 100;
-        h.assertTrue(CulinaryEating.bites(299, 200) == 1 && CulinaryEating.bites(300, 200) == 2 && CulinaryEating.bites(450, 200) == 2
-                && CulinaryEating.bites(500, 200) == 3, "укусы к ближайшему: 299 — 1, 300 — 2, 450 — 2, 500 — 3");
+        h.assertTrue(Metabolism.bites(1, 100, s) == 1 && Metabolism.bites(40, 0, s) == 3 && Metabolism.bites(18, 600, s) == 3
+                && Metabolism.bites(100, 0, s) == 8 && Metabolism.bites(500, 0, s) == 16, "укусы по сытости и массе (таблица §3.4)");
         int n = CulinaryEating.bitesFor(p, stew, s);
         h.assertTrue(n >= 2, "кролик укусами: " + n);
-        double before = m.stomach;
+        double kcal = CulinaryEating.itemFood(p, stew).kcal();
+        double before = m.gut;
         p.setItemInHand(InteractionHand.MAIN_HAND, stew);
         p.startUsingItem(InteractionHand.MAIN_HAND);
         h.assertTrue(CulinaryEating.bite(p), "первый укус");
         ItemStack held = p.getMainHandItem();
         h.assertTrue(!held.isEmpty() && held.getTag() != null && held.getTag().getInt(CulinaryService.BITES) == n - 1,
                 "блюдо осталось, укусов " + (n - 1));
-        h.assertTrue(Math.abs(m.stomach - before - s.biteKcal) < 1, "в желудке укус: " + (m.stomach - before));
+        h.assertTrue(Math.abs(m.gut - before - kcal / n) < 1, "в желудке укус 1/" + n + ": " + (m.gut - before));
         p.stopUsingItem();
-        s.biteKcal = oldStep;
         remove(h, p);
         h.succeed();
     }
 
-    /** Голод не убивает: голодающий с ванильной сытостью-замком не получает голодного урона. */
+    /** Голод не убивает: истощённый с ванильной сытостью-замком не получает голодного урона, сил нет. */
     @GameTest(template = T)
     public static void starvationDoesNotKill(GameTestHelper h) {
         ServerPlayer p = player(h);
         NutritionState m = state(p);
-        m.energy = 0;
-        m.stomach = 0;
+        m.sat = 0;
+        m.gut = 0;
+        m.pool = Settings.get().poolMin;
         tick(p, 400);
-        h.assertTrue(Metabolism.hungerStage(m, Settings.get()) == 3, "голодает");
+        h.assertTrue(Metabolism.hungerStage(m, Settings.get()) == 3, "истощение");
         h.assertTrue(p.getFoodData().getFoodLevel() >= CulinaryService.FOOD_ROOM, "ванильная сытость не ниже замка");
         h.assertTrue(p.getHealth() == p.getMaxHealth(), "голодного урона нет");
         h.assertTrue(p.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(
@@ -289,13 +294,28 @@ public final class CulinaryGameTests {
         ServerPlayer p = player(h);
         NutritionData d = NutritionData.get(p);
         NutritionState m = d.state;
-        m.setBody(85, 28, Settings.get());
+        Metabolism.setBody(m, CulinaryService.body(p, Settings.get()), 85, 28, Settings.get());
         m.nutrients[NutritionState.VITAMINS] = 7;
         m.water = 33;
+        m.sat = 64;
+        m.pool = -321;
+        m.adapt = 0.93;
+        m.gut = 150;
         NutritionData copy = new NutritionData();
         copy.load(d.save());
-        h.assertTrue(Math.abs(copy.state.weightKg() - 85) < 1e-6 && Math.abs(copy.state.fatPercent() - 28) < 1e-6, "вес и жир сохраняются");
-        h.assertTrue(copy.state.nutrients[NutritionState.VITAMINS] == 7 && copy.state.water == 33, "нутриенты и вода сохраняются");
+        NutritionState c = copy.state;
+        h.assertTrue(Math.abs(c.weightKg() - 85) < 1e-6 && Math.abs(c.fatPercent() - 28) < 1e-6, "вес и жир сохраняются");
+        h.assertTrue(c.nutrients[NutritionState.VITAMINS] == 7 && c.water == 33, "нутриенты и вода сохраняются");
+        h.assertTrue(c.sat == 64 && c.pool == -321 && c.adapt == 0.93 && c.gut == 150 && c.leanOffset == m.leanOffset && c.fatSet == 28
+                && c.baseLean == m.baseLean && c.skillPart == m.skillPart && !c.migrate, "шкала, пул, адаптация, желудок, нормы тела сохраняются");
+        // Старое сохранение (до Веса 2.0): без версии — помечается к переходу, сытость из «запас + желудок».
+        CompoundTag old = d.save();
+        old.remove("v");
+        old.putDouble("energy", 1000);
+        old.putDouble("stomach", 500);
+        NutritionData legacy = new NutritionData();
+        legacy.load(old);
+        h.assertTrue(legacy.state.migrate && legacy.state.legacyKcal == 1500, "старое сохранение ждёт перехода");
         remove(h, p);
         h.succeed();
     }
@@ -320,10 +340,10 @@ public final class CulinaryGameTests {
         q.putInt(CookingService.Q, Cooking.BURNT);
         burnt.getOrCreateTag().put(CookingService.TAG, q);
         NutritionState m = state(p);
-        double before = m.stomach;
+        double before = m.gut;
         finish(p, burnt);
         double kcal = NutritionTable.get(h.getLevel().getServer(), Items.COOKED_BEEF).kcal();
-        h.assertTrue(Math.abs(m.stomach - before - kcal * 0.85) < 1e-6, "подгорело — 85 % калорий, было " + (m.stomach - before));
+        h.assertTrue(Math.abs(m.gut - before - kcal * 0.85) < 1e-6, "подгорело — 85 % калорий, было " + (m.gut - before));
         // Удачное блюдо не травит, даже если раньше считалось «сырым».
         ItemStack good = new ItemStack(Items.COOKED_BEEF);
         CookingService.put(good, Cooking.GOOD, 0);
@@ -677,15 +697,15 @@ public final class CulinaryGameTests {
     public static void feedingGivesPortionToOther(GameTestHelper h) {
         ServerPlayer feeder = player(h), eater = player(h);
         NutritionState m = state(eater);
-        double feederBefore = state(feeder).stomach, before = m.stomach;
+        double feederBefore = state(feeder).gut, before = m.gut;
         feeder.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.RABBIT_STEW));
         var click = new PlayerInteractEvent.EntityInteract(feeder, InteractionHand.MAIN_HAND, eater);
         MinecraftForge.EVENT_BUS.post(click);
         h.assertTrue(click.isCanceled(), "ПКМ едой по человеку — кормление, а не своя еда");
-        h.runAfterDelay(20, () -> h.assertTrue(m.stomach == before, "за секунду ещё не съел"));
+        h.runAfterDelay(20, () -> h.assertTrue(m.gut == before, "за секунду ещё не съел"));
         h.runAfterDelay(70, () -> {
-            h.assertTrue(m.stomach > before, "порция в желудке того, кого кормили: " + (m.stomach - before));
-            h.assertTrue(state(feeder).stomach <= feederBefore, "сам кормящий не ел");
+            h.assertTrue(m.gut > before, "порция в желудке того, кого кормили: " + (m.gut - before));
+            h.assertTrue(state(feeder).gut <= feederBefore, "сам кормящий не ел");
             h.assertTrue(!feeder.getMainHandItem().is(Items.AIR), "в руке надкусанное блюдо или миска");
             remove(h, feeder);
             remove(h, eater);

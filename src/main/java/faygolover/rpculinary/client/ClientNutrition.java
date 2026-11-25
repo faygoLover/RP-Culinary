@@ -65,9 +65,38 @@ public final class ClientNutrition {
     public static void clear() {
         known = false;
         self = null;
+        patient = null;
         FOODS.clear();
         CATEGORIES.clear();
         DRINKS.clear();
+    }
+
+    /** Карта пациента Диетолога (§3.5): последний осмотренный, когда пришла (мс). */
+    private static faygolover.rpculinary.network.PatientCardPacket patient;
+    private static long patientAt;
+    private static final long PATIENT_MS = 10 * 60 * 1000;
+    private static final double PATIENT_RANGE = 8;
+
+    public static void setPatient(faygolover.rpculinary.network.PatientCardPacket p) {
+        patient = p;
+        patientAt = System.currentTimeMillis();
+    }
+
+    /** Карта пациента, пока она жива: 10 минут и пациент рядом (не дальше 8 блоков); иначе null и карта сброшена. */
+    public static faygolover.rpculinary.network.PatientCardPacket patient() {
+        var me = Minecraft.getInstance().player;
+        if (patient == null || me == null) return null;
+        var other = me.level().getPlayerByUUID(patient.patient());
+        if (System.currentTimeMillis() - patientAt > PATIENT_MS || other == null || other.distanceTo(me) > PATIENT_RANGE) {
+            patient = null;
+            return null;
+        }
+        return patient;
+    }
+
+    /** Это свой игрок и о нём уже пришёл снимок (чужих данных клиент не знает). */
+    public static boolean own(net.minecraft.world.entity.player.Player p) {
+        return known && p == Minecraft.getInstance().player;
     }
 
     public static boolean hunger() {
@@ -81,11 +110,14 @@ public final class ClientNutrition {
         return cat != null && cat >= 0 && (self.fedUpMask() & (1 << cat)) != 0;
     }
 
-    /** Ест (или пьёт) через силу: желудок полон / воды уже больше 100 % — медленнее. */
-    public static boolean forced(boolean drink) {
-        if (!known) return false;
-        if (drink) return self.thirstMode() == 1 && self.hydration() >= 1f;
-        return self.hunger() && !self.room();
+    /** Пьёт через силу: своей воды уже больше 100 % — медленнее. */
+    public static boolean forcedDrink() {
+        return known && self.thirstMode() == 1 && self.hydration() >= 1f;
+    }
+
+    /** Сытость, % (без мода на сервере или без голода — 0: ничего не замедляем). */
+    public static double satPercent() {
+        return known && self.hunger() ? self.satiety() * 100 : 0;
     }
 
     /** 0 — жажды нет, 1 — своя, 2 — LSO. */

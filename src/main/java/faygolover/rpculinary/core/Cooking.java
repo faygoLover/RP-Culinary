@@ -89,6 +89,23 @@ public final class Cooking {
         };
     }
 
+    /**
+     * Множитель сытости по стадии и свежести (Вес 2.0, §3.1): хороший повар делает ту же еду сытнее, неудача и порча —
+     * слабее. Подгорело → пережарено → уголь — по глубине провала.
+     */
+    public static double satQuality(int quality, boolean spoiled, Settings s) {
+        double q = switch (quality) {
+            case BURNT -> s.qualitySatBurnt;
+            case OVERCOOKED -> s.qualitySatOvercooked;
+            case CHARCOAL -> s.qualitySatCharcoal;
+            case UNDERCOOKED -> s.qualitySatUndercooked;
+            case EXCELLENT -> s.qualitySatExcellent;
+            case MASTERPIECE -> s.qualitySatMasterpiece;
+            default -> 1;
+        };
+        return spoiled ? q * s.qualitySatSpoiled : q;
+    }
+
     /** Шанс отравиться блюдом этой стадии (до множителей желудка и чистоплотности). */
     public static double poisonChance(int quality, Settings s) {
         return switch (quality) {

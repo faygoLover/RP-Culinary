@@ -3,6 +3,12 @@ package faygolover.rpculinary.server;
 import static faygolover.rpculinary.server.CulinaryService.*;
 import static faygolover.rpculinary.server.CulinaryEating.*;
 import faygolover.rpcore.api.event.StaminaRestoredEvent;
+import faygolover.rpcore.api.RpCoreAPI;
+import faygolover.rpcore.api.RpIds;
+import faygolover.rpcore.api.event.PatientExaminedEvent;
+import faygolover.rpculinary.core.Metabolism;
+import faygolover.rpculinary.core.Nutrients;
+import faygolover.rpculinary.network.PatientCardPacket;
 import faygolover.rpculinary.capability.NutritionData;
 import faygolover.rpculinary.core.NutritionState;
 import faygolover.rpculinary.core.Settings;
@@ -60,10 +66,10 @@ public final class CulinaryPlayerEvents {
         sync(sp, d, true);
     }
 
-    /** Смерть и возвращение из Края: тело то же; после смерти желудок пуст, но не на грани. */
     /**
      * Что переносится при возрождении (зовёт RP Core через {@code NutritionData.STORE}): состояние питания и отметки
-     * тела; после смерти желудок пуст, энергия не ниже половины резерва, вода не ниже 50, счётчики голода сброшены.
+     * тела — тело то же. После смерти (§9): желудок пуст, сытость не ниже 50 %, пул не ниже нижней границы мёртвой зоны
+     * (смерть не худит), вода не ниже 50, счётчики голода сброшены.
      */
     public static void copyOnClone(NutritionData from, NutritionData to, boolean wasDeath) {
         to.state.copyFrom(from.state);
@@ -75,10 +81,11 @@ public final class CulinaryPlayerEvents {
         if (wasDeath) {
             Settings s = Settings.get();
             NutritionState m = to.state;
-            m.stomach = 0;
-            m.energy = Math.max(m.energy, s.reserveKcal * 0.5);
+            m.gut = 0;
+            m.sat = Math.max(m.sat, 50);
+            m.pool = Math.max(m.pool, Math.min(0, s.deadLow0));
             m.water = Math.max(m.water, 50);
-            m.starvingSeconds = 0;
+            m.satZeroHours = m.exhaustHours = 0;
             m.dehydratedSeconds = 0;
             m.faintCountdown = -1;
         }
@@ -96,6 +103,33 @@ public final class CulinaryPlayerEvents {
         }
         NutritionData d = NutritionData.get(sp);
         if (d != null) sync(sp, d, true);
+    }
+
+    /**
+     * Медик осмотрел игрока (RP Medicine шлёт событие RP Core): Диетологу — карта пациента для подсказок у еды «для него»
+     * (§3.5). Без пула, границ и скорости.
+     */
+    public static void onPatientExamined(PatientExaminedEvent e) {
+        ServerPlayer medic = e.examiner();
+        if (!(e.patient() instanceof ServerPlayer target) || target == medic || !RpCoreAPI.hasTrait(medic, RpIds.DIETITIAN)) return;
+        NutritionState m = state(target);
+        if (m == null) return;
+        Settings s = Settings.get();
+        float[] nu = new float[NutritionState.COUNT];
+        for (int i = 0; i < nu.length; i++) nu[i] = (float) m.nutrients[i];
+        double balance = s.hungerEnabled && s.weightEnabled
+                ? Metabolism.energyBalance(m, body(target, s), s, deadHighShift(target, s)) : 0;
+        Net.send(medic, new PatientCardPacket(target.getUUID(), target.getGameProfile().getName(), (float) Metabolism.satiety(m, s), nu,
+                (float) balance, (float) m.daySpent, (float) satMult(target, m, s), satReason(target, m, s)));
+    }
+
+    /** Почему порция этому едоку сытнее или слабее: ключ перевода первой причины или пусто. */
+    public static String satReason(ServerPlayer p, NutritionState m, Settings s) {
+        if (RpCoreAPI.hasTrait(p, RpIds.BIG_EATER)) return "rpculinary.tooltip.reason_glutton";
+        if (RpCoreAPI.hasTrait(p, RpIds.LIGHT_EATER)) return "rpculinary.tooltip.reason_small_eater";
+        if (anorexic(p)) return "rpculinary.tooltip.reason_anorexia";
+        if (Nutrients.poorAppetite(m, s)) return "rpculinary.tooltip.reason_poor_appetite";
+        return "";
     }
 
     public static void onDatapackSync(OnDatapackSyncEvent e) {

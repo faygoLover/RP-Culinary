@@ -1,38 +1,53 @@
 package faygolover.rpculinary.client;
 
+import faygolover.rpcore.api.BodyNorms;
+import faygolover.rpcore.api.BodyProfile;
+import faygolover.rpcore.api.RpCoreAPI;
+import faygolover.rpcore.api.RpIds;
 import faygolover.rpculinary.RpCulinary;
 import faygolover.rpculinary.core.NutritionState;
+import faygolover.rpculinary.core.Settings;
 import faygolover.rpculinary.network.SyncPacket;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.util.FormattedCharSequence;
+import java.util.Locale;
 
 /**
- * Окно «Питание» (клавиша K): что человек чувствует — голод, жажда, каждый нутриент словами (нехватка, на грани,
- * норма, многовато, избыток), что приелось, телосложение. Без цифр; цифры — у Диетолога и в анализе крови.
- * Высота по содержимому, все строки переносятся по ширине окна.
+ * Окно «Питание» (клавиша K, Вес 2.0 — docs/08 §3.5, §11): что человек чувствует — сытость, жажда, стадия баланса
+ * полоской и словом, тренд веса, нутриенты словами, телосложение, «Сила снижена на …». Без цифр; Диетолог видит
+ * сытость в процентах, запас и дневную норму нутриентов, расход и съеденное за день, мышечный потенциал. Границ пула,
+ * скорости и адаптации обмена не видит никто. Высота по содержимому, строки переносятся по ширине окна.
  */
 public class NutritionScreen extends Screen {
     private static final int MAX_W = 330;
     private static final int PAD = 10;
     private static final int ICON = 22;
-    /** Пороги, как на сервере по умолчанию (для слов, не для механики). */
-    private static final float LOW = 20, HIGH = 100, BAL_MIN = 35, BAL_MAX = 85;
-    /** Сытость: с этой доли — «почти наелся», выше OVERFED — «переел». */
-    static final float ALMOST_FULL = 0.9f, OVERFED = 1.2f;
+    private static final int BAR_W = 60;
     private static final String[] ICONS = {"protein", "fats_and_oil", "dietary_fiber", "vitamin"};
     private static final ChatFormatting[] ZONE_COLOR = {ChatFormatting.RED, ChatFormatting.GOLD, ChatFormatting.GREEN,
             ChatFormatting.GOLD, ChatFormatting.RED};
+    /** Класс мышц по LMI / норме: слабые, норма, сильные, атлет (§8.1). */
+    private static final String[] MUSCLE = {"weak", "normal", "strong", "athlete"};
 
-    /** Строка окна: значок (или null), текст, отступ после. */
-    private record Row(String icon, Component text, int gapAfter) {}
+    /** Строка окна: значок (или null), текст, отступ после, полоска стадии −1…1 (NaN — без полоски). */
+    private record Row(String icon, Component text, int gapAfter, float bar) {
+        Row(String icon, Component text, int gapAfter) {
+            this(icon, text, gapAfter, Float.NaN);
+        }
+
+        Row gap(int g) {
+            return new Row(icon, text, g, bar);
+        }
+    }
 
     public NutritionScreen() {
         super(Component.translatable("rpculinary.screen.title"));
@@ -42,36 +57,58 @@ public class NutritionScreen extends Screen {
         return Component.translatable("rpculinary.screen." + key, args);
     }
 
+    private static void lastGap(List<Row> out, int g) {
+        if (!out.isEmpty()) out.set(out.size() - 1, out.get(out.size() - 1).gap(g));
+    }
+
     private List<Row> rows(SyncPacket p) {
         List<Row> out = new ArrayList<>();
         if (p == null) {
             out.add(new Row(null, tr("unknown").withStyle(ChatFormatting.GRAY), 0));
             return out;
         }
+        boolean dietitian = FoodTooltips.dietitian();
         if (p.hunger()) {
-            String key = p.satiety() > OVERFED ? "overfed" : !p.room() ? "full"
-                    : p.satiety() >= ALMOST_FULL ? "almost_full" : "hunger_" + p.hungerStage();
-            ChatFormatting c = p.satiety() > OVERFED || p.hungerStage() >= 2 ? ChatFormatting.RED
+            float sat = p.satiety();
+            String key = sat > 1.4f ? "overfed" : sat >= 1f ? "full" : sat >= 0.9f ? "almost_full" : "hunger_" + p.hungerStage();
+            ChatFormatting c = sat > 1.4f || p.hungerStage() >= 2 ? ChatFormatting.RED
                     : key.equals("almost_full") || key.equals("full") ? ChatFormatting.GOLD : ChatFormatting.WHITE;
-            out.add(new Row(null, tr(key).withStyle(c), 3));
+            MutableComponent line = tr(key).withStyle(c);
+            if (dietitian) line.append(Component.literal(" (" + Math.round(sat * 100) + "%)").withStyle(ChatFormatting.LIGHT_PURPLE));
+            out.add(new Row(null, line, 3));
         }
         if (p.thirstMode() != 0)
             out.add(new Row(null, tr("thirst_" + p.thirstStage()).withStyle(p.thirstStage() >= 2 ? ChatFormatting.RED : ChatFormatting.AQUA), 3));
         if (p.poorAppetite()) out.add(new Row(null, tr("poor_appetite").withStyle(ChatFormatting.GOLD), 3));
-        if (!out.isEmpty()) out.set(out.size() - 1, new Row(out.get(out.size() - 1).icon(), out.get(out.size() - 1).text(), 8));
+        if (p.hunger() && p.weightOn()) {
+            float b = p.balance();
+            String stage = b <= -0.6f ? "deficit_strong" : b < 0 ? "deficit" : b == 0 ? "balance" : b < 0.6f ? "surplus_small" : "surplus";
+            ChatFormatting c = b <= -0.6f ? ChatFormatting.RED : b != 0 ? ChatFormatting.GOLD : ChatFormatting.GREEN;
+            out.add(new Row(null, tr("stage", tr("stage_" + stage).withStyle(c),
+                    tr("trend_" + (p.trend() > 0 ? "up" : p.trend() < 0 ? "down" : "flat"))).withStyle(ChatFormatting.GRAY), 3, b));
+        }
+        lastGap(out, 8);
         if (p.nutrientsOn() && p.nutrients().length >= NutritionState.COUNT) {
+            Settings s = Settings.get();
             float[] n = p.nutrients();
             boolean bal = true;
+            double[] perDay = {s.proteinPerRpDay, s.fatPerRpDay, s.carbsPerRpDay, s.vitaminsPerRpDay};
+            double[] perGram = {s.proteinPerGram, s.fatPerGram, s.carbsPerGram, s.vitaminsPerUnit};
             for (int i = 0; i < NutritionState.COUNT; i++) {
-                int z = NutritionState.zone(n[i], LOW, BAL_MIN, BAL_MAX, HIGH);
+                int z = NutritionState.zone(n[i], s.nutrientLow, s.balancedMin, s.balancedMax, s.nutrientHigh);
                 if (z != 2) bal = false;
                 String id = NutritionState.NUTRIENTS[i];
                 MutableComponent line = tr("label_" + id).withStyle(ChatFormatting.GRAY).append(": ")
                         .append(tr("n_" + id + "_" + NutritionState.ZONES[z]).withStyle(ZONE_COLOR[z]));
-                out.add(new Row(ICONS[i], line, 5));
+                out.add(new Row(ICONS[i], line, dietitian ? 1 : 5));
+                if (dietitian) {
+                    long need = Math.round(perDay[i] * Math.max(1, p.daySpent()) / s.krefKcal / perGram[i]);
+                    out.add(new Row(null, tr("dietitian_norm_" + (i == NutritionState.VITAMINS ? "units" : "grams"), Math.round(n[i]),
+                            Math.round(s.balancedMin), Math.round(s.balancedMax), need).withStyle(ChatFormatting.LIGHT_PURPLE), 5));
+                }
             }
             if (bal) out.add(new Row(null, tr("balanced").withStyle(ChatFormatting.GREEN), 5));
-            out.set(out.size() - 1, new Row(out.get(out.size() - 1).icon(), out.get(out.size() - 1).text(), 8));
+            lastGap(out, 8);
         }
         if (p.fedUpMask() != 0) {
             MutableComponent list = Component.empty();
@@ -85,21 +122,54 @@ public class NutritionScreen extends Screen {
             out.add(new Row(null, tr("fed_up", list).withStyle(ChatFormatting.GOLD), 3));
         }
         out.add(new Row(null, build(p).copy().withStyle(ChatFormatting.GRAY), 3));
-        // Диетолог знает цифры: свои запасы, сытость, воду, съеденное.
-        if (FoodTooltips.dietitian() && p.nutrients().length >= NutritionState.COUNT) {
-            float[] n = p.nutrients();
-            out.add(new Row(null, tr("dietitian_numbers", Math.round(p.satiety() * 100), Math.round(p.hydration() * 100), Math.round(n[0]),
-                    Math.round(n[1]), Math.round(n[2]), Math.round(n[3]), Math.round(p.recentKcal())).withStyle(ChatFormatting.LIGHT_PURPLE), 3));
-        }
-        out.add(new Row(null, tr("lab_hint").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), 0));
+        muscleRows(out, p, dietitian);
+        if (dietitian && p.hunger())
+            out.add(new Row(null, tr("dietitian_day", Math.round(p.daySpent() / 10) * 10, Math.round(p.dayEaten() / 10) * 10)
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), 3));
+        lastGap(out, 0);
         return out;
     }
 
-    /** Телосложение словами (по доле жира), вес — примерно. */
+    /** «Сила снижена на 3,6 из-за потери мышц» (всем, §7.2); мышечный потенциал в процентах — Диетологу. */
+    private static void muscleRows(List<Row> out, SyncPacket p, boolean dietitian) {
+        if (!p.weightOn()) return;
+        var me = Minecraft.getInstance().player;
+        float loss = 1 - p.muscleFactor();
+        if (me != null && loss > 0) {
+            for (ResourceLocation id : new ResourceLocation[]{RpIds.STRENGTH, RpIds.FITNESS}) {
+                var base = RpCoreAPI.skillBase(me, id);
+                if (base.isEmpty()) continue;
+                double drop = base.getAsInt() * loss;
+                if (drop < 0.05) continue;
+                out.add(new Row(null, tr("muscle_loss_" + id.getPath(), String.format(Locale.ROOT, "%.1f", drop).replace('.', ','))
+                        .withStyle(ChatFormatting.GOLD), 3));
+            }
+        }
+        if (dietitian) out.add(new Row(null, tr("dietitian_muscle", Math.round(p.muscle() * 100)).withStyle(ChatFormatting.LIGHT_PURPLE), 3));
+    }
+
+    /** Телосложение словами: класс жира (состояние тела с сервера) × класс мышц (§8.1); вес — примерно. */
     private static Component build(SyncPacket p) {
-        float fat = p.fatPercent();
-        String word = fat >= 32 ? "obese" : fat >= 25 ? "overweight" : fat < 6 ? "exhausted" : fat < 12 ? "thin" : "normal";
-        return tr("build", tr("build_" + word), Math.round(p.weightKg()));
+        BodyNorms.BodyState[] states = BodyNorms.BodyState.values();
+        BodyNorms.BodyState st = p.bodyState() >= 0 && p.bodyState() < states.length ? states[p.bodyState()] : BodyNorms.BodyState.NORMAL;
+        String word;
+        if (st == BodyNorms.BodyState.EXHAUSTED) {
+            word = "exhausted";
+        } else {
+            var me = Minecraft.getInstance().player;
+            BodyProfile prof = me != null ? RpCoreAPI.profile(me) : BodyProfile.DEFAULT;
+            Settings s = Settings.get();
+            double ref = switch (prof.sex()) {
+                case MALE -> s.refLmiMale;
+                case FEMALE -> s.refLmiFemale;
+                case NONE -> s.refLmiNone;
+            };
+            double h = prof.heightCm() / 100.0;
+            double lmi = p.leanKg() / (h * h) / ref;
+            int muscle = lmi >= 1.2 ? 3 : lmi >= 1.1 ? 2 : lmi < 0.9 ? 0 : 1;
+            word = st.name().toLowerCase(Locale.ROOT) + "_" + MUSCLE[muscle];
+        }
+        return tr("build", tr("body_" + word), Math.round(p.weightKg()));
     }
 
     @Override
@@ -108,11 +178,11 @@ public class NutritionScreen extends Screen {
         int w = Math.min(MAX_W, width - 2 * PAD);
         int textW = w - PAD - ICON - PAD;
         List<Row> rows = rows(ClientNutrition.self);
-        // Сначала высота: строки переносятся по ширине.
+        // Сначала высота: строки переносятся по ширине (у строки с полоской — уже на ширину полоски).
         int contentH = 0;
         List<List<FormattedCharSequence>> split = new ArrayList<>();
         for (Row r : rows) {
-            var lines = font.split(r.text(), textW);
+            var lines = font.split(r.text(), Float.isNaN(r.bar()) ? textW : textW - BAR_W - 6);
             split.add(lines);
             contentH += Math.max(r.icon() != null ? 16 : 0, lines.size() * 10) + r.gapAfter();
         }
@@ -135,9 +205,22 @@ public class NutritionScreen extends Screen {
                 g.drawString(font, line, l + PAD + ICON, ty, 0xFFFFFF, false);
                 ty += 10;
             }
+            if (!Float.isNaN(r.bar())) stageBar(g, l + w - PAD - BAR_W, y + 1, r.bar());
             y += rowH + r.gapAfter();
         }
         super.render(g, mx, my, pt);
+    }
+
+    /** Полоска стадии баланса: середина — баланс, влево — недобор, вправо — избыток. Без чисел. */
+    private static void stageBar(GuiGraphics g, int x, int y, float v) {
+        g.fill(x, y, x + BAR_W, y + 6, 0xA0000000);
+        int mid = x + BAR_W / 2;
+        int len = Math.round(Math.max(-1, Math.min(1, v)) * (BAR_W / 2 - 1));
+        int color = v <= -0.6f ? 0xFFB03020 : v < 0 ? 0xFFC07028 : v > 0 ? 0xFFC0A030 : 0xFF50A050;
+        if (len < 0) g.fill(mid + len, y + 1, mid, y + 5, color);
+        else if (len > 0) g.fill(mid, y + 1, mid + len, y + 5, color);
+        g.fill(mid, y, mid + 1, y + 6, 0xFFE0E0E0);
+        g.renderOutline(x, y, BAR_W, 6, 0xC0303030);
     }
 
     @Override

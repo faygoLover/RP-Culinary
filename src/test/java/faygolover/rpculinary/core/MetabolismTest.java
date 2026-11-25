@@ -6,211 +6,200 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Вес 2.0: числа спецификации {@code docs/08_weight_v2_spec_2026-11-24.md} (§13 и др.), посчитанные моделью
+ * {@code docs/08_weight_v2_sim.py}. Сутки RP — 3 часа, сессия — 7 часов игры, шаг — минута.
+ */
 class MetabolismTest {
-    private static NutritionState fresh(Settings s) {
+    private static final int SESSION_MIN = 7 * 60;
+
+    private static Settings settings() {
+        Settings s = new Settings();
+        s.followRpDay = false;
+        s.hoursPerRpDay = 3;
+        return s;
+    }
+
+    private static Metabolism.Body male(Settings s, double strength, double fitness) {
+        return new Metabolism.Body(1.75, s.refLmiMale, 1, 8, strength, fitness);
+    }
+
+    private static NutritionState start(Settings s, Metabolism.Body b, double fat) {
         NutritionState m = new NutritionState();
-        m.init(s, 70, 20);
+        m.resetFood(s);
+        Metabolism.startBody(m, b, fat, fat, s);
+        m.initialized = true;
         return m;
     }
 
-    private static Metabolism.Input step(double seconds) {
+    private static Metabolism.Input in(Metabolism.Body b) {
         Metabolism.Input in = new Metabolism.Input();
-        in.dt = seconds;
+        in.dt = 60;
+        in.body = b;
+        in.ownWater = false;
         in.random = new Random(1);
         return in;
     }
 
-    private static void run(NutritionState m, Settings s, double hours) {
-        for (int i = 0; i < hours * 60; i++) Metabolism.tick(m, step(60), s);
+    /** Минута: еда {@code mult} от расхода (без адаптации) прямо в желудок. */
+    private static void minute(NutritionState m, Metabolism.Body b, Settings s, double mult, double exertion) {
+        double dtd = 60 * s.bodyTimeScale() / 86400;
+        m.gut += Metabolism.bmr(m, s) * s.activityFactor * dtd * mult;
+        m.nutrients[NutritionState.PROTEIN] = 60;
+        Metabolism.Input i = in(b);
+        i.exertionKcal = exertion;
+        Metabolism.tick(m, i, s);
+    }
+
+    private static double session(NutritionState m, Metabolism.Body b, Settings s, double mult) {
+        double w0 = m.weightKg();
+        for (int k = 0; k < SESSION_MIN; k++) minute(m, b, s, mult, 0);
+        return m.weightKg() - w0;
     }
 
     @Test
-    void numbersMatchDesign() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        // 70 кг, 20 % жира: сухой вес 56 кг → ~1580 ккал в покое; с обычной активностью ~2050 за РП-сутки.
-        assertEquals(1579.6, Metabolism.basalKcalPerDay(m), 0.1);
-        double perHour = Metabolism.normalKcalPerHour(m, s);
-        assertTrue(perHour > 300 && perHour < 400, "около 340 ккал за час игры, было " + perHour);
-        // Сытость с 80 % до нуля — около пяти часов игры.
-        double hours = 0.8 * s.reserveKcal / perHour;
-        assertTrue(hours > 4 && hours < 6, "часов до голода: " + hours);
+    void startAndSpendMatchSpec() {
+        Settings s = settings();
+        NutritionState m = start(s, male(s, 3, 3), 15);
+        assertEquals(66.7, m.weightKg(), 0.05, "мужчина 175 см, 15 %");
+        assertEquals(1569, Metabolism.bmr(m, s), 1, "BMR эталона");
+        assertEquals(2040, Metabolism.bmr(m, s) * s.activityFactor, 2, "расход эталона в RP-сутки");
+        assertEquals(1, Metabolism.rho(m, male(s, 3, 3), s), 1e-9);
     }
 
     @Test
-    void eatingFillsStomachThenEnergy() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        double before = Metabolism.satiety(m, s);
-        Metabolism.eat(m, new Food(500, 50, 30, 0, 2, 0), 0, s);
-        assertEquals(500, m.stomach, 1e-9);
-        assertEquals(before + 0.25, Metabolism.satiety(m, s), 1e-9, "сытость поднимается сразу");
-        run(m, s, 1.5);
-        assertEquals(0, m.stomach, 1e-6, "за полтора часа желудок пуст");
-        assertTrue(m.nutrients[NutritionState.PROTEIN] > s.nutrientStart, "белок прибавился");
+    void fixedIntakeMatchesTable() {
+        Settings s = settings();
+        Metabolism.Body b = male(s, 3, 3);
+        double[] gain130 = new double[3], loss0 = new double[2], keep100 = new double[3];
+        NutritionState a = start(s, b, 15), c = start(s, b, 15), z = start(s, b, 15);
+        for (int i = 0; i < 3; i++) {
+            gain130[i] = session(a, b, s, 1.3);
+            keep100[i] = session(c, b, s, 1.0);
+        }
+        for (int i = 0; i < 2; i++) loss0[i] = session(z, b, s, 0);
+        assertEquals(0.43, gain130[2], 0.04, "+30 % еды: +0,43 кг за сессию");
+        assertEquals(0.01, gain130[0], 0.03, "первая сессия почти без изменений (мёртвая зона, желудок)");
+        assertEquals(-1.50, loss0[1], 0.08, "без еды: −1,5 кг за сессию");
+        for (double d : keep100) assertEquals(0, d, 0.02, "100 % — вес стоит");
+    }
+
+    /** По аппетиту: ест, когда сытость ниже 30 %, до 100 %; смешанная еда, сытость порции × {@code satMult}. */
+    private static double byAppetite(NutritionState m, Metabolism.Body b, Settings s, double satMult, int sessions) {
+        Food bite = new Food(100, 5, 3.3, 15, 1, 0);
+        double satPerBite = Metabolism.satBase(bite, 1.2, 1, s) * satMult;
+        for (int k = 0; k < sessions * SESSION_MIN; k++) {
+            if (m.sat < 30) while (m.sat < 100) Metabolism.eat(m, bite, satPerBite, new Boredom.Meal(-1, -1, "", 0, false, false), s);
+            m.nutrients[NutritionState.PROTEIN] = 60;
+            Metabolism.tick(m, in(b), s);
+        }
+        return m.weightKg();
     }
 
     @Test
-    void stomachLimitsEating() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        assertTrue(Metabolism.hasRoom(m, s, 1));
-        Metabolism.eat(m, new Food(1500, 0, 0, 375, 0, 0), -1, s);
-        assertFalse(Metabolism.hasRoom(m, s, 1), "полный желудок — больше не лезет");
-        NutritionState small = fresh(s);
-        Metabolism.eat(small, new Food(1000, 0, 0, 250, 0, 0), -1, s);
-        assertTrue(Metabolism.hasRoom(small, s, 1));
-        assertFalse(Metabolism.hasRoom(small, s, s.anorexicStomach), "анорексия: желудок меньше");
+    void setPointHoldsWeightByAppetite() {
+        Settings s = settings();
+        s.monotonyEnabled = false;
+        Metabolism.Body b = male(s, 3, 3);
+        assertEquals(66.7, byAppetite(start(s, b, 15), b, s, 1, 12), 0.4, "смешанная еда по аппетиту — вес держится");
+        double glutton = byAppetite(start(s, b, 15), b, s, s.satGlutton, 30);
+        double small = byAppetite(start(s, b, 15), b, s, s.satSmallEater, 30);
+        assertEquals(69.7, glutton, 0.8, "Обжора по аппетиту держится около 70 кг");
+        assertEquals(64.3, small, 0.8, "Малоежка по аппетиту держится около 64 кг");
     }
 
     @Test
-    void surplusGoesToFatWithSpeed() {
-        Settings s = new Settings();
-        // Ускорение задаём явно: значение по умолчанию менялось (0.9.1: 3 → 1), тест проверяет множитель, а не его.
-        s.weightChangeSpeed = 3;
-        NutritionState m = fresh(s);
-        m.energy = s.reserveKcal;
-        double fat = m.fatKg;
-        // 7700 ккал лишних — при ускорении ×3 это 3 кг жира.
-        Metabolism.gainFat(m, 7700, s);
-        assertEquals(fat + 3, m.fatKg, 1e-9);
-        s.weightEnabled = false;
-        Metabolism.gainFat(m, 7700, s);
-        assertEquals(fat + 3, m.fatKg, 1e-9, "вес выключен — не меняется");
-    }
-
-    @Test
-    void starvationBurnsFatThenMuscleButNotBelowMinimum() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        m.energy = 0;
-        double fat = m.fatKg;
-        run(m, s, 1);
-        assertEquals(3, Metabolism.hungerStage(m, s), "энергия на нуле — голодает");
-        assertTrue(m.fatKg < fat, "худеет");
-        assertEquals(56, m.leanKg, 1e-9, "пока есть жир — мышцы целы");
-        m.fatKg = 2;
+    void levelUpBringsMusclesAtOnce() {
+        Settings s = settings();
+        NutritionState m = start(s, male(s, 7, 7), 15);
         double lean = m.leanKg;
-        run(m, s, 1);
-        assertTrue(m.leanKg < lean, "жира почти нет — тают мышцы");
-        run(m, s, 2000);
-        assertTrue(m.weightKg() >= s.minWeightKg - 1e-6, "не легче минимума: " + m.weightKg());
+        Metabolism.Body up = male(s, 8, 7);
+        minute(m, up, s, 1, 0);
+        assertEquals(lean + 1.75 * 1.75 * s.kLeanStrength, m.leanKg, 0.01, "мышцы пришли вместе с уровнем");
+        assertEquals(1, Metabolism.rho(m, up, s), 1e-6, "уровень не просел");
     }
 
     @Test
-    void hungerStages() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        assertEquals(0, Metabolism.hungerStage(m, s));
-        m.energy = s.reserveKcal * 0.2;
-        assertEquals(1, Metabolism.hungerStage(m, s));
-        m.energy = s.reserveKcal * 0.05;
-        assertEquals(2, Metabolism.hungerStage(m, s));
-        m.stomach = 100;
-        m.energy = 0;
-        assertEquals(2, Metabolism.hungerStage(m, s), "в желудке ещё есть — не голодает");
-        s.hungerEnabled = false;
-        assertEquals(0, Metabolism.hungerStage(m, s));
+    void musclesReturnOnNormalFood() {
+        Settings s = settings();
+        Metabolism.Body b = male(s, 8, 8);
+        NutritionState m = start(s, b, 15);
+        for (int i = 0; i < 6; i++) session(m, b, s, 0);
+        double starved = Metabolism.rho(m, b, s);
+        assertTrue(starved < 0.5, "голодовка снизила потенциал: " + starved);
+        assertEquals(4.8, 8 * Metabolism.muscleFactor(starved, s), 0.2, "Сила 8 → 4,8 после 6 сессий голода");
+        for (int i = 0; i < 8; i++) session(m, b, s, 1.0);
+        assertEquals(6.3, 8 * Metabolism.muscleFactor(Metabolism.rho(m, b, s), s), 0.3, "еда 100 % без упражнений: Сила → 6,3 за 8 сессий");
     }
 
     @Test
-    void faintsOnlyAfterLongStarvation() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        m.energy = 0;
-        int faints = 0;
-        for (int i = 0; i < 119; i++) faints += Metabolism.tick(m, step(60), s) > 0 ? 1 : 0;
-        assertEquals(0, faints, "до двух часов — без обмороков");
-        int first = 0;
-        for (int i = 0; i < 2 && first == 0; i++) first = Metabolism.tick(m, step(60), s);
-        assertTrue(first >= s.faintMinSeconds && first <= s.faintMaxSeconds, "первый обморок: " + first);
-        int next = 0;
-        for (int i = 0; i < 9; i++) next += Metabolism.tick(m, step(60), s) > 0 ? 1 : 0;
-        assertEquals(0, next, "следующий — не раньше чем через 10 минут");
-        Metabolism.eat(m, new Food(1000, 0, 0, 250, 0, 0), -1, s);
-        Metabolism.tick(m, step(60), s);
-        assertEquals(0, m.starvingSeconds, "поел — голодание сброшено");
+    void femaleDystrophicIsUnderNotExhausted() {
+        Settings s = settings();
+        Metabolism.Body b = new Metabolism.Body(1.5, s.refLmiFemale, s.buildDystrophic, 20, 3, 3);
+        NutritionState m = start(s, b, 20 * s.dystrophicFatShare);
+        assertEquals(14, m.fatPercent(), 0.01, "жир 0,7 нижней нормы");
+        assertEquals(37.3, m.weightKg(), 0.1);
+        assertTrue(m.fatPercent() >= 10 && m.weightKg() / 2.25 >= 16, "не «истощение» (жир ≥ половины нормы, ИМТ ≥ 16)");
     }
 
     @Test
-    void waterDropsAndDrinkRestores() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        m.water = 100;
-        run(m, s, 1);
-        assertEquals(100 - s.waterLossPerHour, m.water, 0.5, "минус 15 % за час");
-        Metabolism.eat(m, new Food(0, 0, 0, 0, 0, 10), -1, s);
-        assertEquals(100 - s.waterLossPerHour + 10, m.water, 0.5);
-        Metabolism.Input lso = step(3600);
-        lso.ownWater = false;
-        double w = m.water;
-        Metabolism.tick(m, lso, s);
-        assertEquals(w, m.water, 1e-9, "с LSO своя вода не тратится");
+    void setBodyMakesNewNorm() {
+        Settings s = settings();
+        Metabolism.Body b = male(s, 3, 3);
+        NutritionState m = start(s, b, 15);
+        Metabolism.setBody(m, b, 58, 12, s);
+        assertEquals(58, m.weightKg(), 1e-9);
+        assertEquals(1, Metabolism.rho(m, b, s), 1e-9, "выставленные мышцы — новая норма");
+        assertEquals(12, m.fatSet, 1e-9, "уставка — новый жир");
+        double w = m.weightKg();
+        for (int i = 0; i < 2; i++) session(m, b, s, 1.0);
+        assertEquals(w, m.weightKg(), 0.05, "мышцы не тают к формуле");
     }
 
     @Test
-    void exertionBurnsMore() {
-        Settings s = new Settings();
-        NutritionState a = fresh(s), b = fresh(s);
-        Metabolism.Input calm = step(60);
-        Metabolism.Input run = step(60);
-        run.exertionKcal = 50;
-        Metabolism.tick(a, calm, s);
-        Metabolism.tick(b, run, s);
-        assertEquals(a.energy - 50, b.energy, 1e-6);
-        assertTrue(b.water < a.water, "на бегу хочется пить сильнее");
+    void advanceDoesNotChangeWeight() {
+        Settings s = settings();
+        Metabolism.Body b = male(s, 3, 3);
+        NutritionState m = start(s, b, 15);
+        m.gut = 3000;
+        m.sat = 120;
+        double w = m.weightKg();
+        Metabolism.Input base = in(b);
+        base.floor = 0.2;
+        Metabolism.advance(m, 12, base, s);
+        assertEquals(w, m.weightKg(), 1e-9, "прокруткой не поправиться");
+        m.pool = -400;
+        m.sat = 50;
+        Metabolism.advance(m, 12, base, s);
+        assertEquals(w, m.weightKg(), 1e-9, "и не похудеть");
+        assertTrue(m.sat >= 20 - 1e-9, "шкала не ниже порога прокрутки");
     }
 
     @Test
-    void monotonyAndPoorAppetite() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        Food fish = new Food(200, 30, 5, 0, 1, 0);
-        int fish0 = NutritionState.category("fish");
-        boolean fed = false;
-        for (int i = 0; i < 6; i++) fed = Metabolism.eat(m, fish, fish0, s);
-        assertTrue(fed, "шестая рыба подряд — приелась");
-        assertFalse(Nutrients.poorAppetite(m, s));
-        Metabolism.eat(m, fish, fish0, s);
-        Metabolism.eat(m, fish, fish0, s);
-        assertTrue(Nutrients.poorAppetite(m, s), "сильно приелось — плохой аппетит");
+    void satietyAndBitesFollowTable() {
+        Settings s = settings();
+        Food mixed = new Food(1000, 50, 33, 150, 5, 0);
+        assertEquals(40, Metabolism.satBase(mixed, 1.2, 1, s), 0.01, "1000 ккал смешанной еды — 40 % шкалы");
+        assertEquals(3, Metabolism.bites(40, 0, s));
+        assertEquals(1, Metabolism.bites(18, 250, s), "буханка 250 г — один укус");
+        assertEquals(3, Metabolism.bites(18, 600, s), "суп 600 г — три укуса по массе");
+        assertEquals(8, Metabolism.bites(100, 0, s), "полная шкала — 8 укусов");
+        assertEquals(2.0, Metabolism.densityMult(0.25, s), 1e-9, "суп сытнее, не больше ×2");
+        assertEquals(0.45, Metabolism.densityMult(9, s), 1e-9, "масло — не меньше ×0,45");
+        assertEquals(0.6, Cooking.satQuality(Cooking.OVERCOOKED, false, s), 1e-9);
+        assertEquals(0.5 * 0.85, Cooking.satQuality(Cooking.BURNT, true, s), 1e-9, "подгорело и испорчено");
     }
 
     @Test
-    void intravenousFeedingIsSlowAndSpoilsAppetite() {
-        Settings s = new Settings();
-        NutritionState m = fresh(s);
-        m.energy = 0;
-        Metabolism.feedIntravenous(m, new Food(1000, 20, 0, 200, 30, 0), 1800, s);
-        assertEquals(0, Metabolism.satiety(m, s), 1e-9, "сразу не поднимает");
-        assertTrue(Nutrients.poorAppetite(m, s));
-        run(m, s, 0.5);
-        assertTrue(m.energy > 600, "за полчаса влилось, энергия " + m.energy);
-        assertEquals(0, m.ivSeconds, 1e-9);
-        run(m, s, s.ivPoorAppetiteHours);
-        assertFalse(Nutrients.poorAppetite(m, s), "аппетит вернулся");
-    }
-
-    @Test
-    void advanceMatchesTicks() {
-        Settings s = new Settings();
-        NutritionState a = fresh(s), b = fresh(s);
-        Metabolism.advance(a, 2, new Metabolism.Input(), s);
-        run(b, s, 2);
-        assertEquals(b.energy, a.energy, 1e-6);
-        assertEquals(b.water, a.water, 1e-6);
-    }
-
-    @Test
-    void rpDayLengthScalesHunger() {
-        Settings six = new Settings();
-        Settings twelve = new Settings();
-        twelve.hoursPerRpDay = 12;
-        NutritionState a = fresh(six), b = fresh(twelve);
-        run(a, six, 1);
-        run(b, twelve, 1);
-        double spentA = six.reserveKcal * six.startSatiety - a.energy;
-        double spentB = twelve.reserveKcal * twelve.startSatiety - b.energy;
-        assertEquals(spentA / 2, spentB, 1e-6, "сутки вдвое длиннее — тратится вдвое медленнее");
+    void exhaustionIsOnlyDeepDeficit() {
+        Settings s = settings();
+        NutritionState m = start(s, male(s, 3, 3), 15);
+        m.sat = 0;
+        m.pool = -600;
+        assertEquals(2, Metabolism.hungerStage(m, s), "пропущенный обед — «нет сил», а не истощение");
+        m.pool = -1600;
+        assertEquals(3, Metabolism.hungerStage(m, s), "истощение — только при пуле ниже −1500");
+        m.sat = 80;
+        assertEquals(3, Metabolism.hungerStage(m, s), "на одних огурцах: сыт, но истощён");
     }
 }

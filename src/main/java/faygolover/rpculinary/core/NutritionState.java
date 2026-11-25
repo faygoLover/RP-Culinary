@@ -3,7 +3,11 @@ package faygolover.rpculinary.core;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 
-/** Питание одного игрока. Чистые данные: сохраняет их {@code NutritionData}, считает {@link Metabolism}. */
+/**
+ * Питание одного игрока (Вес 2.0, docs/08). Чистые данные: сохраняет их {@code NutritionData}, считает {@link Metabolism}.
+ * Сытость {@link #sat} — объём (шкала, %), пул {@link #pool} — калории; вес меняется, только когда пул вышел из
+ * мёртвой зоны.
+ */
 public final class NutritionState {
     public static final int PROTEIN = 0, FAT = 1, CARBS = 2, VITAMINS = 3, COUNT = 4;
     public static final String[] NUTRIENTS = {"protein", "fat", "carbs", "vitamins"};
@@ -38,13 +42,17 @@ public final class NutritionState {
         return -1;
     }
 
-    /** Первое знакомство: числа ещё не выставлены (вес возьмём у мода тела, если он есть). */
+    /** Первое знакомство: тело ещё не выставлено (старт по росту, полу и перкам — на сервере). */
     public boolean initialized;
 
-    /** Запас энергии, ккал (0 — голодает). */
-    public double energy;
-    /** Съедено, но ещё не переварено, ккал. */
-    public double stomach;
+    /** Шкала сытости, %: 0 — пусто, 100 — сыт, выше — переел (§3). */
+    public double sat;
+    /** Пул калорий, ккал (§4): вес меняется, только когда он вне мёртвой зоны. */
+    public double pool;
+    /** Адаптация обмена, около 1 (§2.2). */
+    public double adapt = 1;
+    /** Желудок: съедено, но ещё не дошло до пула, ккал. */
+    public double gut;
     /** Вода, % (0–100; выпитое через силу — до {@code maxWater}). */
     public double water = 100;
     /** Сколько процентов воды LSO уже потрачено по времени, но ещё не снято (LSO хранит воду целыми делениями). Не сохраняется. */
@@ -59,15 +67,26 @@ public final class NutritionState {
     public long varietyDay = -1;
     public int varietyMask;
     public boolean contentGiven;
-    /** Съедено за последние часы, ккал (для подсказок Диетолога). */
-    public double recentKcal;
 
-    /** Тело: жир и всё остальное («сухой» вес: мышцы, кости, вода). */
+    /** Тело: жир и сухая масса (мышцы, кости, вода). */
     public double fatKg;
     public double leanKg;
+    /** Личный сдвиг цели мышц (ГМ, медкарта, переход со старых данных), кг (§9). */
+    public double leanOffset;
+    /** Уставка жира, % (§3.2.1). */
+    public double fatSet;
+    /** Учтённая часть цели мышц от навыков, кг: её рост сразу даёт мышцы (§7.1). */
+    public double skillPart;
+    /** Учтённая основа цели мышц (рост, пол, перк телосложения), кг: её смена сдвигает {@link #leanOffset}, а не мышцы. */
+    public double baseLean;
 
-    /** Сколько секунд игры подряд энергия на нуле / вода на нуле. */
-    public double starvingSeconds;
+    /** Скользящие суммы за RP-сутки (затухание e^−t): расход, съедено, нагрузка, ккал. */
+    public double daySpent, dayEaten, dayLoad;
+    /** Сглаженное изменение веса, кг за RP-сутки (слова тренда в окне K). */
+    public double trend;
+    /** RP-часов подряд: сытость на нуле; тело в истощении. */
+    public double satZeroHours, exhaustHours;
+    /** Сколько секунд игры подряд вода на нуле. */
     public double dehydratedSeconds;
     /** До следующего обморока, секунд (−1 — не назначен). */
     public double faintCountdown = -1;
@@ -80,11 +99,16 @@ public final class NutritionState {
     public final double[] condProgress = new double[Conditions.COUNT];
     public final double[] condRecover = new double[Conditions.COUNT];
     public final boolean[] condActive = new boolean[Conditions.COUNT];
-    /** Сколько раз за сутки тела впихивал «до предела» и сколько секунд ещё считаются эти сутки. */
+    /** Сколько раз за сутки тела рвало от переедания и сколько секунд ещё считаются эти сутки. */
     public int overfillLimitHits;
     public double overfillWindowSeconds;
-    /** Особенность веса, уже применённая к стартовому телу (emaciated, overweight, obese; пусто — нет). */
+    /** Особенность веса, уже применённая к телу (emaciated, overweight, obese; пусто — нет). */
     public String appliedBodyTrait = "";
+
+    /** Старые данные (до Веса 2.0) ждут перехода: нужен игрок (рост, пол, перки) — делает сервер. Не сохраняется. */
+    public boolean migrate;
+    /** Старая сытость для перехода: запас + желудок, ккал. Не сохраняется. */
+    public double legacyKcal;
 
     /** Счётчики «раз в N секунд» без мода тела (восстановление и истощение). */
     public double regenTimer;
@@ -99,31 +123,28 @@ public final class NutritionState {
         return w > 0 ? fatKg / w * 100 : 0;
     }
 
-    /** Выставить вес и долю жира (ГМ, первое знакомство). */
-    public void setBody(double weightKg, double fatPercent, Settings s) {
-        double w = Math.max(s.minWeightKg, weightKg);
-        double f = Math.max(0, Math.min(s.maxFatPercent, fatPercent));
-        fatKg = w * f / 100;
-        leanKg = w - fatKg;
-    }
-
-    /** Новый игрок: сытость, вода и нутриенты из настроек, обычное телосложение. */
-    public void init(Settings s, double weightKg, double fatPercent) {
-        energy = Math.min(1, s.startSatiety) * s.reserveKcal;
-        stomach = 0;
+    /** Новый игрок: сытость, вода, нутриенты из настроек; тело выставляет {@link Metabolism#startBody}. */
+    public void resetFood(Settings s) {
+        sat = s.startSatiety;
+        pool = 0;
+        adapt = 1;
+        gut = 0;
         water = s.startWater;
         Arrays.fill(nutrients, s.nutrientStart);
         Arrays.fill(monotony, 0);
         Arrays.fill(methodMono, 0);
         dishMono.clear();
-        setBody(Double.isNaN(weightKg) ? s.defaultWeightKg : weightKg, Double.isNaN(fatPercent) ? s.defaultFatPercent : fatPercent, s);
-        initialized = true;
+        daySpent = dayEaten = dayLoad = trend = 0;
+        satZeroHours = exhaustHours = dehydratedSeconds = 0;
+        faintCountdown = -1;
     }
 
     public void copyFrom(NutritionState o) {
         initialized = o.initialized;
-        energy = o.energy;
-        stomach = o.stomach;
+        sat = o.sat;
+        pool = o.pool;
+        adapt = o.adapt;
+        gut = o.gut;
         water = o.water;
         System.arraycopy(o.nutrients, 0, nutrients, 0, COUNT);
         System.arraycopy(o.monotony, 0, monotony, 0, monotony.length);
@@ -133,10 +154,18 @@ public final class NutritionState {
         varietyDay = o.varietyDay;
         varietyMask = o.varietyMask;
         contentGiven = o.contentGiven;
-        recentKcal = o.recentKcal;
         fatKg = o.fatKg;
         leanKg = o.leanKg;
-        starvingSeconds = o.starvingSeconds;
+        leanOffset = o.leanOffset;
+        fatSet = o.fatSet;
+        skillPart = o.skillPart;
+        baseLean = o.baseLean;
+        daySpent = o.daySpent;
+        dayEaten = o.dayEaten;
+        dayLoad = o.dayLoad;
+        trend = o.trend;
+        satZeroHours = o.satZeroHours;
+        exhaustHours = o.exhaustHours;
         dehydratedSeconds = o.dehydratedSeconds;
         faintCountdown = o.faintCountdown;
         poorAppetiteSeconds = o.poorAppetiteSeconds;
@@ -152,5 +181,7 @@ public final class NutritionState {
         overfillLimitHits = o.overfillLimitHits;
         overfillWindowSeconds = o.overfillWindowSeconds;
         appliedBodyTrait = o.appliedBodyTrait;
+        migrate = o.migrate;
+        legacyKcal = o.legacyKcal;
     }
 }

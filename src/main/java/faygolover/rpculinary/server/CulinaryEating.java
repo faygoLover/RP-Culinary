@@ -84,19 +84,19 @@ public final class CulinaryEating {
             NutritionState m = state(p);
             fedUp = m != null && p instanceof ServerPlayer sp && Nutrients.fedUp(m, NutritionTable.category(sp.server, e.getItem().getItem()), s);
         }
-        // Через силу: желудок полон (или воды уже больше 100 % и это питьё) — медленнее.
+        // Через силу: сытость выше 100 % (еда) или воды уже больше 100 % (питьё) — медленнее.
         boolean drink = e.getItem().getUseAnimation() == UseAnim.DRINK;
-        boolean forced;
+        double forced;
         if (p.level().isClientSide) {
-            forced = ClientNutrition.forced(drink);
+            forced = drink ? ClientNutrition.forcedDrink() ? s.forcedDrinkSlow : 1 : eatSlow(ClientNutrition.satPercent(), s);
         } else {
             NutritionState m = state(p);
-            forced = m != null && (drink ? thirstMode((ServerPlayer) p, s) == 1 && m.water >= 100
-                    : s.hungerEnabled && !Metabolism.hasRoom(m, s, stomachMult(p, m, s)));
+            forced = m == null ? 1 : drink ? thirstMode((ServerPlayer) p, s) == 1 && m.water >= 100 ? s.forcedDrinkSlow : 1
+                    : s.hungerEnabled ? eatSlow(m.sat, s) : 1;
         }
         // «Уголь» почти несъедобен — жуётся долго (метка в NBT видна и клиенту).
         boolean charcoal = CookingService.quality(e.getItem()) == Cooking.CHARCOAL;
-        double factor = (fedUp ? s.monotonyEatSlow : 1) * (forced ? s.forcedEatSlow : 1) * (dislikedKind(p, e.getItem()) ? s.dislikedEatSlow : 1)
+        double factor = (fedUp ? s.monotonyEatSlow : 1) * forced * (dislikedKind(p, e.getItem()) ? s.dislikedEatSlow : 1)
                 * (charcoal ? s.charcoalEatSlow : 1);
         if (factor > 1 && slowTick(p.tickCount, factor) && e.getDuration() < e.getItem().getUseDuration())
             e.setDuration(e.getDuration() + 1);
@@ -147,15 +147,10 @@ public final class CulinaryEating {
     }
 
     static void ate(ServerPlayer sp, ItemStack used) {
-        double fraction = 1;
+        // Последний глоток или укус — его доля (у целого предмета — весь).
         int sips = Sips.total(used);
         int n = used.hasTag() ? used.getTag().getInt(BITES_N) : 0;
-        if (sips > 1) {
-            fraction = 1.0 / sips;
-        } else if (n > 1) {
-            double kcal = dishKcal(sp, used, Settings.get());
-            if (kcal > 0) fraction = Math.max(0.05, 1 - (n - 1) * Settings.get().biteKcal / kcal);
-        }
+        double fraction = sips > 1 ? 1.0 / sips : n > 1 ? 1.0 / n : 1;
         // Вещества, бодрость, кофеин — по доле (RP Core), и в творческом тоже.
         MinecraftForge.EVENT_BUS.post(new RpConsumeEvent(sp, used.copy(), fraction));
         if (!active(sp)) return;
@@ -189,23 +184,33 @@ public final class CulinaryEating {
         return true;
     }
 
-    /** Сколько укусов у целого блюда: к ближайшему по {@link Settings#biteKcal} (299 — 1, 300 — 2), последний — остаток. */
+    /**
+     * Сколько укусов у предмета (§3.4): 1/8 шкалы от сытности «для всех» (с качеством готовки), не меньше укуса на
+     * {@link Settings#biteMassG} граммов. Одно число для всех едоков — тот же предмет можно скормить другому.
+     */
     public static int bitesFor(ServerPlayer sp, ItemStack st, Settings s) {
-        if (!s.bitesEnabled || s.biteKcal <= 0 || st.getUseAnimation() != UseAnim.EAT) return 1;
-        return bites(dishKcal(sp, st, s), s.biteKcal);
+        if (!s.bitesEnabled || st.getUseAnimation() != UseAnim.EAT) return 1;
+        Food raw = itemFood(sp, st);
+        if (raw == null) return 1;
+        return Metabolism.bites(satBase(raw, st, CookingService.quality(st), false, s), portionGrams(st, s), s);
     }
 
-    public static int bites(double kcal, double bite) {
-        return bite <= 0 ? 1 : Math.max(1, (int) Math.round(kcal / bite));
+    /**
+     * Сытость предмета целиком «для всех», % шкалы (§3.1): калории с качеством готовки, плотность — по составу до него,
+     * сверху множитель качества и свежести. Сервер и клиент считают одинаково.
+     */
+    public static double satBase(Food raw, ItemStack st, int quality, boolean spoiled, Settings s) {
+        Food cooked = quality >= 0 ? Cooking.apply(raw, quality, s) : raw;
+        return Metabolism.satBase(cooked, Metabolism.density(raw, portionGrams(st, s)), Cooking.satQuality(quality, spoiled, s), s);
     }
 
-    /** Калории целого блюда с качеством готовки. */
-    static double dishKcal(ServerPlayer sp, ItemStack st, Settings s) {
-        Food f = itemFood(sp, st);
-        if (f == null) return 0;
-        int q = CookingService.quality(st);
-        if (q >= 0) f = Cooking.apply(f, q, s);
-        return f.kcal();
+    /**
+     * Масса предмета, г: из NBT или таблицы весов; суп и похлёбка без записи — порция {@link Settings#soupPortionG};
+     * остальное без записи — 0 (плотность не учитывается). Одинаково на сервере и клиенте.
+     */
+    public static double portionGrams(ItemStack st, Settings s) {
+        int g = Weights.grams(st);
+        return g > 0 ? g : soup(st) ? s.soupPortionG : 0;
     }
 
     /**
@@ -221,12 +226,10 @@ public final class CulinaryEating {
         int n = held.hasTag() && held.getTag().contains(BITES_N) ? held.getTag().getInt(BITES_N) : bitesFor(sp, held, s);
         int left = held.hasTag() && held.getTag().contains(BITES) ? held.getTag().getInt(BITES) : n;
         if (n <= 1 || left <= 1) return false;
-        double kcal = dishKcal(sp, held, s);
-        if (kcal <= 0) return false;
         ensureInit(sp, d);
         ItemStack piece = held.getCount() > 1 ? held.split(1) : held;
-        MinecraftForge.EVENT_BUS.post(new RpConsumeEvent(sp, piece.copy(), s.biteKcal / kcal));
-        eatPortion(sp, d, piece.copy(), s.biteKcal / kcal);
+        MinecraftForge.EVENT_BUS.post(new RpConsumeEvent(sp, piece.copy(), 1.0 / n));
+        eatPortion(sp, d, piece.copy(), 1.0 / n);
         piece.getOrCreateTag().putInt(BITES_N, n);
         piece.getTag().putInt(BITES, left - 1);
         if (piece != held && !sp.getInventory().add(piece)) sp.drop(piece, false);
@@ -255,8 +258,14 @@ public final class CulinaryEating {
         Food food = itemFood(sp, used);
         if (food == null && water == 0) return;
         if (used.isEdible()) d.ateItemTick = sp.server.getTickCount();
-        if (food == null) food = Food.ZERO;
         int quality = CookingService.quality(used);
+        double sat = 0;
+        if (food != null) {
+            boolean spoiled = (NutritionTable.exoticMask(sp.server, used) & Exotic.bit("spoiled")) != 0;
+            sat = satBase(food, used, quality, spoiled, s) * fraction * satMult(sp, d.state, s);
+        } else {
+            food = Food.ZERO;
+        }
         boolean gourmet = RpCoreAPI.hasTrait(sp, RpIds.GOURMET);
         if (quality >= 0) food = Cooking.apply(food, quality, s);
         // Гурман: хорошее радует сильнее (витамины), однообразное надоедает быстрее.
@@ -276,8 +285,8 @@ public final class CulinaryEating {
         boolean disliked = !favourite && tasteMatches(taste.disliked(), cat, method);
         var meal = new Boredom.Meal(cat, method, dishId != null ? dishId.toString() : "",
                 portions, favourite, disliked);
-        boolean wasFull = s.hungerEnabled && !Metabolism.hasRoom(d.state, s, stomachMult(sp, d.state, s));
-        consume(sp, d, food, meal, used);
+        boolean wasFull = s.hungerEnabled && d.state.sat >= 100;
+        consume(sp, d, food, sat, meal, used);
         BodyEffects.afterEating(sp, d, s, food, wasFull);
         if (food.kcal() > 0) {
             double strength = Math.min(1.5, portions);
@@ -377,7 +386,7 @@ public final class CulinaryEating {
     }
 
     /** Суп, похлёбка, рагу — по названию предмета (у модов готовки их десятки). */
-    static boolean soup(ItemStack stack) {
+    public static boolean soup(ItemStack stack) {
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         if (id == null) return false;
         String p = id.getPath();
@@ -426,20 +435,19 @@ public final class CulinaryEating {
         Food base = item != null ? NutritionTable.get(sp.server, item) : null;
         Food food = base != null ? base.withKcalScaled(kcal) : new Food(kcal, kcal * 0.08 / 4, kcal * 0.12 / 9, kcal * 0.8 / 4, 2, 0);
         int cat = item != null ? NutritionTable.category(sp.server, item) : -1;
-        consume(sp, d, food, cat, item != null ? new ItemStack(item) : ItemStack.EMPTY, 1);
+        double sat = Metabolism.satBase(food, Double.NaN, 1, s) * satMult(sp, d.state, s);
+        consume(sp, d, food, sat, new Boredom.Meal(cat, -1, "", 1, false, false), item != null ? new ItemStack(item) : ItemStack.EMPTY);
     }
 
-    /** Учесть съеденное: в желудок и нутриенты, сообщения, событие для других модов. */
-    public static void consume(ServerPlayer sp, NutritionData d, Food food, int cat, ItemStack stack, double monotonyWeight) {
-        consume(sp, d, food, new Boredom.Meal(cat, -1, "", monotonyWeight, false, false), stack);
-    }
-
-    /** То же с блюдом: вид, способ, само блюдо, вес в порциях, любимое или нелюбимое. */
-    public static void consume(ServerPlayer sp, NutritionData d, Food food, Boredom.Meal meal, ItemStack stack) {
+    /**
+     * Учесть съеденное: шкала, желудок и нутриенты, сообщения, событие для других модов. {@code sat} — сытость, которую
+     * получает этот едок (с перками), % шкалы; блюдо — вид, способ, само блюдо, вес в порциях, любимое или нелюбимое.
+     */
+    public static void consume(ServerPlayer sp, NutritionData d, Food food, double sat, Boredom.Meal meal, ItemStack stack) {
         Settings s = Settings.get();
         NutritionState m = d.state;
         var axis = Boredom.axis(m, meal, s);
-        boolean fed = Metabolism.eat(m, food, meal, s);
+        boolean fed = Metabolism.eat(m, food, sat, meal, s);
         // Ощущения, без цифр: что приелось — блюдо, вид или способ; любимое и нелюбимое.
         String key = null;
         if (fed) key = switch (axis) {
@@ -451,7 +459,7 @@ public final class CulinaryEating {
         else if (meal.favourite() && food.kcal() > 0) key = "rpculinary.taste.favourite";
         else if (meal.disliked() && food.kcal() > 0) key = "rpculinary.taste.disliked";
         if (key != null) sp.displayClientMessage(Component.translatable(key).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
-        boolean room = Metabolism.hasRoom(m, s, stomachMult(sp, m, s));
+        boolean room = !s.hungerEnabled || m.sat < 100;
         if (!room && d.lastRoom && food.kcal() > 0) {
             sp.displayClientMessage(Component.translatable("rpculinary.msg.full").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
             sp.level().playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5f,

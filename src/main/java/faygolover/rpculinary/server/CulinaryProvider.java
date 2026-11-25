@@ -3,6 +3,7 @@ package faygolover.rpculinary.server;
 import faygolover.rpcore.api.NutritionProvider;
 import faygolover.rpcore.api.RpIds;
 import faygolover.rpculinary.capability.NutritionData;
+import faygolover.rpculinary.client.ClientNutrition;
 import faygolover.rpculinary.core.Food;
 import faygolover.rpculinary.core.Metabolism;
 import faygolover.rpculinary.core.NutritionState;
@@ -81,24 +82,49 @@ public final class CulinaryProvider implements NutritionProvider {
         return m != null && Nutrients.poorAppetite(m, Settings.get());
     }
 
+    /** Вес: сервер — из состояния; клиент — свой из пакета, чужой неизвестен (NaN). */
     @Override
     public double weightKg(Player player) {
+        if (player.level().isClientSide) return ClientNutrition.own(player) ? ClientNutrition.self.weightKg() : Double.NaN;
         NutritionState m = CulinaryService.state(player);
-        return m == null ? Settings.get().defaultWeightKg : m.weightKg();
+        return m == null ? Double.NaN : m.weightKg();
     }
 
     @Override
     public double bodyFatPercent(Player player) {
+        if (player.level().isClientSide) return ClientNutrition.own(player) ? ClientNutrition.self.fatPercent() : Double.NaN;
         NutritionState m = CulinaryService.state(player);
-        return m == null ? Settings.get().defaultFatPercent : m.fatPercent();
+        return m == null ? Double.NaN : m.fatPercent();
     }
 
     @Override
     public void setBody(Player player, double weightKg, double fatPercent) {
         NutritionState m = CulinaryService.state(player);
         if (m == null) return;
-        m.setBody(Double.isNaN(weightKg) ? m.weightKg() : weightKg, Double.isNaN(fatPercent) ? m.fatPercent() : fatPercent, Settings.get());
+        Settings s = Settings.get();
+        Metabolism.setBody(m, CulinaryService.body(player, s), Double.isNaN(weightKg) ? m.weightKg() : weightKg,
+                Double.isNaN(fatPercent) ? m.fatPercent() : fatPercent, s);
         changed(player);
+    }
+
+    /** Баланс энергии −1…+1 (§5.2); клиент — свой из пакета. */
+    @Override
+    public double energyBalance(Player player) {
+        Settings s = Settings.get();
+        if (player.level().isClientSide) return ClientNutrition.own(player) ? ClientNutrition.self.balance() : 0;
+        NutritionState m = CulinaryService.state(player);
+        if (m == null || !s.hungerEnabled || !s.weightEnabled) return 0;
+        return Metabolism.energyBalance(m, CulinaryService.body(player, s), s, CulinaryService.deadHighShift(player, s));
+    }
+
+    /** Множитель действующих Силы и Телосложения от потери мышц (§7.2); клиент — свой из пакета. */
+    @Override
+    public double muscleRealization(Player player) {
+        Settings s = Settings.get();
+        if (player.level().isClientSide) return ClientNutrition.own(player) ? ClientNutrition.self.muscleFactor() : 1;
+        NutritionState m = CulinaryService.state(player);
+        if (m == null || !s.hungerEnabled || !s.weightEnabled) return 1;
+        return Metabolism.muscleFactor(Metabolism.rho(m, CulinaryService.body(player, s), s), s);
     }
 
     @Override

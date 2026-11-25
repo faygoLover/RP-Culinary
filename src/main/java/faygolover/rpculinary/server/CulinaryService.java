@@ -2,6 +2,8 @@ package faygolover.rpculinary.server;
 
 import static faygolover.rpculinary.server.CulinaryEating.*;
 import static faygolover.rpculinary.server.CulinaryPlayerEvents.*;
+import faygolover.rpcore.api.BodyNorms;
+import faygolover.rpcore.api.BodyProfile;
 import faygolover.rpcore.api.BodyProvider;
 import faygolover.rpcore.api.RpCoreAPI;
 import faygolover.rpcore.api.RpIds;
@@ -78,40 +80,135 @@ public final class CulinaryService {
         return d.state;
     }
 
+    /** Первое знакомство — стартовое тело; старые данные (до Веса 2.0) — переход. Нужен игрок: рост, пол, перки. */
     static void ensureInit(Player p, NutritionData d) {
-        if (d.state.initialized) return;
-        BodyProvider body = RpCoreAPI.body();
-        double w = body != null ? body.weightKg(p) : Double.NaN;
-        double f = body != null ? body.bodyFatPercent(p) : Double.NaN;
-        d.state.init(Settings.get(), w, f);
+        NutritionState m = d.state;
+        if (m.initialized && !m.migrate) return;
+        Settings s = Settings.get();
+        Metabolism.Body b = body(p, s);
+        if (!m.initialized) {
+            m.resetFood(s);
+            start(p, m, b, s);
+            m.initialized = true;
+        } else {
+            migrate(p, m, b, s);
+        }
+    }
+
+    /** Тело для формул: анкета RP Core (рост, пол, возраст), перк телосложения, сырые Сила и Телосложение. */
+    public static Metabolism.Body body(Player p, Settings s) {
+        BodyProfile prof = RpCoreAPI.profile(p);
+        double ref = switch (prof.sex()) {
+            case MALE -> s.refLmiMale;
+            case FEMALE -> s.refLmiFemale;
+            case NONE -> s.refLmiNone;
+        };
+        double build = RpCoreAPI.hasTrait(p, RpIds.EMACIATED) ? s.buildDystrophic : RpCoreAPI.hasTrait(p, RpIds.OBESE) ? s.buildObese : 1;
+        double low = BodyNorms.fatNorm(prof.sex(), prof.age()).low();
+        return new Metabolism.Body(prof.heightCm() / 100.0, ref, build, low, RpCoreAPI.skillBase(p, RpIds.STRENGTH).orElse(3),
+                RpCoreAPI.skillBase(p, RpIds.FITNESS).orElse(3));
+    }
+
+    /** Перк телосложения игрока: emaciated, obese, overweight или пусто. */
+    static String bodyTrait(Player p) {
+        return RpCoreAPI.hasTrait(p, RpIds.EMACIATED) ? "emaciated" : RpCoreAPI.hasTrait(p, RpIds.OBESE) ? "obese"
+                : RpCoreAPI.hasTrait(p, RpIds.OVERWEIGHT) ? "overweight" : "";
+    }
+
+    /** Стартовый жир и уставка по перку телосложения, полу и возрасту (§9): {жир, уставка}. */
+    static double[] startFat(Player p, String trait, Settings s) {
+        BodyProfile prof = RpCoreAPI.profile(p);
+        BodyNorms.FatNorm n = BodyNorms.fatNorm(prof.sex(), prof.age());
+        boolean anorexic = anorexic(p);
+        double f = switch (trait) {
+            case "emaciated" -> n.low() * s.dystrophicFatShare;
+            case "obese" -> n.obese() + 10;
+            case "overweight" -> (n.high() + n.obese()) / 2;
+            default -> anorexic ? n.low() * s.dystrophicFatShare
+                    : Metabolism.startFat(prof.sex() == BodyProfile.Sex.MALE ? 1 : prof.sex() == BodyProfile.Sex.FEMALE ? 2 : 0, s);
+        };
+        return new double[]{f, anorexic ? f + s.anorexiaSetShift : f};
+    }
+
+    /** Стартовое тело по росту, полу и перкам. */
+    static void start(Player p, NutritionState m, Metabolism.Body b, Settings s) {
+        String trait = bodyTrait(p);
+        double[] f = startFat(p, trait, s);
+        Metabolism.startBody(m, b, f[0], f[1], s);
+        m.appliedBodyTrait = trait;
+    }
+
+    /**
+     * Переход старых данных (§9): тело по умолчанию (без перка веса, 64–72 кг, жир 14–22 %) — заново по росту и полу;
+     * остальным вес и жир сохраняются, их мышцы — новая норма (Сила и Телосложение не падают). Сытость — из старого
+     * «запас + желудок».
+     */
+    static void migrate(Player p, NutritionState m, Metabolism.Body b, Settings s) {
+        double w = m.weightKg(), f = m.fatPercent();
+        boolean standard = m.appliedBodyTrait.isEmpty() && w >= 64 && w <= 72 && f >= 14 && f <= 22;
+        if (standard) {
+            start(p, m, b, s);
+        } else {
+            Metabolism.setBody(m, b, w, f, s);
+            m.fatSet = Math.max(f, Metabolism.minFat(b, s) + 2);
+        }
+        m.sat = Math.max(0, Math.min(1.5, m.legacyKcal / 2000.0)) * 100;
+        m.gut = 0;
+        m.pool = 0;
+        m.adapt = 1;
+        m.daySpent = m.dayEaten = m.dayLoad = m.trend = 0;
+        m.satZeroHours = m.exhaustHours = 0;
+        m.migrate = false;
+        m.legacyKcal = 0;
     }
 
     public static boolean anorexic(Player p) {
         return RpCoreAPI.hasTrait(p, RpIds.ANOREXIC);
     }
 
-    /** Обмен веществ от черт: анорексия, быстрый обмен, склонность к полноте. */
-    public static double metabolism(Player p, Settings s) {
-        double k = anorexic(p) ? s.anorexicMetabolism : 1;
-        if (RpCoreAPI.hasTrait(p, RpIds.FAST_METABOLISM)) k *= s.fastMetabolism;
-        if (RpCoreAPI.hasTrait(p, RpIds.SLOW_METABOLISM)) k *= s.slowMetabolism;
-        return k;
+    /** Обмен веществ, сдвиг мёртвой зоны и набор жира от перков (§2.1, §15.2). */
+    static void perks(Player p, Metabolism.Input in, Settings s) {
+        double k = anorexic(p) ? s.perkAnorexiaMetab : 1, shift = 0, gain = 1;
+        if (RpCoreAPI.hasTrait(p, RpIds.FAST_METABOLISM)) {
+            k *= s.perkFastMetab;
+            shift += s.perkFastDeadHigh;
+        }
+        if (RpCoreAPI.hasTrait(p, RpIds.SLOW_METABOLISM)) {
+            k *= s.perkGainMetab;
+            shift += s.perkGainDeadHigh;
+            gain *= s.perkGainSpeed;
+        }
+        in.metabolism = k;
+        in.deadHighShift = shift;
+        in.gainMult = gain;
     }
 
-    /** Во сколько раз желудок меньше обычного: анорексия, плохой аппетит, Малоежка, Обжора. */
-    public static double stomachMult(Player p, NutritionState m, Settings s) {
-        double k = (anorexic(p) ? s.anorexicStomach : 1) * (Nutrients.poorAppetite(m, s) ? s.poorAppetiteStomach : 1);
-        if (RpCoreAPI.hasTrait(p, RpIds.LIGHT_EATER)) k *= s.lightEaterStomach;
-        if (RpCoreAPI.hasTrait(p, RpIds.BIG_EATER)) k *= s.bigEaterStomach;
-        return k;
+    /** Сдвиг верха мёртвой зоны от перков обмена. */
+    static double deadHighShift(Player p, Settings s) {
+        Metabolism.Input in = new Metabolism.Input();
+        perks(p, in, s);
+        return in.deadHighShift;
     }
 
-    /** Скорость переваривания (Малоежка — медленнее, голод приходит позже; Обжора — быстрее). */
-    static double digest(Player p, Settings s) {
+    /** Во сколько раз сытнее порция для этого едока: Обжора, Малоежка, анорексия, плохой аппетит (§3.1). */
+    public static double satMult(Player p, NutritionState m, Settings s) {
+        return satMult(RpCoreAPI.hasTrait(p, RpIds.BIG_EATER), RpCoreAPI.hasTrait(p, RpIds.LIGHT_EATER), anorexic(p),
+                Nutrients.poorAppetite(m, s), s);
+    }
+
+    /** То же по флагам (и для подсказок на клиенте). */
+    public static double satMult(boolean glutton, boolean smallEater, boolean anorexic, boolean poorAppetite, Settings s) {
         double k = 1;
-        if (RpCoreAPI.hasTrait(p, RpIds.LIGHT_EATER)) k *= s.lightEaterStomach;
-        if (RpCoreAPI.hasTrait(p, RpIds.BIG_EATER)) k *= s.bigEaterStomach;
+        if (glutton) k *= s.satGlutton;
+        if (smallEater) k *= s.satSmallEater;
+        if (anorexic) k *= s.satAnorexia;
+        if (poorAppetite) k *= s.satPoorAppetite;
         return k;
+    }
+
+    /** Еда естся дольше при переедании (§3.3): сытость 100–140 % — вдвое, выше — втрое. */
+    public static double eatSlow(double satPercent, Settings s) {
+        return satPercent >= 140 ? s.eatSlowOver140 : satPercent >= 100 ? s.eatSlowOver100 : 1;
     }
 
     /** Трата воды (Мало пьёт, Много пьёт). */
@@ -169,8 +266,8 @@ public final class CulinaryService {
                 if (!d.clickedFood.isEmpty()) ate(sp, d.clickedFood);
                 else eatFromBlock(sp, d, d.clickedBlock, cur - d.mirroredFood);
             }
-            // Полный желудок не мешает есть — через силу (медленнее, переполнение). Не лезет только «до предела».
-            int lock = Metabolism.overfill(d.state, s, stomachMult(sp, d.state, s)) >= 1 ? FOOD_FULL : FOOD_ROOM;
+            // Сытость выше 100 % не мешает есть — через силу (медленнее, тошнота). Не лезет только на пороге рвоты.
+            int lock = d.state.sat >= s.vomitS ? FOOD_FULL : FOOD_ROOM;
             fd.setFoodLevel(lock);
             fd.setSaturation(0);
             fd.setExhaustion(0);
@@ -204,15 +301,15 @@ public final class CulinaryService {
         // Калории за отдых: сколько выносливости восстановилось (RP Stamina); без неё — по бегу.
         if (d.exertionStamina > 0) in.exertionKcal = d.exertionStamina / 100.0 * s.kcalPer100Stamina;
         else if (RpCoreAPI.stamina() == null) in.exertionKcal = d.sprintTicks / 20.0 / 60.0 * s.sprintKcalPerMinute;
-        in.exertionKcal += d.extraKcal;
+        in.extraKcal = d.extraKcal;
         d.exertionStamina = 0;
         d.extraKcal = 0;
         d.sprintTicks = 0;
-        in.digest = digest(sp, s);
         in.water = waterUse(sp, s);
         in.sleeping = sp.isSleeping();
         in.cold = Lso.cold(sp);
-        in.metabolism = metabolism(sp, s);
+        in.body = body(sp, s);
+        perks(sp, in, s);
         in.ownWater = thirst == 1;
         in.externalHydration = thirst == 2 ? Lso.hydration(sp) : -1;
         in.random = RANDOM;
@@ -224,7 +321,7 @@ public final class CulinaryService {
         }
         double hydration = hydration(sp, m, s);
         BodyEffects.Mods mods = BodyEffects.step(sp, d, s, hydration);
-        applyEffects(sp, m, s, Math.min(1, hydration), mods);
+        applyEffects(sp, m, s, Math.min(1, hydration), mods, in.body, in.deadHighShift);
         if (!RpCoreAPI.bodyHandles(RpIds.BODY_HEALTH)) withoutBody(sp, m, s, hydration);
         stageMessages(sp, d, m, s, hydration);
         sync(sp, d, false);
@@ -242,14 +339,33 @@ public final class CulinaryService {
         sp.displayClientMessage(Component.translatable("rpculinary.msg.faint").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
     }
 
-    /** «Нет сил» от голода и жажды; без мода тела — ещё и нехватка нутриентов (с Medicine их действие ведёт она). */
-    static void applyEffects(ServerPlayer sp, NutritionState m, Settings s, double hydration, BodyEffects.Mods mods) {
-        double speed = mods.speed(), attack = 0, stamina = mods.staminaCap();
+    /**
+     * «Нет сил» от голода и жажды, стадии баланса (§6) и телосложение (§8.2); без мода тела — ещё и нехватка нутриентов
+     * (с Medicine их действие ведёт она).
+     */
+    static void applyEffects(ServerPlayer sp, NutritionState m, Settings s, double hydration, BodyEffects.Mods mods,
+                             Metabolism.Body b, double shift) {
+        double speed = mods.speed(), attack = 0, stamina = mods.staminaCap(), regen = mods.regen();
         boolean weak = Metabolism.hungerStage(m, s) >= 2 || Metabolism.thirstStage(hydration, s) >= 2;
         if (weak) {
             speed += s.weakSpeedPenalty;
             attack += s.weakAttackPenalty;
             stamina *= s.weakStaminaCap;
+        }
+        if (s.hungerEnabled && s.weightEnabled) {
+            double def = Metabolism.deficit(m, b, s), sur = Metabolism.surplus(m, b, s, shift);
+            speed += s.stageSpeedDeficit * def;
+            stamina *= 1 - s.stageStaminaDeficit * def;
+            regen *= (1 - s.stageRegenDeficit * def) * (1 - s.stageRegenSurplus * sur);
+            BodyProfile prof = RpCoreAPI.profile(sp);
+            BodyNorms.FatNorm n = BodyNorms.fatNorm(prof.sex(), prof.age());
+            double f = m.fatPercent(), minFat = Metabolism.minFat(b, s);
+            double fatHigh = Math.max(0, Math.min(1, (f - n.high()) / Math.max(1, n.obese() + 8 - n.high())));
+            double fatLow = Math.max(0, Math.min(1, (n.low() - f) / Math.max(1, n.low() - minFat)));
+            double muscle = Math.max(-1, Math.min(1, (m.leanKg / b.h2() / b.refLmi() - 1) / 0.3));
+            speed += s.bodySpeedFatHigh * fatHigh + s.bodySpeedFatLow * fatLow + s.bodySpeedMuscleLow * Math.max(0, -muscle);
+            stamina *= 1 + s.bodyStaminaMuscle * muscle;
+            regen *= (1 - s.bodyRegenFatHigh * fatHigh) * (1 - s.bodyRegenFatLow * fatLow);
         }
         if (!RpCoreAPI.bodyHandles(RpIds.BODY_NUTRITION)) {
             if (Nutrients.low(m, NutritionState.CARBS, s)) {
@@ -268,11 +384,11 @@ public final class CulinaryService {
         Attribute max = RpCoreAPI.staminaAttribute(StaminaProvider.Stat.MAX);
         if (max != null) modifier(sp, max, STAMINA_ID, "rpculinary.weak_stamina", stamina - 1);
         // Тяжесть в животе, сонливость после сладкого — медленнее отдыхает.
-        Attribute regen = RpCoreAPI.staminaAttribute(StaminaProvider.Stat.REGEN);
-        if (regen != null) {
-            modifier(sp, regen, REGEN_ID, "rpculinary.regen", mods.regen() - 1);
+        Attribute regenAttr = RpCoreAPI.staminaAttribute(StaminaProvider.Stat.REGEN);
+        if (regenAttr != null) {
+            modifier(sp, regenAttr, REGEN_ID, "rpculinary.regen", regen - 1);
             boolean content = m.contentGiven && m.varietyDay == rpDay(sp);
-            modifier(sp, regen, CONTENT_ID, "rpculinary.content", content ? Settings.get().contentStaminaRegen : 0);
+            modifier(sp, regenAttr, CONTENT_ID, "rpculinary.content", content ? Settings.get().contentStaminaRegen : 0);
         }
     }
 
@@ -307,7 +423,7 @@ public final class CulinaryService {
         } else {
             m.regenTimer = 0;
         }
-        boolean exhausted = (Metabolism.hungerStage(m, s) == 3 && m.starvingSeconds >= s.faintAfterMinutes * 60)
+        boolean exhausted = (s.hungerEnabled && (m.exhaustHours >= s.faintAfterRpHours || m.satZeroHours >= s.faintAfterRpHours))
                 || m.dehydratedSeconds >= s.dehydrationFaintAfterMinutes * 60;
         if (exhausted && sp.getHealth() > s.healthFloor) {
             if (++m.exhaustionTimer >= s.exhaustionDamageSeconds) {
@@ -341,16 +457,24 @@ public final class CulinaryService {
         int thirst = thirstMode(sp, s);
         float[] nu = new float[NutritionState.COUNT];
         for (int i = 0; i < nu.length; i++) nu[i] = (float) m.nutrients[i];
-        SyncPacket p = new SyncPacket(s.hungerEnabled, thirst, (float) Metabolism.satiety(m, s), (float) (m.stomach / Math.max(1, s.reserveKcal)),
-                (float) hyd, Metabolism.hungerStage(m, s), thirst == 0 ? 0 : Metabolism.thirstStage(hyd, s), Nutrients.poorAppetite(m, s),
-                Metabolism.hasRoom(m, s, stomachMult(sp, m, s)), nu, Nutrients.fedUpMask(m, s), (float) m.weightKg(), (float) m.fatPercent(),
-                (float) m.recentKcal, s.nutrientsEnabled);
+        Metabolism.Body b = body(sp, s);
+        double shift = deadHighShift(sp, s);
+        boolean body = s.hungerEnabled && s.weightEnabled;
+        double balance = body ? Metabolism.energyBalance(m, b, s, shift) : 0;
+        double rho = body ? Metabolism.rho(m, b, s) : 1;
+        SyncPacket p = new SyncPacket(s.hungerEnabled, thirst, (float) Metabolism.satiety(m, s), (float) hyd, Metabolism.hungerStage(m, s),
+                thirst == 0 ? 0 : Metabolism.thirstStage(hyd, s), Nutrients.poorAppetite(m, s), nu, Nutrients.fedUpMask(m, s),
+                (float) m.weightKg(), (float) m.fatPercent(), (float) m.leanKg, RpCoreAPI.bodyState(sp).ordinal(),
+                (float) balance, trendWord(m), (float) rho, (float) Metabolism.muscleFactor(rho, s), (float) m.daySpent, (float) m.dayEaten,
+                (float) satMult(sp, m, s), s.nutrientsEnabled, body);
         long h = 17;
         h = h * 31 + Math.round(p.satiety() * 400);
-        h = h * 31 + Math.round(p.stomach() * 100);
         h = h * 31 + Math.round(p.hydration() * 400);
         h = h * 31 + p.hungerStage() * 7L + p.thirstStage() + thirst * 101L + (p.hunger() ? 1 : 0);
-        h = h * 31 + (p.poorAppetite() ? 1 : 0) + (p.room() ? 2 : 0) + (p.nutrientsOn() ? 4 : 0);
+        h = h * 31 + (p.poorAppetite() ? 1 : 0) + (p.nutrientsOn() ? 4 : 0) + (p.weightOn() ? 8 : 0);
+        h = h * 31 + p.bodyState() * 13L + p.trend() + Math.round(p.balance() * 20) * 7L;
+        h = h * 31 + Math.round(p.muscle() * 100) + Math.round(p.satMult() * 100) * 1000L;
+        h = h * 31 + Math.round(p.daySpent() / 50) + Math.round(p.dayEaten() / 50) * 1000L;
         for (float v : nu) h = h * 31 + Math.round(v);
         h = h * 31 + p.fedUpMask();
         h = h * 31 + Math.round(p.weightKg() * 10);
@@ -372,5 +496,10 @@ public final class CulinaryService {
             // Core до 0.13.0.
         }
         return RpCoreAPI.dayLengthSeconds() / 3600.0;
+    }
+
+    /** Слово тренда веса для окна K: −1 худеет, 0 держится, 1 набирает (по сглаженной скорости, §11). */
+    static int trendWord(NutritionState m) {
+        return m.trend > 0.05 ? 1 : m.trend < -0.05 ? -1 : 0;
     }
 }

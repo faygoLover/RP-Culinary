@@ -24,7 +24,6 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 
 import java.util.Collection;
 import java.util.Locale;
-import java.util.function.BiConsumer;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import faygolover.rpculinary.RpCulinary;
 import faygolover.rpculinary.config.CulinaryConfig;
@@ -49,26 +48,34 @@ public final class CulinaryCommands {
         CommandDispatcher<CommandSourceStack> d = e.getDispatcher();
         LiteralArgumentBuilder<CommandSourceStack> set = Commands.literal("set");
         set.then(Commands.argument("targets", EntityArgument.players())
-                .then(value("satiety", 0, 175, (m, v) -> {
-                    Settings s = Settings.get();
-                    double kcal = v / 100 * s.reserveKcal;
-                    m.energy = Math.min(s.reserveKcal, kcal);
-                    m.stomach = Math.max(0, kcal - s.reserveKcal);
-                    m.starvingSeconds = 0;
+                .then(value("satiety", 0, 200, (sp, m, v) -> {
+                    m.sat = v;
+                    m.satZeroHours = 0;
                 }))
-                .then(value("water", 0, 100, (m, v) -> m.water = v))
-                .then(value("protein", 0, 120, (m, v) -> m.nutrients[NutritionState.PROTEIN] = v))
-                .then(value("fat", 0, 120, (m, v) -> m.nutrients[NutritionState.FAT] = v))
-                .then(value("carbs", 0, 120, (m, v) -> m.nutrients[NutritionState.CARBS] = v))
-                .then(value("vitamins", 0, 120, (m, v) -> m.nutrients[NutritionState.VITAMINS] = v))
-                .then(value("weight", 30, 250, (m, v) -> m.setBody(v, m.fatPercent(), Settings.get())))
-                .then(value("bodyfat", 2, 60, (m, v) -> m.setBody(m.weightKg(), v, Settings.get()))));
+                .then(value("pool", -2000, 3000, (sp, m, v) -> {
+                    Settings s = Settings.get();
+                    m.pool = Math.max(s.poolMin, Math.min(s.poolMax, v));
+                    m.exhaustHours = 0;
+                }))
+                .then(value("water", 0, 100, (sp, m, v) -> m.water = v))
+                .then(value("protein", 0, 120, (sp, m, v) -> m.nutrients[NutritionState.PROTEIN] = v))
+                .then(value("fat", 0, 120, (sp, m, v) -> m.nutrients[NutritionState.FAT] = v))
+                .then(value("carbs", 0, 120, (sp, m, v) -> m.nutrients[NutritionState.CARBS] = v))
+                .then(value("vitamins", 0, 120, (sp, m, v) -> m.nutrients[NutritionState.VITAMINS] = v))
+                .then(value("weight", 30, 250, (sp, m, v) -> Metabolism.setBody(m, CulinaryService.body(sp, Settings.get()), v,
+                        m.fatPercent(), Settings.get())))
+                .then(value("bodyfat", 2, 60, (sp, m, v) -> Metabolism.setBody(m, CulinaryService.body(sp, Settings.get()),
+                        m.weightKg(), v, Settings.get()))));
         d.register(Commands.literal("rpculinary").requires(src -> src.hasPermission(2))
                 .then(Commands.literal("status")
                         .executes(c -> status(c.getSource(), c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(c -> status(c.getSource(), EntityArgument.getPlayer(c, "player")))))
                 .then(set)
+                .then(Commands.literal("bar")
+                        .executes(c -> bar(c.getSource(), -1))
+                        .then(Commands.argument("hours", DoubleArgumentType.doubleArg(1, 240))
+                                .executes(c -> bar(c.getSource(), DoubleArgumentType.getDouble(c, "hours")))))
                 .then(Commands.literal("speed")
                         .executes(c -> speed(c.getSource(), -1))
                         .then(Commands.argument("value", DoubleArgumentType.doubleArg(0, 20))
@@ -86,10 +93,11 @@ public final class CulinaryCommands {
                                 StringArgumentType.getString(c, "group"), EntityArgument.getPlayers(c, "targets"))))))
                 .then(Commands.literal("reset").then(Commands.argument("targets", EntityArgument.players()).executes(c -> {
                     Collection<ServerPlayer> ps = EntityArgument.getPlayers(c, "targets");
+                    // Сброс питания (сытость, вода, нутриенты, приедание); тело и его норма остаются.
                     for (ServerPlayer sp : ps) {
                         NutritionState m = CulinaryService.state(sp);
                         if (m == null) continue;
-                        m.init(Settings.get(), m.weightKg(), m.fatPercent());
+                        m.resetFood(Settings.get());
                         changed(sp);
                     }
                     c.getSource().sendSuccess(() -> Component.translatable("rpculinary.cmd.reset", ps.size()), true);
@@ -112,8 +120,13 @@ public final class CulinaryCommands {
         return targets.size();
     }
 
-    private static ArgumentBuilder<CommandSourceStack, ?> value(String name, double min, double max,
-                                                                                         BiConsumer<NutritionState, Double> apply) {
+    /** Что выставить игроку: игрок, его питание, значение. */
+    @FunctionalInterface
+    private interface Apply {
+        void apply(ServerPlayer sp, NutritionState m, double v);
+    }
+
+    private static ArgumentBuilder<CommandSourceStack, ?> value(String name, double min, double max, Apply apply) {
         return Commands.literal(name).then(Commands.argument("value", DoubleArgumentType.doubleArg(min, max)).executes(c -> {
             double v = DoubleArgumentType.getDouble(c, "value");
             Collection<ServerPlayer> ps = EntityArgument.getPlayers(c, "targets");
@@ -121,7 +134,7 @@ public final class CulinaryCommands {
                 NutritionState m = CulinaryService.state(sp);
                 if (m == null) continue;
                 if (name.equals("water") && Lso.hydration(sp) >= 0) Lso.addWater(sp, v - Lso.hydration(sp) * 100);
-                else apply.accept(m, v);
+                else apply.apply(sp, m, v);
                 changed(sp);
             }
             c.getSource().sendSuccess(() -> Component.translatable("rpculinary.cmd.set", name, fmt(v), ps.size()), true);
@@ -168,8 +181,9 @@ public final class CulinaryCommands {
     public static void describe() {
         String m = RpCulinary.MODID;
         RpCoreAPI.registerCommand(m, "/rpculinary status [игрок]", "rpculinary.help.status", 2, false);
-        RpCoreAPI.registerCommand(m, "/rpculinary set <игроки> satiety|water|protein|fat|carbs|vitamins|weight|bodyfat <число>",
+        RpCoreAPI.registerCommand(m, "/rpculinary set <игроки> satiety|pool|water|protein|fat|carbs|vitamins|weight|bodyfat <число>",
                 "rpculinary.help.set", 2, false);
+        RpCoreAPI.registerCommand(m, "/rpculinary bar [часов]", "rpculinary.help.bar", 2, false);
         RpCoreAPI.registerCommand(m, "/rpculinary reset <игроки>", "rpculinary.help.reset", 2, false);
         RpCoreAPI.registerCommand(m, "/rpculinary notes <группа> [игроки]", "rpculinary.help.notes", 2, false);
         RpCoreAPI.registerCommand(m, "/rpculinary audit [мод]", "rpculinary.help.audit", 2, true);
@@ -191,7 +205,8 @@ public final class CulinaryCommands {
         Metabolism.Input base = new Metabolism.Input();
         base.sleeping = sleeping;
         base.ownWater = mode == 1;
-        base.metabolism = CulinaryService.metabolism(sp, s);
+        base.body = CulinaryService.body(sp, s);
+        CulinaryService.perks(sp, base, s);
         s.liveDayHours = RpCoreAPI.dayLengthSeconds() / 3600.0;
         // Прокрутка мягкая: еда и вода не ниже доли шкалы из RP Core (по умолчанию 1/5) и не ниже, чем были.
         base.floor = RpCoreAPI.skipFloor();
@@ -202,6 +217,16 @@ public final class CulinaryCommands {
         }
         Metabolism.advance(m, hours, base, s);
         changed(sp);
+    }
+
+    /** За сколько RP-часов пустеет шкала сытости на покое: показать или поставить (в конфиг). Ритм еды, не баланс. */
+    private static int bar(CommandSourceStack src, double hours) {
+        if (hours >= 0 && !CulinaryConfig.setDouble("fullBarRpHours", hours)) return 0;
+        Settings s = Settings.get();
+        double real = s.fullBarRpHours / 24.0 * s.rpDayHours();
+        src.sendSuccess(() -> Component.translatable("rpculinary.cmd.bar", String.format(Locale.ROOT, "%.1f", s.fullBarRpHours),
+                String.format(Locale.ROOT, "%.1f", real)).withStyle(ChatFormatting.GOLD), hours >= 0);
+        return 1;
     }
 
     /** Скорость расхода еды и воды поверх суток RP: показать или поставить (в конфиг). */
@@ -219,16 +244,23 @@ public final class CulinaryCommands {
         if (m == null) return 0;
         Settings s = Settings.get();
         double hyd = CulinaryService.hydration(sp, m, s);
+        Metabolism.Body b = CulinaryService.body(sp, s);
+        double shift = CulinaryService.deadHighShift(sp, s);
         src.sendSuccess(() -> Component.translatable("rpculinary.cmd.status_title", sp.getDisplayName()).withStyle(ChatFormatting.GOLD), false);
-        line(src, "rpculinary.cmd.status_food", pct(Metabolism.satiety(m, s)), Math.round(m.energy), Math.round(m.stomach),
-                Metabolism.hungerStage(m, s), Math.round(Metabolism.normalKcalPerHour(m, s)));
+        line(src, "rpculinary.cmd.status_food", Math.round(m.sat) + "%", Math.round(m.gut), Metabolism.hungerStage(m, s),
+                Math.round(m.daySpent), Math.round(m.dayEaten));
+        line(src, "rpculinary.cmd.status_pool", Math.round(m.pool), Math.round(Metabolism.lower(m, b, s)),
+                Math.round(Metabolism.upper(m, b, s, shift)), fmt(Metabolism.energyBalance(m, b, s, shift)), fmt(m.adapt));
         line(src, "rpculinary.cmd.status_water", pct(hyd), CulinaryService.thirstMode(sp, s) == 2 ? "LSO" : "",
                 Metabolism.thirstStage(hyd, s));
         line(src, "rpculinary.cmd.status_nutrients", Math.round(m.nutrients[0]), Math.round(m.nutrients[1]), Math.round(m.nutrients[2]),
                 Math.round(m.nutrients[3]), Nutrients.fedUpMask(m, s), Nutrients.poorAppetite(m, s) ? "+" : "-");
-        line(src, "rpculinary.cmd.status_body", fmt(m.weightKg()), fmt(m.fatPercent()), fmt(m.leanKg), Math.round(m.recentKcal));
-        if (m.starvingSeconds > 0 || m.dehydratedSeconds > 0)
-            line(src, "rpculinary.cmd.status_starving", Math.round(m.starvingSeconds / 60), Math.round(m.dehydratedSeconds / 60));
+        line(src, "rpculinary.cmd.status_body", fmt(m.weightKg()), fmt(m.fatPercent()), fmt(m.leanKg), fmt(m.fatSet),
+                String.format(Locale.ROOT, "%+.2f", m.trend));
+        line(src, "rpculinary.cmd.status_muscle", fmt(Metabolism.target(m, b, s)), Math.round(Metabolism.rho(m, b, s) * 100) + "%",
+                fmt(m.leanOffset), Math.round(Metabolism.training(m, s) * 100) + "%");
+        if (m.satZeroHours > 0 || m.exhaustHours > 0 || m.dehydratedSeconds > 0)
+            line(src, "rpculinary.cmd.status_starving", fmt(m.satZeroHours), fmt(m.exhaustHours), Math.round(m.dehydratedSeconds / 60));
         if (m.ivSeconds > 0) line(src, "rpculinary.cmd.status_iv", Math.round(m.ivKcal), Math.round(m.ivSeconds / 60));
         return 1;
     }

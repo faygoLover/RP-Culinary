@@ -1,6 +1,5 @@
 package faygolover.rpculinary.server;
 
-import faygolover.rpcore.api.BodyNorms;
 import faygolover.rpcore.api.BodyProvider;
 import faygolover.rpcore.api.RpCoreAPI;
 import faygolover.rpcore.api.RpIds;
@@ -23,7 +22,7 @@ import net.minecraft.world.effect.MobEffects;
 /**
  * Последствия питания для тела (RP Stamina Sports docs/08):
  * <ul>
- *   <li>еда и питьё через силу — переполнение желудка (тяжесть → тошнота → боль, рвота, травма желудка) и перепой
+ *   <li>еда и питьё через силу — переедание по шкале сытости (тяжесть → тошнота → боль, рвота, травма желудка) и перепой
  *       (тяжесть → водная интоксикация → отёк мозга);</li>
  *   <li>долгие последствия нехватки и избытка ({@link Conditions}): белковая недостаточность, камни в почках,
  *       давление, цинга, головокружение, тошнота после жирного;</li>
@@ -77,12 +76,11 @@ public final class BodyEffects {
         double speed = 0, cap = 1, regen = 1;
         var rnd = sp.getRandom();
 
-        // ---- переполнение желудка
-        double over = Metabolism.overfill(m, s, CulinaryService.stomachMult(sp, m, s));
+        // ---- переедание: зоны шкалы сытости (docs/08 §3.3)
         boolean iron = RpCoreAPI.hasTrait(sp, RpIds.IRON_STOMACH), weak = RpCoreAPI.hasTrait(sp, RpIds.WEAK_STOMACH);
-        double nauseaAt = iron ? s.overfillNauseaIron : weak ? s.overfillNauseaWeak : s.overfillNausea;
-        double painAt = iron ? s.overfillPainIron : weak ? s.overfillPainWeak : s.overfillPain;
-        if (s.hungerEnabled && over >= 1) {
+        double nauseaAt = iron ? s.ironStomachNausea : weak ? s.weakStomachNausea : s.nauseaS;
+        double painAt = iron ? s.ironStomachPain : weak ? s.weakStomachPain : s.painS;
+        if (s.hungerEnabled && m.sat >= s.vomitS) {
             vomit(sp, d, s);
             m.overfillLimitHits++;
             if (m.overfillWindowSeconds <= 0) m.overfillWindowSeconds = s.rpDayHours() * 3600;
@@ -94,16 +92,16 @@ public final class BodyEffects {
                 }
                 sense(sp, d, "stomach_injury", 1);
             }
-            over = 0;
         }
-        if (s.hungerEnabled && over > 0) {
+        double sat = s.hungerEnabled ? m.sat : 0;
+        if (sat >= s.heavyS) {
             speed += s.heavySpeedPenalty;
             regen *= 1 - s.heavyRegenPenalty;
             hidden(sp, MobEffects.MOVEMENT_SLOWDOWN, 60, 0);
-            boolean medicine = condition(sp, d, RpIds.COND_OVERFILL, Math.min(1, over));
-            if (over < nauseaAt) {
+            boolean medicine = condition(sp, d, RpIds.COND_OVERFILL, Math.min(1, (sat - 100) / Math.max(1, s.vomitS - 100)));
+            if (sat <= nauseaAt) {
                 sense(sp, d, "heavy", 45);
-            } else if (over < painAt) {
+            } else if (sat <= painAt) {
                 hidden(sp, MobEffects.CONFUSION, 120, 0);
                 sense(sp, d, "nausea", 30);
                 if (rnd.nextDouble() < s.nauseaVomitPerMinute / 60.0) vomit(sp, d, s);
@@ -184,12 +182,6 @@ public final class BodyEffects {
         if (d.sugarUntil > nowTick) regen *= 1 + s.sugarRegenBoost;  // прилив после сладкого
         else if (d.drowsyUntil > nowTick) regen *= 0.9;
 
-        // ---- вес относительно нормы (по полу и возрасту из анкеты RP Core)
-        if (s.weightEnabled) {
-            BodyNorms.BodyState st = BodyNorms.state(RpCoreAPI.profile(sp), m.weightKg(), m.fatPercent());
-            if (st == BodyNorms.BodyState.OVER) speed += s.overweightSpeedPenalty;
-            else if (st == BodyNorms.BodyState.OBESE) speed += s.obeseSpeedPenalty;
-        }
         applyBodyTrait(sp, m, s);
         return new Mods(speed, cap, regen);
     }
@@ -204,7 +196,7 @@ public final class BodyEffects {
         };
     }
 
-    /** Рвота: желудок пустеет, немного воды уходит. */
+    /** Рвота: желудок пустеет, переполнение уходит, немного воды уходит. */
     static void vomit(ServerPlayer sp, NutritionData d, Settings s) {
         Metabolism.vomit(d.state);
         if (CulinaryService.thirstMode(sp, s) == 1) d.state.water = Math.max(0, d.state.water - 5);
@@ -216,7 +208,7 @@ public final class BodyEffects {
 
     // ------------------------------------------------------------------ еда
 
-    /** После еды: желудок (отравление), зубы, тошнота после жирного, сонливость после сладкого. */
+    /** После еды (укус или порция): желудок (отравление), зубы, тошнота после жирного, сонливость после сладкого. */
     static void afterEating(ServerPlayer sp, NutritionData d, Settings s, Food food, boolean wasFull) {
         var rnd = sp.getRandom();
         if (wasFull && food.kcal() > 0 && !d.forcedNoted) {
@@ -230,7 +222,7 @@ public final class BodyEffects {
             hidden(sp, MobEffects.CONFUSION, 100, 0);
             sense(sp, d, "sick", 1);
         }
-        if (food.kcal() > 0 && RpCoreAPI.hasTrait(sp, RpIds.BAD_TEETH) && rnd.nextDouble() < s.badTeethChance + food.kcal() / 2000.0) {
+        if (food.kcal() > 0 && RpCoreAPI.hasTrait(sp, RpIds.BAD_TEETH) && rnd.nextDouble() < s.badTeethChance) {
             if (RpCoreAPI.body() == null) sp.hurt(sp.damageSources().generic(), 1f);
             sense(sp, d, "teeth", 1);
         }
@@ -253,24 +245,19 @@ public final class BodyEffects {
         return k;
     }
 
-    // ------------------------------------------------------------------ стартовый вес
+    // ------------------------------------------------------------------ перк телосложения в игре
 
-    /** Особенность веса (Дистрофик, Избыточный вес, Жирный) задаёт стартовое тело — один раз на особенность. */
+    /**
+     * Перк телосложения выдан уже в игре (ГМ): жир и уставка — как на старте с этим перком (§9), мышцы те же.
+     * Один раз на перк; на старте его ставит {@code CulinaryService.start}.
+     */
     static void applyBodyTrait(ServerPlayer sp, NutritionState m, Settings s) {
-        String trait = RpCoreAPI.hasTrait(sp, RpIds.EMACIATED) ? "emaciated"
-                : RpCoreAPI.hasTrait(sp, RpIds.OBESE) ? "obese"
-                : RpCoreAPI.hasTrait(sp, RpIds.OVERWEIGHT) ? "overweight" : "";
+        String trait = CulinaryService.bodyTrait(sp);
         if (trait.isEmpty() || trait.equals(m.appliedBodyTrait) || !s.weightEnabled) return;
-        var p = RpCoreAPI.profile(sp);
-        BodyNorms.FatNorm n = BodyNorms.fatNorm(p.sex(), p.age());
-        double fat = switch (trait) {
-            case "emaciated" -> Math.max(s.minFatPercent + 0.5, n.low() * 0.6);
-            case "obese" -> n.obese() + 6;
-            default -> (n.high() + n.obese()) / 2;
-        };
-        double lean = m.leanKg;
-        double f = Math.min(s.maxFatPercent, fat) / 100.0;
-        m.fatKg = lean * f / (1 - f);
+        double[] f = CulinaryService.startFat(sp, trait, s);
+        double share = Math.min(s.maxFatPercent, f[0]) / 100.0;
+        m.fatKg = m.leanKg * share / (1 - share);
+        m.fatSet = f[1];
         m.appliedBodyTrait = trait;
     }
 }
