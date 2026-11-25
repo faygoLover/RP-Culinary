@@ -37,7 +37,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Random;
 import java.util.UUID;
-import faygolover.rpculinary.client.ClientNutrition;
 
 /**
  * Питание на сервере (дизайн, §3–4).
@@ -98,15 +97,20 @@ public final class CulinaryService {
     /** Тело для формул: анкета RP Core (рост, пол, возраст), перк телосложения, сырые Сила и Телосложение. */
     public static Metabolism.Body body(Player p, Settings s) {
         BodyProfile prof = RpCoreAPI.profile(p);
-        double ref = switch (prof.sex()) {
-            case MALE -> s.refLmiMale;
-            case FEMALE -> s.refLmiFemale;
-            case NONE -> s.refLmiNone;
-        };
+        double ref = refLmi(prof.sex(), s);
         double build = RpCoreAPI.hasTrait(p, RpIds.EMACIATED) ? s.buildDystrophic : RpCoreAPI.hasTrait(p, RpIds.OBESE) ? s.buildObese : 1;
         double low = BodyNorms.fatNorm(prof.sex(), prof.age()).low();
         return new Metabolism.Body(prof.heightCm() / 100.0, ref, build, low, RpCoreAPI.skillBase(p, RpIds.STRENGTH).orElse(3),
                 RpCoreAPI.skillBase(p, RpIds.FITNESS).orElse(3));
+    }
+
+    /** Норма сухой массы на м² роста по полу (сервер и окно K). */
+    public static double refLmi(BodyProfile.Sex sex, Settings s) {
+        return switch (sex) {
+            case MALE -> s.refLmiMale;
+            case FEMALE -> s.refLmiFemale;
+            case NONE -> s.refLmiNone;
+        };
     }
 
     /** Перк телосложения игрока: emaciated, obese, overweight или пусто. */
@@ -219,7 +223,6 @@ public final class CulinaryService {
         return k;
     }
 
-    /** 0 — жажды нет, 1 — своя, 2 — LSO. */
     /** Снять с воды LSO накопленный по времени долг — целыми делениями. */
     static void payLsoWater(ServerPlayer sp, NutritionState m) {
         double point = Lso.percentPerPoint();
@@ -229,6 +232,7 @@ public final class CulinaryService {
         Lso.addWater(sp, -whole);
     }
 
+    /** 0 — жажды нет, 1 — своя, 2 — LSO. */
     public static int thirstMode(ServerPlayer sp, Settings s) {
         if (Lso.hydration(sp) >= 0) return 2;
         return s.thirstEnabled ? 1 : 0;
@@ -388,7 +392,7 @@ public final class CulinaryService {
         if (regenAttr != null) {
             modifier(sp, regenAttr, REGEN_ID, "rpculinary.regen", regen - 1);
             boolean content = m.contentGiven && m.varietyDay == rpDay(sp);
-            modifier(sp, regenAttr, CONTENT_ID, "rpculinary.content", content ? Settings.get().contentStaminaRegen : 0);
+            modifier(sp, regenAttr, CONTENT_ID, "rpculinary.content", content ? s.contentStaminaRegen : 0);
         }
     }
 
@@ -484,18 +488,10 @@ public final class CulinaryService {
         Net.send(sp, p);
     }
 
-    /**
-     * Сутки тела в реальных часах: время тела RP Core (длина суток и {@code /time speed} RP Time; слои 06.11).
-     * Старый Core без скорости — по длине суток.
-     */
+    /** Сутки тела в реальных часах: время тела RP Core (длина суток и {@code /time speed} RP Time; слои 06.11). */
     static double liveDayHours() {
-        try {
-            double r = RpCoreAPI.rpPerReal();
-            if (r > 0) return 24.0 / r;
-        } catch (NoSuchMethodError old) {
-            // Core до 0.13.0.
-        }
-        return RpCoreAPI.dayLengthSeconds() / 3600.0;
+        double r = RpCoreAPI.rpPerReal();
+        return r > 0 ? 24.0 / r : RpCoreAPI.dayLengthSeconds() / 3600.0;
     }
 
     /** Слово тренда веса для окна K: −1 худеет, 0 держится, 1 набирает (по сглаженной скорости, §11). */

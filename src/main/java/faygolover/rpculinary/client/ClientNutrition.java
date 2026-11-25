@@ -7,8 +7,10 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.HashMap;
 import java.util.Map;
 import faygolover.rpculinary.network.FoodTablePacket;
+import faygolover.rpculinary.network.PatientCardPacket;
 import faygolover.rpculinary.server.Sips;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -55,13 +57,13 @@ public final class ClientNutrition {
         return DRINKS.get(ForgeRegistries.ITEMS.getKey(st.getItem()));
     }
 
-    /** Вышли из мира — забыть. */
     /** Сервер засчитал глоток или укус: снять «использую», зажатая ПКМ начнёт следующий. */
     public static void portionDone() {
         var p = Minecraft.getInstance().player;
         if (p != null && p.isUsingItem()) p.stopUsingItem();
     }
 
+    /** Вышли из мира — забыть. */
     public static void clear() {
         known = false;
         self = null;
@@ -72,18 +74,18 @@ public final class ClientNutrition {
     }
 
     /** Карта пациента Диетолога (§3.5): последний осмотренный, когда пришла (мс). */
-    private static faygolover.rpculinary.network.PatientCardPacket patient;
+    private static PatientCardPacket patient;
     private static long patientAt;
     private static final long PATIENT_MS = 10 * 60 * 1000;
     private static final double PATIENT_RANGE = 8;
 
-    public static void setPatient(faygolover.rpculinary.network.PatientCardPacket p) {
+    public static void setPatient(PatientCardPacket p) {
         patient = p;
         patientAt = System.currentTimeMillis();
     }
 
     /** Карта пациента, пока она жива: 10 минут и пациент рядом (не дальше 8 блоков); иначе null и карта сброшена. */
-    public static faygolover.rpculinary.network.PatientCardPacket patient() {
+    public static PatientCardPacket patient() {
         var me = Minecraft.getInstance().player;
         if (patient == null || me == null) return null;
         var other = me.level().getPlayerByUUID(patient.patient());
@@ -95,7 +97,7 @@ public final class ClientNutrition {
     }
 
     /** Это свой игрок и о нём уже пришёл снимок (чужих данных клиент не знает). */
-    public static boolean own(net.minecraft.world.entity.player.Player p) {
+    public static boolean own(Player p) {
         return known && p == Minecraft.getInstance().player;
     }
 

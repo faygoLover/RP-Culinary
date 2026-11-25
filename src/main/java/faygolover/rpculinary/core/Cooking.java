@@ -31,11 +31,6 @@ public final class Cooking {
         return q == GOOD || q == EXCELLENT || q == MASTERPIECE;
     }
 
-    /** Сгорело: подгорело, пережарено, уголь. */
-    public static boolean burned(int q) {
-        return q == BURNT || q == OVERCOOKED || q == CHARCOAL;
-    }
-
     /**
      * Стадия: уровень повара против сложности плюс случайность ({@code gaussian} — нормальное, среднее 0).
      * Простое блюдо выше «хорошего» не бывает, «шедевр» — только у мастера (8+) и только сложное блюдо.

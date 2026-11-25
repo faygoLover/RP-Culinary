@@ -1,7 +1,6 @@
 package faygolover.rpculinary.server;
 
 import static faygolover.rpculinary.server.CulinaryService.*;
-import static faygolover.rpculinary.server.CulinaryEating.*;
 import faygolover.rpcore.api.event.StaminaRestoredEvent;
 import faygolover.rpcore.api.RpCoreAPI;
 import faygolover.rpcore.api.RpIds;
@@ -23,6 +22,7 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import faygolover.rpcore.api.Consumables;
 import faygolover.rpcore.api.data.PlayerStore;
 import faygolover.rpcore.api.event.RpCharacterWipeEvent;
+import faygolover.rpcore.api.event.BodyProfileChangedEvent;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -63,6 +63,23 @@ public final class CulinaryPlayerEvents {
         d.drowsyUntil = d.sugarUntil = -1;
         d.sentConditions.clear();
         ensureInit(sp, d);
+        sync(sp, d, true);
+    }
+
+    /**
+     * Игрок впервые заполнил анкету (окно создания персонажа). Питание заводится на первом тике, ещё по анкете по
+     * умолчанию (175 см, пол не указан), поэтому стартовое тело ставится заново по росту, полу и возрасту (§9).
+     * Только стандартному телу (без личной нормы мышц): выставленное ГМом, медкартой или переходом остаётся.
+     * Поправка анкеты позже — мышцы те же, сдвигается личная норма ({@code Metabolism.followBody}).
+     */
+    public static void onProfileChanged(BodyProfileChangedEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer sp) || e.before().filled() || !e.after().filled()) return;
+        NutritionData d = NutritionData.get(sp);
+        if (d == null) return;
+        ensureInit(sp, d);
+        if (Math.abs(d.state.leanOffset) > 1e-6) return;
+        Settings s = Settings.get();
+        start(sp, d.state, body(sp, s), s);
         sync(sp, d, true);
     }
 

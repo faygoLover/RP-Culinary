@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import faygolover.rpcore.api.RpCoreAPI;
 import faygolover.rpcore.api.event.RpTimeSkipEvent;
@@ -207,7 +206,8 @@ public final class CulinaryCommands {
         base.ownWater = mode == 1;
         base.body = CulinaryService.body(sp, s);
         CulinaryService.perks(sp, base, s);
-        s.liveDayHours = RpCoreAPI.dayLengthSeconds() / 3600.0;
+        // Те же сутки тела, что у шага раз в секунду (с /time speed RP Time).
+        s.liveDayHours = CulinaryService.liveDayHours();
         // Прокрутка мягкая: еда и вода не ниже доли шкалы из RP Core (по умолчанию 1/5) и не ниже, чем были.
         base.floor = RpCoreAPI.skipFloor();
         if (mode == 2) {
@@ -233,9 +233,9 @@ public final class CulinaryCommands {
     private static int speed(CommandSourceStack src, double value) {
         if (value >= 0 && !CulinaryConfig.setDouble("consumptionSpeed", value)) return 0;
         Settings s = Settings.get();
-        double day = RpCoreAPI.dayLengthSeconds() / 3600.0;
+        s.liveDayHours = CulinaryService.liveDayHours();
         src.sendSuccess(() -> Component.translatable("rpculinary.cmd.speed", String.format(Locale.ROOT, "%.2f", s.consumptionSpeed),
-                String.format(Locale.ROOT, "%.1f", s.followRpDay ? day : s.hoursPerRpDay)).withStyle(ChatFormatting.GOLD), value >= 0);
+                String.format(Locale.ROOT, "%.1f", s.rpDayHours())).withStyle(ChatFormatting.GOLD), value >= 0);
         return 1;
     }
 

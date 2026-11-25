@@ -1,6 +1,6 @@
 # RP Culinary — карта
 
-Версия на момент написания: 0.9.3 (16.11.2026). Факты по классам, событиям, пакетам — `docs/INDEX.md`.
+Версия на момент написания: 1.0.0 (25.11.2026). Факты по классам, событиям, пакетам — `docs/INDEX.md`.
 
 ## 1. Что делает и чего не делает
 
@@ -26,6 +26,9 @@
 RP-сутки, вода → `server/BodyEffects.step` (зоны переедания по шкале, последствия нехватки — `core/Conditions`) →
 `applyEffects` («нет сил», стадии баланса, телосложение) или `withoutBody` → `stageMessages` → `sync` клиенту.
 Первое знакомство и переход старых данных — `CulinaryService.ensureInit` (`start`, `migrate`).
+Первое заполнение анкеты (событие Core `BodyProfileChangedEvent` → `CulinaryPlayerEvents.onProfileChanged`) ставит
+стартовое тело заново по росту и полу: питание заводится на первом тике, ещё по анкете по умолчанию. Тело с личной
+нормой мышц (ГМ, медкарта, переход) не трогается.
 
 **Съел.** `LivingEntityUseItemEvent` → `server/CulinaryEating.onUseStart / onUseTick / onUseFinish`: предмет едят
 укусами (`bite`) и пьют глотками (`server/Sips`, `sip`) → `eatPortion(игрок, данные, предмет, доля)` →

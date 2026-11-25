@@ -5,9 +5,11 @@ import faygolover.rpcore.api.BodyProfile;
 import faygolover.rpcore.api.RpCoreAPI;
 import faygolover.rpcore.api.RpIds;
 import faygolover.rpculinary.RpCulinary;
+import faygolover.rpculinary.core.Metabolism;
 import faygolover.rpculinary.core.NutritionState;
 import faygolover.rpculinary.core.Settings;
 import faygolover.rpculinary.network.SyncPacket;
+import faygolover.rpculinary.server.CulinaryService;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -82,7 +84,7 @@ public class NutritionScreen extends Screen {
         if (p.poorAppetite()) out.add(new Row(null, tr("poor_appetite").withStyle(ChatFormatting.GOLD), 3));
         if (p.hunger() && p.weightOn()) {
             float b = p.balance();
-            String stage = b <= -0.6f ? "deficit_strong" : b < 0 ? "deficit" : b == 0 ? "balance" : b < 0.6f ? "surplus_small" : "surplus";
+            String stage = Metabolism.stageWord(b);
             ChatFormatting c = b <= -0.6f ? ChatFormatting.RED : b != 0 ? ChatFormatting.GOLD : ChatFormatting.GREEN;
             out.add(new Row(null, tr("stage", tr("stage_" + stage).withStyle(c),
                     tr("trend_" + (p.trend() > 0 ? "up" : p.trend() < 0 ? "down" : "flat"))).withStyle(ChatFormatting.GRAY), 3, b));
@@ -102,7 +104,7 @@ public class NutritionScreen extends Screen {
                         .append(tr("n_" + id + "_" + NutritionState.ZONES[z]).withStyle(ZONE_COLOR[z]));
                 out.add(new Row(ICONS[i], line, dietitian ? 1 : 5));
                 if (dietitian) {
-                    long need = Math.round(perDay[i] * Math.max(1, p.daySpent()) / s.krefKcal / perGram[i]);
+                    long need = Math.round(perDay[i] * FoodTooltips.dayShare(p.daySpent(), s) / perGram[i]);
                     out.add(new Row(null, tr("dietitian_norm_" + (i == NutritionState.VITAMINS ? "units" : "grams"), Math.round(n[i]),
                             Math.round(s.balancedMin), Math.round(s.balancedMax), need).withStyle(ChatFormatting.LIGHT_PURPLE), 5));
                 }
@@ -141,11 +143,17 @@ public class NutritionScreen extends Screen {
                 if (base.isEmpty()) continue;
                 double drop = base.getAsInt() * loss;
                 if (drop < 0.05) continue;
-                out.add(new Row(null, tr("muscle_loss_" + id.getPath(), String.format(Locale.ROOT, "%.1f", drop).replace('.', ','))
+                out.add(new Row(null, tr("muscle_loss_" + id.getPath(), decimal(drop))
                         .withStyle(ChatFormatting.GOLD), 3));
             }
         }
         if (dietitian) out.add(new Row(null, tr("dietitian_muscle", Math.round(p.muscle() * 100)).withStyle(ChatFormatting.LIGHT_PURPLE), 3));
+    }
+
+    /** Одна цифра после запятой; разделитель — по языку игры (3,6 по-русски, 3.6 по-английски). */
+    private static String decimal(double v) {
+        String out = String.format(Locale.ROOT, "%.1f", v);
+        return Minecraft.getInstance().options.languageCode.startsWith("ru") ? out.replace('.', ',') : out;
     }
 
     /** Телосложение словами: класс жира (состояние тела с сервера) × класс мышц (§8.1); вес — примерно. */
@@ -158,12 +166,7 @@ public class NutritionScreen extends Screen {
         } else {
             var me = Minecraft.getInstance().player;
             BodyProfile prof = me != null ? RpCoreAPI.profile(me) : BodyProfile.DEFAULT;
-            Settings s = Settings.get();
-            double ref = switch (prof.sex()) {
-                case MALE -> s.refLmiMale;
-                case FEMALE -> s.refLmiFemale;
-                case NONE -> s.refLmiNone;
-            };
+            double ref = CulinaryService.refLmi(prof.sex(), Settings.get());
             double h = prof.heightCm() / 100.0;
             double lmi = p.leanKg() / (h * h) / ref;
             int muscle = lmi >= 1.2 ? 3 : lmi >= 1.1 ? 2 : lmi < 0.9 ? 0 : 1;

@@ -2,6 +2,7 @@ package faygolover.rpculinary.gametest;
 
 import faygolover.rpculinary.server.CulinaryEating;
 import com.mojang.authlib.GameProfile;
+import faygolover.rpcore.api.BodyProfile;
 import faygolover.rpcore.api.RpCoreAPI;
 import faygolover.rpcore.api.RpIds;
 import faygolover.rpcore.api.event.FoodEatenEvent;
@@ -134,6 +135,25 @@ public final class CulinaryGameTests {
         h.assertTrue(Math.abs(n.weightKg(p) - 90) < 1e-6 && Math.abs(n.bodyFatPercent(p) - 30) < 1e-6, "ГМ выставил 90 кг, 30 %");
         h.assertTrue(Math.abs(RpCoreAPI.muscleRealization(p) - 1) < 1e-9, "выставленные мышцы — новая норма");
         remove(h, p);
+        h.succeed();
+    }
+
+    /** Анкета заполнена после входа: стартовое тело — заново по росту и полу; выставленное ГМом не трогается (§9). */
+    @GameTest(template = T)
+    public static void profileFillStartsBody(GameTestHelper h) {
+        Settings s = Settings.get();
+        var n = RpCoreAPI.nutrition();
+        ServerPlayer p = player(h);
+        state(p);
+        RpCoreAPI.setProfile(p, new BodyProfile(BodyProfile.Sex.FEMALE, 25, 160, true));
+        double lean = s.refLmiFemale * 1.6 * 1.6;
+        h.assertTrue(Math.abs(n.weightKg(p) - lean / (1 - s.startFatFemale / 100)) < 0.05, "женщина 160 см: " + n.weightKg(p) + " кг");
+        ServerPlayer q = player(h);
+        n.setBody(q, 90, 30);
+        RpCoreAPI.setProfile(q, new BodyProfile(BodyProfile.Sex.MALE, 25, 190, true));
+        h.assertTrue(Math.abs(n.weightKg(q) - 90) < 1e-6, "выставленное ГМом тело осталось: " + n.weightKg(q));
+        remove(h, p);
+        remove(h, q);
         h.succeed();
     }
 

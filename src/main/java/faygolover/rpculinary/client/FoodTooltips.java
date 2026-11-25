@@ -159,12 +159,17 @@ public final class FoodTooltips {
         // 2. Сколько дневной нормы закроет порция (норма — убыль за день при его расходе, §10).
         double[] perDay = {s.proteinPerRpDay, s.fatPerRpDay, s.carbsPerRpDay, s.vitaminsPerRpDay};
         double[] gain = {f.protein() * s.proteinPerGram, f.fat() * s.fatPerGram, f.carbs() * s.carbsPerGram, f.vitamins() * s.vitaminsPerUnit};
-        double day = Math.max(500, eater.daySpent()) / s.krefKcal;
+        double day = dayShare(eater.daySpent(), s);
         long[] pct = new long[NutritionState.COUNT];
         for (int i = 0; i < pct.length; i++) pct[i] = Math.round(gain[i] / Math.max(1e-6, perDay[i] * day) * 100);
         t.add(tr("diet_norm" + who, pct[0], pct[1], pct[2], pct[3], eater.name()).withStyle(ChatFormatting.LIGHT_PURPLE));
         // 3. Совет — один, по приоритету.
         t.add(tr(advice(f, eater, got, pct, s) + who, list(eater, pct, s)).withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+    }
+
+    /** Дневная норма нутриентов — доля эталонной убыли по расходу едока за сутки (§10); пока расход не набран — не меньше 500 ккал. */
+    static double dayShare(double daySpent, Settings s) {
+        return Math.max(500, daySpent) / s.krefKcal;
     }
 
     /** Причина своих «других процентов»: первый перк сытости или плохой аппетит. */

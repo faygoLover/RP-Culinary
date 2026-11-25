@@ -34,8 +34,7 @@ public final class CulinaryStatus implements StatusLines.Source {
             if (s.weightEnabled && medicineLevel >= 3) {
                 Metabolism.Body b = CulinaryService.body(target, s);
                 double bal = Metabolism.energyBalance(m, b, s, CulinaryService.deadHighShift(target, s));
-                String word = bal <= -0.6 ? "deficit_strong" : bal < 0 ? "deficit" : bal == 0 ? "balance" : bal < 0.6 ? "surplus_small" : "surplus";
-                out.add(new StatusLines.Line("rpculinary.exam.stage_" + word));
+                out.add(new StatusLines.Line("rpculinary.exam.stage_" + Metabolism.stageWord(bal)));
                 if (medicineLevel >= 4) out.add(new StatusLines.Line("rpculinary.exam.muscle", (int) Math.round(Metabolism.rho(m, b, s) * 100)));
             }
         }

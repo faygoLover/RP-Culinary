@@ -12,12 +12,6 @@ public final class Nutrients {
         return s.nutrientsEnabled && m.nutrients[i] > s.nutrientHigh;
     }
 
-    public static boolean balanced(NutritionState m, Settings s) {
-        if (!s.nutrientsEnabled) return false;
-        for (double v : m.nutrients) if (v < s.balancedMin || v > s.balancedMax) return false;
-        return true;
-    }
-
     public static boolean anyLow(NutritionState m, Settings s) {
         for (int i = 0; i < NutritionState.COUNT; i++) if (low(m, i, s)) return true;
         return false;

@@ -12,7 +12,6 @@ import net.minecraft.world.item.Item;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Группы экзотики (собраны заново 29.10.2026, ответы Alex в галерее; состав — {@code tools/groups_spec.py} →
@@ -32,8 +31,6 @@ public final class Exotic {
     /** Группы со знанием → навык «Кулинарии», нужный, чтобы его изучить. */
     private static final Map<String, Integer> SKILL = Map.of("game", 3, "seafood", 3, "fugu", 7, "deep_sea", 4, "insects", 2,
             "offal", 3, "mushrooms", 4, "other_worlds", 6, "monsters", 7);
-    /** Знание — записи исследований, а не повседневный журнал. */
-    private static final Set<String> RESEARCH = Set.of("other_worlds", "monsters");
     /** Черта «Каннибал» и «Аллергия на морепродукты» (перки RP Perks). */
     public static final ResourceLocation CANNIBAL = new ResourceLocation(RpCulinary.MODID, "cannibal"),
             SEAFOOD_ALLERGY = new ResourceLocation(RpCulinary.MODID, "seafood_allergy");
@@ -65,11 +62,6 @@ public final class Exotic {
     /** Навык «Кулинарии», нужный для изучения, или -1. */
     public static int minSkill(int g) {
         return learnable(g) ? SKILL.get(GROUPS.get(g)) : -1;
-    }
-
-    /** Записи исследований (иные миры, монстры), а не журнал. */
-    public static boolean research(int g) {
-        return g >= 0 && g < GROUPS.size() && RESEARCH.contains(GROUPS.get(g));
     }
 
     /** Вид мяса → группа (решения 29.10): котлета из кенгуру — «дичь», из кошки — «питомцы» и т. п. */

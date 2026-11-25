@@ -136,6 +136,11 @@ public final class Metabolism {
         return sur > 0 ? sur : -deficit(m, b, s);
     }
 
+    /** Стадия баланса словом (окно K, осмотр; ключи {@code stage_*}): по балансу −1…+1. */
+    public static String stageWord(double balance) {
+        return balance <= -0.6 ? "deficit_strong" : balance < 0 ? "deficit" : balance == 0 ? "balance" : balance < 0.6 ? "surplus_small" : "surplus";
+    }
+
     /** Обмен веществ в покое, ккал за RP-сутки (§2.1). */
     public static double bmr(NutritionState m, Settings s) {
         return s.bmrBase + s.bmrLeanPerKg * Math.max(10, m.leanKg) + s.bmrFatPerKg * Math.max(0, m.fatKg);
