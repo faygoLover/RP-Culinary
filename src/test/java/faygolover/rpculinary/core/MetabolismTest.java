@@ -114,8 +114,11 @@ class MetabolismTest {
         NutritionState m = start(s, male(s, 7, 7), 15);
         double lean = m.leanKg;
         Metabolism.Body up = male(s, 8, 7);
+        NutritionState same = start(s, male(s, 7, 7), 15);
         minute(m, up, s, 1, 0);
+        minute(same, male(s, 7, 7), s, 1, 0);
         assertEquals(lean + 1.75 * 1.75 * s.kLeanStrength, m.leanKg, 0.01, "мышцы пришли вместе с уровнем");
+        assertEquals(same.pool, m.pool, 1, "без долга в пуле: калории тренировки уже потрачены нагрузкой");
         assertEquals(1, Metabolism.rho(m, up, s), 1e-6, "уровень не просел");
     }
 

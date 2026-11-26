@@ -79,12 +79,6 @@ public final class NutritionState {
     public double skillPart;
     /** Учтённая основа цели мышц (рост, пол, перк телосложения), кг: её смена сдвигает {@link #leanOffset}, а не мышцы. */
     public double baseLean;
-    /**
-     * Свежий персонаж: ещё столько секунд игры анкета и перки ставят стартовое тело заново, без цены мышц (окно
-     * создания). Еда и тело от ГМа закрывают окно. {@link #startKey} — с чем тело ставили в последний раз.
-     */
-    public double freshSeconds;
-    public String startKey = "";
 
     /** Скользящие суммы за RP-сутки (затухание e^−t): расход, съедено, нагрузка, ккал. */
     public double daySpent, dayEaten, dayLoad;
@@ -108,7 +102,7 @@ public final class NutritionState {
     /** Сколько раз за сутки тела рвало от переедания и сколько секунд ещё считаются эти сутки. */
     public int overfillLimitHits;
     public double overfillWindowSeconds;
-    /** Особенность веса, уже применённая к телу (emaciated, overweight, obese; пусто — нет). */
+    /** Перки тела, уже применённые к телу: телосложение (emaciated, overweight, obese) и «+anorexic»; пусто — нет. */
     public String appliedBodyTrait = "";
 
     /** Старые данные (до Веса 2.0) ждут перехода: нужен игрок (рост, пол, перки) — делает сервер. Не сохраняется. */
@@ -166,8 +160,6 @@ public final class NutritionState {
         fatSet = o.fatSet;
         skillPart = o.skillPart;
         baseLean = o.baseLean;
-        freshSeconds = o.freshSeconds;
-        startKey = o.startKey;
         daySpent = o.daySpent;
         dayEaten = o.dayEaten;
         dayLoad = o.dayLoad;

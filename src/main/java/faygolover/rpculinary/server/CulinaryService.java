@@ -88,7 +88,6 @@ public final class CulinaryService {
         if (!m.initialized) {
             m.resetFood(s);
             start(p, m, b, s);
-            m.freshSeconds = FRESH_SECONDS;
             m.initialized = true;
         } else {
             migrate(p, m, b, s);
@@ -140,25 +139,29 @@ public final class CulinaryService {
         String trait = bodyTrait(p);
         double[] f = startFat(p, trait, s);
         Metabolism.startBody(m, b, f[0], f[1], s);
-        m.appliedBodyTrait = trait;
-        m.startKey = startKey(p, b);
+        m.appliedBodyTrait = bodyPerks(p);
     }
 
-    /** Сколько секунд игры новый персонаж «свежий»: анкета и перки ещё выбираются (окно создания). */
-    static final double FRESH_SECONDS = 1800;
-
-    /** Всё, от чего зависит стартовое тело: рост, пол, возраст, сырые Сила и Телосложение, перки телосложения и анорексия. */
-    static String startKey(Player p, Metabolism.Body b) {
-        return b + bodyTrait(p) + anorexic(p);
+    /** Перки тела одной строкой: телосложение и анорексия («obese+anorexic»). */
+    static String bodyPerks(Player p) {
+        return bodyTrait(p) + (anorexic(p) ? "+anorexic" : "");
     }
 
     /**
-     * Свежий персонаж: взятые перки (Сила, Телосложение, телосложение, анорексия) и поправки анкеты ставят стартовое
-     * тело заново. Мышцы от перков — часть тела, а не тренировка: пул за них не платит.
+     * Перки тела взяли или сняли (на старте после анкеты или позже в игре): жир, уставка и норма мышц — как на старте с
+     * новыми перками (§9). Мышцы идут вместе с нормой (Дистрофик худее), личная поправка остаётся.
      */
-    public static void fresh(Player p, NutritionState m, Metabolism.Body b, Settings s) {
-        m.freshSeconds = Math.max(0, m.freshSeconds - 1);
-        if (!startKey(p, b).equals(m.startKey)) start(p, m, b, s);
+    public static void applyBodyPerks(Player p, NutritionState m, Metabolism.Body b, Settings s) {
+        String perks = bodyPerks(p);
+        if (perks.equals(m.appliedBodyTrait) || !s.weightEnabled) return;
+        double base = Metabolism.leanBase(b);
+        if (m.baseLean > 0) m.leanKg = Math.max(1, m.leanKg + base - m.baseLean);
+        m.baseLean = base;
+        double[] f = startFat(p, bodyTrait(p), s);
+        double share = Math.max(Metabolism.minFat(b, s), Math.min(s.maxFatPercent, f[0])) / 100.0;
+        m.fatKg = m.leanKg * share / (1 - share);
+        m.fatSet = f[1];
+        m.appliedBodyTrait = perks;
     }
 
     /**
@@ -174,6 +177,7 @@ public final class CulinaryService {
         } else {
             Metabolism.setBody(m, b, w, f, s);
             m.fatSet = Math.max(f, Metabolism.minFat(b, s) + 2);
+            m.appliedBodyTrait = bodyPerks(p);  // перки уже были у старого тела: не пересчитывать
         }
         m.sat = Math.max(0, Math.min(1.5, m.legacyKcal / 2000.0)) * 100;
         m.gut = 0;
@@ -333,7 +337,7 @@ public final class CulinaryService {
         in.sleeping = RpCoreAPI.asleep(sp);
         in.cold = Lso.cold(sp);
         in.body = body(sp, s);
-        if (m.freshSeconds > 0) fresh(sp, m, in.body, s);
+        applyBodyPerks(sp, m, in.body, s);
         perks(sp, in, s);
         in.ownWater = thirst == 1;
         in.externalHydration = thirst == 2 ? Lso.hydration(sp) : -1;

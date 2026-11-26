@@ -238,7 +238,7 @@ public final class Metabolism {
 
     /**
      * ГМ, медкарта: вес и жир прямо. Мышцы становятся новой нормой персонажа ({@code leanOffset}), уставка — новый жир;
-     * пул ограничивается мёртвой зоной нового веса (§9). Окно свежего персонажа закрывается.
+     * пул ограничивается мёртвой зоной нового веса (§9).
      */
     public static void setBody(NutritionState m, Body b, double weightKg, double fatPercent, Settings s) {
         double w = Math.max(s.minBmi * b.h2(), weightKg);
@@ -250,19 +250,16 @@ public final class Metabolism {
         m.leanOffset = m.leanKg - (m.baseLean + m.skillPart);
         m.fatSet = f;
         m.pool = clamp(m.pool, lower(m, b, s), upper(m, b, s, 0));
-        m.freshSeconds = 0;
     }
 
     // ------------------------------------------------------------------ еда
 
     /**
      * Съесть: {@code satGain} — сытость, которую получает этот едок (с перками и плохим аппетитом), % шкалы. Приедание
-     * снижает и усвоение, и сытость (не ниже {@code monotonyUptakeMin}). Первая еда закрывает окно свежего персонажа.
-     * true — еда приелась.
+     * снижает и усвоение, и сытость (не ниже {@code monotonyUptakeMin}). true — еда приелась.
      */
     public static boolean eat(NutritionState m, Food f, double satGain, Boredom.Meal x, Settings s) {
         boolean fed = Boredom.fedUp(m, x, s);
-        m.freshSeconds = 0;
         double uptake = Boredom.uptake(m, x, s);
         Food g = f.scale(uptake);
         if (s.hungerEnabled) {
@@ -394,18 +391,17 @@ public final class Metabolism {
         return in.advancing ? 0 : faint(m, in, s, dt);
     }
 
-    /** Тело поменялось: рост, пол, перк телосложения сдвигают личную поправку (мышцы те же); рост навыков даёт мышцы сразу. */
+    /**
+     * Тело поменялось: рост и пол сдвигают личную поправку (мышцы те же); рост Силы и Телосложения (опыт, перк, ГМ) даёт
+     * мышцы сразу и без цены из пула: калории тренировки уже потрачены нагрузкой.
+     */
     static void followBody(NutritionState m, Body b, Settings s, boolean grow) {
         double base = leanBase(b);
         if (m.baseLean > 0 && Math.abs(base - m.baseLean) > 1e-9) m.leanOffset -= base - m.baseLean;
         m.baseLean = base;
         double part = skillPart(b, s);
         double up = part - m.skillPart;
-        if (grow && up > 1e-9) {
-            // Мышцы приходят вместе с уровнем (опыт — и есть тренировка); цена — из пула, как обычный рост мышц.
-            m.leanKg += up;
-            m.pool = Math.max(s.poolMin, m.pool - up * s.kcalPerKgLean / Math.max(0.01, s.weightSpeed));
-        }
+        if (grow && up > 1e-9) m.leanKg += up;
         m.skillPart = part;
     }
 

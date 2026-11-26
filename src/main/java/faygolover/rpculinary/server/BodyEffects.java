@@ -182,7 +182,6 @@ public final class BodyEffects {
         if (d.sugarUntil > nowTick) regen *= 1 + s.sugarRegenBoost;  // прилив после сладкого
         else if (d.drowsyUntil > nowTick) regen *= 0.9;
 
-        applyBodyTrait(sp, m, s);
         return new Mods(speed, cap, regen);
     }
 
@@ -243,21 +242,5 @@ public final class BodyEffects {
         if (RpCoreAPI.hasTrait(sp, RpIds.IRON_STOMACH)) k *= s.ironStomachPoison;
         if (RpCoreAPI.hasTrait(sp, RpIds.WEAK_STOMACH)) k *= s.weakStomachPoison;
         return k;
-    }
-
-    // ------------------------------------------------------------------ перк телосложения в игре
-
-    /**
-     * Перк телосложения выдан уже в игре (ГМ): жир и уставка — как на старте с этим перком (§9), мышцы те же.
-     * Один раз на перк; на старте его ставит {@code CulinaryService.start}.
-     */
-    static void applyBodyTrait(ServerPlayer sp, NutritionState m, Settings s) {
-        String trait = CulinaryService.bodyTrait(sp);
-        if (trait.isEmpty() || trait.equals(m.appliedBodyTrait) || !s.weightEnabled) return;
-        double[] f = CulinaryService.startFat(sp, trait, s);
-        double share = Math.min(s.maxFatPercent, f[0]) / 100.0;
-        m.fatKg = m.leanKg * share / (1 - share);
-        m.fatSet = f[1];
-        m.appliedBodyTrait = trait;
     }
 }
