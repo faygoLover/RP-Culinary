@@ -79,6 +79,12 @@ public final class NutritionState {
     public double skillPart;
     /** Учтённая основа цели мышц (рост, пол, перк телосложения), кг: её смена сдвигает {@link #leanOffset}, а не мышцы. */
     public double baseLean;
+    /**
+     * Свежий персонаж: ещё столько секунд игры анкета и перки ставят стартовое тело заново, без цены мышц (окно
+     * создания). Еда и тело от ГМа закрывают окно. {@link #startKey} — с чем тело ставили в последний раз.
+     */
+    public double freshSeconds;
+    public String startKey = "";
 
     /** Скользящие суммы за RP-сутки (затухание e^−t): расход, съедено, нагрузка, ккал. */
     public double daySpent, dayEaten, dayLoad;
@@ -160,6 +166,8 @@ public final class NutritionState {
         fatSet = o.fatSet;
         skillPart = o.skillPart;
         baseLean = o.baseLean;
+        freshSeconds = o.freshSeconds;
+        startKey = o.startKey;
         daySpent = o.daySpent;
         dayEaten = o.dayEaten;
         dayLoad = o.dayLoad;

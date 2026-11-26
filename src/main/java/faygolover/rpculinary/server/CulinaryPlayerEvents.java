@@ -68,9 +68,10 @@ public final class CulinaryPlayerEvents {
 
     /**
      * Игрок впервые заполнил анкету (окно создания персонажа). Питание заводится на первом тике, ещё по анкете по
-     * умолчанию (175 см, пол не указан), поэтому стартовое тело ставится заново по росту, полу и возрасту (§9).
-     * Только стандартному телу (без личной нормы мышц): выставленное ГМом, медкартой или переходом остаётся.
-     * Поправка анкеты позже — мышцы те же, сдвигается личная норма ({@code Metabolism.followBody}).
+     * умолчанию (175 см, пол не указан), поэтому стартовое тело ставится заново по росту, полу и возрасту (§9), и
+     * персонаж снова свежий: перки выбирают после анкеты ({@code CulinaryService.fresh}). Только стандартному телу (без
+     * личной нормы мышц): выставленное ГМом, медкартой или переходом остаётся. Поправка анкеты позже — мышцы те же,
+     * сдвигается личная норма ({@code Metabolism.followBody}).
      */
     public static void onProfileChanged(BodyProfileChangedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer sp) || e.before().filled() || !e.after().filled()) return;
@@ -80,6 +81,7 @@ public final class CulinaryPlayerEvents {
         if (Math.abs(d.state.leanOffset) > 1e-6) return;
         Settings s = Settings.get();
         start(sp, d.state, body(sp, s), s);
+        d.state.freshSeconds = FRESH_SECONDS;
         sync(sp, d, true);
     }
 

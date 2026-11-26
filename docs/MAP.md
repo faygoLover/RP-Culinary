@@ -29,6 +29,9 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 Первое заполнение анкеты (событие Core `BodyProfileChangedEvent` → `CulinaryPlayerEvents.onProfileChanged`) ставит
 стартовое тело заново по росту и полу: питание заводится на первом тике, ещё по анкете по умолчанию. Тело с личной
 нормой мышц (ГМ, медкарта, переход) не трогается.
+Свежий персонаж (`NutritionState.freshSeconds`, 30 минут игры после создания или первой анкеты): на шаге
+`CulinaryService.fresh` сравнивает `startKey` (рост, пол, возраст, сырые Сила и Телосложение, перки телосложения и
+анорексия) и при смене ставит стартовое тело заново, без цены мышц из пула. Первая еда и `setBody` закрывают окно.
 
 **Съел.** `LivingEntityUseItemEvent` → `server/CulinaryEating.onUseStart / onUseTick / onUseFinish`: предмет едят
 укусами (`bite`) и пьют глотками (`server/Sips`, `sip`) → `eatPortion(игрок, данные, предмет, доля)` →

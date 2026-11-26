@@ -88,6 +88,7 @@ public final class CulinaryService {
         if (!m.initialized) {
             m.resetFood(s);
             start(p, m, b, s);
+            m.freshSeconds = FRESH_SECONDS;
             m.initialized = true;
         } else {
             migrate(p, m, b, s);
@@ -140,6 +141,24 @@ public final class CulinaryService {
         double[] f = startFat(p, trait, s);
         Metabolism.startBody(m, b, f[0], f[1], s);
         m.appliedBodyTrait = trait;
+        m.startKey = startKey(p, b);
+    }
+
+    /** Сколько секунд игры новый персонаж «свежий»: анкета и перки ещё выбираются (окно создания). */
+    static final double FRESH_SECONDS = 1800;
+
+    /** Всё, от чего зависит стартовое тело: рост, пол, возраст, сырые Сила и Телосложение, перки телосложения и анорексия. */
+    static String startKey(Player p, Metabolism.Body b) {
+        return b + bodyTrait(p) + anorexic(p);
+    }
+
+    /**
+     * Свежий персонаж: взятые перки (Сила, Телосложение, телосложение, анорексия) и поправки анкеты ставят стартовое
+     * тело заново. Мышцы от перков — часть тела, а не тренировка: пул за них не платит.
+     */
+    public static void fresh(Player p, NutritionState m, Metabolism.Body b, Settings s) {
+        m.freshSeconds = Math.max(0, m.freshSeconds - 1);
+        if (!startKey(p, b).equals(m.startKey)) start(p, m, b, s);
     }
 
     /**
@@ -310,9 +329,11 @@ public final class CulinaryService {
         d.extraKcal = 0;
         d.sprintTicks = 0;
         in.water = waterUse(sp, s);
-        in.sleeping = sp.isSleeping();
+        // Сон в кровати, сидя или лёжа (/sleep) — обмен и голод медленнее.
+        in.sleeping = RpCoreAPI.asleep(sp);
         in.cold = Lso.cold(sp);
         in.body = body(sp, s);
+        if (m.freshSeconds > 0) fresh(sp, m, in.body, s);
         perks(sp, in, s);
         in.ownWater = thirst == 1;
         in.externalHydration = thirst == 2 ? Lso.hydration(sp) : -1;

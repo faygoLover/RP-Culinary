@@ -4,25 +4,25 @@
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 66 файлов, 11187 строк Java.
+Всего: 66 файлов, 11243 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
 | `faygolover.rpculinary` | 1 | 155 |
-| `faygolover.rpculinary.capability` | 1 | 241 |
+| `faygolover.rpculinary.capability` | 1 | 245 |
 | `faygolover.rpculinary.client` | 9 | 1295 |
 | `faygolover.rpculinary.config` | 1 | 40 |
-| `faygolover.rpculinary.core` | 13 | 2359 |
+| `faygolover.rpculinary.core` | 13 | 2368 |
 | `faygolover.rpculinary.data` | 2 | 142 |
-| `faygolover.rpculinary.gametest` | 3 | 1095 |
+| `faygolover.rpculinary.gametest` | 3 | 1116 |
 | `faygolover.rpculinary.integration` | 2 | 93 |
 | `faygolover.rpculinary.item` | 2 | 184 |
 | `faygolover.rpculinary.mixin` | 4 | 181 |
 | `faygolover.rpculinary.network` | 7 | 385 |
 | `faygolover.rpculinary.pack` | 1 | 35 |
-| `faygolover.rpculinary.server` | 20 | 4982 |
+| `faygolover.rpculinary.server` | 20 | 5004 |
 
 ## 2. Классы
 
@@ -30,7 +30,7 @@
 - `RpCulinary`, 155 — RP Culinary — питание для семейства RP-модов (дизайн — docs/01_design.md): сытость в калориях вместо окорочков, вода, нутриенты, вес и жир от еды.
 
 ### `faygolover.rpculinary.capability`
-- `NutritionData`, 241 — Питание игрока (сохраняется) и служебное состояние сервера (не сохраняется).
+- `NutritionData`, 245 — Питание игрока (сохраняется) и служебное состояние сервера (не сохраняется).
 
 ### `faygolover.rpculinary.client`
 - `ClientNutrition`, 130 — Что клиент знает о своём питании (от сервера).
@@ -54,10 +54,10 @@
 - `Cooking`, 120 — Навык «Кулинария» в деле (дизайн, §6.2; стадии — решения Alex 27.10.2026): стадия блюда и опыт за готовку.
 - `Food` (record), 35 — Состав порции: ккал, белки, жиры, углеводы (г), витамины (условные единицы), вода (% полоски воды).
 - `MeatFood`, 138 — КБЖУ по виду мяса (решение Alex 29.10): у фарша, обрезков, котлеты, колбасок своё питание — от 100 г сырого мяса вида, а не от предмета-основы.
-- `Metabolism`, 529 — Обмен веществ, Вес 2.0 (спецификация docs/08_weight_v2_spec_2026-11-24.md, модель docs/08_weight_v2_sim.py).
+- `Metabolism`, 532 — Обмен веществ, Вес 2.0 (спецификация docs/08_weight_v2_spec_2026-11-24.md, модель docs/08_weight_v2_sim.py).
 - `Nutrients`, 41 — Нехватка, избыток, баланс нутриентов и «приелось» (перенесено из RP Medicine).
-- `NutritionState`, 188 — Питание одного игрока (Вес 2.0, docs/08).
-- `Settings`, 617 — Числа питания.
+- `NutritionState`, 196 — Питание одного игрока (Вес 2.0, docs/08).
+- `Settings`, 615 — Числа питания.
 - `Source`, 159 — Состав мяса (решения Alex 29.10): «из кого» — по всей цепочке: туша → кусок → фарш → котлета → бургер.
 - `Weights`, 119 — Вес и стак ингредиентов (блок 2 переделки, решения Alex 28–29.10): таблица assets/rpculinary/weights.json (генерирует tools/gen_weights.py) лежит в моде и читается одинаково на сервере и клиенте — без синхронизации.
 
@@ -67,7 +67,7 @@
 
 ### `faygolover.rpculinary.gametest`
 - `CulinaryEdgeTests`, 186 — Края состояния питания: каждое поле в сохранении, смерть, возврат из Края, перезаход.
-- `CulinaryGameTests`, 736 — Проверка в настоящем сервере: еда из руки и с блока, вода, замок ванильной сытости, API для соседей.
+- `CulinaryGameTests`, 757 — Проверка в настоящем сервере: еда из руки и с блока, вода, замок ванильной сытости, API для соседей.
 - `NbtCoverage`, 173 — Проверка «каждое поле состояния попадает в сохранение и читается обратно» без ручного списка полей.
 
 ### `faygolover.rpculinary.integration`
@@ -103,9 +103,9 @@
 - `CookingService`, 414 — Готовка (дизайн, §6.2).
 - `CulinaryCommands`, 285 — /rpculinary (ГМ, уровень 2): посмотреть питание игрока, выставить сытость, воду, нутриенты, вес и жир.
 - `CulinaryEating`, 474 — Еда и питьё: укусы и глотки по ходу использования предмета, порция, еда из блока, отравление, вкусы и «приелось», сколько воды в напитке, что предмет даёт телу.
-- `CulinaryPlayerEvents`, 176 — События жизни игрока для питания: восстановление выносливости, удар, вайп персонажа, что переносится при возрождении, что отправить клиенту на входе и после возрождения, таблица еды и напитков для подсказок.
+- `CulinaryPlayerEvents`, 177 — События жизни игрока для питания: восстановление выносливости, удар, вайп персонажа, что переносится при возрождении, что отправить клиенту на входе и после возрождения, таблица еды и напитков для подсказок.
 - `CulinaryProvider`, 169 — RP Culinary — мод питания для RP Core: остальные моды семейства берут голод, воду, нутриенты и вес отсюда.
-- `CulinaryService`, 502 — Питание на сервере (дизайн, §3–4).
+- `CulinaryService`, 523 — Питание на сервере (дизайн, §3–4).
 - `CulinaryStatus`, 49 — Жалобы на питание для осмотра RP Medicine: врач слышит то же, что пациент видит у себя в окне «Питание» — голод и каждый нутриент не в норме, словами.
 - `Exotic`, 147 — Группы экзотики (собраны заново 29.10.2026, ответы Alex в галерее; состав — tools/groups_spec.py → tools/gen_groups.py → теги rpculinary:exotic/ ).
 - `ExoticEffects`, 301 — Группы экзотики действуют на того, кто ест (решения Alex 29.10.2026, группы — Exotic): от природы продукта и от того, как его приготовили.
@@ -200,7 +200,7 @@
 
 ## 8. Что берёт из RP Core и что ему даёт
 
-Методы `RpCoreAPI` (сколько вызовов): `MISC_TAB` 1, `body` 7, `bodyHandles` 2, `bodyState` 1, `dayLengthSeconds` 2, `debugCommands` 1, `grantKnowledge` 1, `handsFree` 4, `hasTrait` 35, `isSkillManaged` 2, `practice` 3, `profile` 4, `registerCommand` 6, `registerModule` 1, `registerNutrition` 1, `reportCompat` 4, `rpPerReal` 1, `sanityHit` 1, `skill` 2, `skillBase` 3, `skipFloor` 1, `sleepStage` 1, `stamina` 1, `staminaAttribute` 2, `stressImpulse` 1, `taste` 2, `timeRunning` 2.
+Методы `RpCoreAPI` (сколько вызовов): `MISC_TAB` 1, `asleep` 1, `body` 7, `bodyHandles` 2, `bodyState` 1, `dayLengthSeconds` 2, `debugCommands` 1, `grantKnowledge` 1, `handsFree` 4, `hasTrait` 35, `isSkillManaged` 2, `practice` 3, `profile` 4, `registerCommand` 6, `registerModule` 1, `registerNutrition` 1, `reportCompat` 4, `rpPerReal` 1, `sanityHit` 1, `skill` 2, `skillBase` 3, `skipFloor` 1, `sleepStage` 1, `stamina` 1, `staminaAttribute` 2, `stressImpulse` 1, `taste` 2, `timeRunning` 2.
 
 Реализует розетки: NutritionProvider ← `CulinaryProvider`; Source ← `CulinaryStatus`.
 

@@ -11,3 +11,9 @@ docs/reference/jars/
 
 # Кэш сканирования сборки для галереи (большой, пересобирается gallery/tools)
 gallery/cache/
+
+# Файлы Java LSP (jdtls) для разработки
+.classpath
+.project
+.settings/
+bin/

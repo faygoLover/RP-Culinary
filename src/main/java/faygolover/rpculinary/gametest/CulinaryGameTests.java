@@ -8,6 +8,7 @@ import faygolover.rpcore.api.RpIds;
 import faygolover.rpcore.api.event.FoodEatenEvent;
 import faygolover.rpculinary.RpCulinary;
 import faygolover.rpculinary.capability.NutritionData;
+import faygolover.rpculinary.core.Boredom;
 import faygolover.rpculinary.core.Food;
 import faygolover.rpculinary.core.Metabolism;
 import faygolover.rpculinary.core.NutritionState;
@@ -152,8 +153,28 @@ public final class CulinaryGameTests {
         n.setBody(q, 90, 30);
         RpCoreAPI.setProfile(q, new BodyProfile(BodyProfile.Sex.MALE, 25, 190, true));
         h.assertTrue(Math.abs(n.weightKg(q) - 90) < 1e-6, "выставленное ГМом тело осталось: " + n.weightKg(q));
+        h.assertTrue(state(p).freshSeconds > 0 && state(q).freshSeconds == 0, "после анкеты перки ещё ставят тело, после ГМа — нет");
         remove(h, p);
         remove(h, q);
+        h.succeed();
+    }
+
+    /** Свежий персонаж: перки и анкета ставят стартовое тело заново, пул за мышцы не платит; еда закрывает окно. */
+    @GameTest(template = T)
+    public static void freshCharacterRestartsBody(GameTestHelper h) {
+        Settings s = Settings.get();
+        ServerPlayer p = player(h);
+        NutritionState m = state(p);
+        h.assertTrue(m.freshSeconds > 0, "новый персонаж свежий");
+        double w = m.weightKg();
+        m.leanKg += 4;
+        m.pool = -1300;
+        m.startKey = "до перков";
+        CulinaryService.fresh(p, m, CulinaryService.body(p, s), s);
+        h.assertTrue(Math.abs(m.weightKg() - w) < 1e-6 && m.pool == 0, "тело заново, без долга: " + m.weightKg() + " кг, пул " + m.pool);
+        Metabolism.eat(m, new Food(100, 5, 5, 10, 1, 0), 5, new Boredom.Meal(-1, -1, "", 1, false, false), s);
+        h.assertTrue(m.freshSeconds == 0, "первая еда закрывает окно");
+        remove(h, p);
         h.succeed();
     }
 

@@ -132,6 +132,8 @@ public final class NutritionData {
         t.putDouble("fat_set", m.fatSet);
         t.putDouble("skill_part", m.skillPart);
         t.putDouble("lean_base", m.baseLean);
+        t.putDouble("fresh_s", m.freshSeconds);
+        t.putString("start_key", m.startKey);
         t.putDouble("day_spent", m.daySpent);
         t.putDouble("day_eaten", m.dayEaten);
         t.putDouble("day_load", m.dayLoad);
@@ -202,6 +204,8 @@ public final class NutritionData {
             m.fatSet = t.getDouble("fat_set");
             m.skillPart = t.getDouble("skill_part");
             m.baseLean = t.getDouble("lean_base");
+            m.freshSeconds = t.getDouble("fresh_s");
+            m.startKey = t.getString("start_key");
             m.daySpent = t.getDouble("day_spent");
             m.dayEaten = t.getDouble("day_eaten");
             m.dayLoad = t.getDouble("day_load");
