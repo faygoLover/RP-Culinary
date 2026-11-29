@@ -4,13 +4,13 @@
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 66 файлов, 11212 строк Java.
+Всего: 67 файлов, 11254 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.rpculinary` | 1 | 155 |
+| `faygolover.rpculinary` | 1 | 158 |
 | `faygolover.rpculinary.capability` | 1 | 241 |
 | `faygolover.rpculinary.client` | 9 | 1295 |
 | `faygolover.rpculinary.config` | 1 | 40 |
@@ -22,12 +22,12 @@
 | `faygolover.rpculinary.mixin` | 4 | 181 |
 | `faygolover.rpculinary.network` | 7 | 385 |
 | `faygolover.rpculinary.pack` | 1 | 35 |
-| `faygolover.rpculinary.server` | 20 | 4990 |
+| `faygolover.rpculinary.server` | 21 | 5029 |
 
 ## 2. Классы
 
 ### `faygolover.rpculinary`
-- `RpCulinary`, 155 — RP Culinary — питание для семейства RP-модов (дизайн — docs/01_design.md): сытость в калориях вместо окорочков, вода, нутриенты, вес и жир от еды.
+- `RpCulinary`, 158 — RP Culinary — питание для семейства RP-модов (дизайн — docs/01_design.md): сытость в калориях вместо окорочков, вода, нутриенты, вес и жир от еды.
 
 ### `faygolover.rpculinary.capability`
 - `NutritionData`, 241 — Питание игрока (сохраняется) и служебное состояние сервера (не сохраняется).
@@ -111,6 +111,7 @@
 - `ExoticEffects`, 301 — Группы экзотики действуют на того, кто ест (решения Alex 29.10.2026, группы — Exotic): от природы продукта и от того, как его приготовили.
 - `Feeding`, 233 — Покормить или напоить другого (решение Alex 10.11): ПКМ едой или водой по игроку или телу вышедшего, ровно 3 секунды — один укус или глоток.
 - `FoodMethods`, 71 — Способ «как приготовлено» (NutritionState#METHODS): сначала тег rpculinary:method/ (им поправлять, где угадано неверно), потом название предмета.
+- `Kitchenware`, 39 — Кухонная утварь (тег rpculinary:kitchenware: сковороды, кастрюли, чайники, мясорубки) ломается голой рукой быстро и выпадает предметом.
 - `NutritionTable`, 373 — Состав любой еды (перенесено из RP Medicine; по образцу Nutritional Balance, но количественно): базовые ингредиенты — из датапака; блюдо — сумма ингредиентов рецепта, которым оно получается, делённая на число получаемых штук (жарк…
 - `Processing`, 498 — Переработка мяса по одной части (решения Alex 29.10): вид мяса (Source) переходит на всё, что из него вышло.
 - `Provenance`, 131 — Состав через любые станции (решения Alex 29.10): «что положил — то и в блюде».
@@ -118,7 +119,7 @@
 - `SkillYield`, 59 — Функция добычи rpculinary:skill_yield (блок 3 переделки): на мясе и органах в таблицах разделки туш.
 - `Techniques`, 78 — Техники по умению (решения Alex 29.10.2026): без перка — «нельзя».
 
-Классов без описания: 0 из 66.
+Классов без описания: 0 из 67.
 
 ## 3. Подписки на события
 
@@ -146,6 +147,8 @@
 | `PatientExaminedEvent` | `CulinaryPlayerEvents.onPatientExamined` |
 | `PlayerContainerEvent.Close` | `CookingService.onContainerClose` |
 | `PlayerContainerEvent.Open` | `CookingService.onContainerOpen` |
+| `PlayerEvent.BreakSpeed` | `Kitchenware.onBreakSpeed` |
+| `PlayerEvent.HarvestCheck` | `Kitchenware.onHarvestCheck` |
 | `PlayerEvent.ItemCraftedEvent` | `CookingService.onCrafted` |
 | `PlayerEvent.ItemSmeltedEvent` | `CookingService.onSmelted` |
 | `PlayerEvent.PlayerLoggedInEvent` | `Feeding.onLogin` |

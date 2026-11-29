@@ -33,6 +33,7 @@ import faygolover.rpculinary.pack.FoodPack;
 import faygolover.rpculinary.server.Butchering;
 import faygolover.rpculinary.server.ContainerFill;
 import faygolover.rpculinary.server.CookingService;
+import faygolover.rpculinary.server.Kitchenware;
 import faygolover.rpculinary.server.CulinaryStatus;
 import faygolover.rpculinary.server.Exotic;
 import faygolover.rpculinary.server.ExoticEffects;
@@ -99,6 +100,8 @@ public class RpCulinary {
         bus.addListener(CulinaryPlayerEvents::onPatientExamined);
         bus.addListener(CulinaryPlayerEvents::onProfileChanged);
         bus.addListener(CookingService::onRightClickBlock);
+        bus.addListener(Kitchenware::onHarvestCheck);
+        bus.addListener(Kitchenware::onBreakSpeed);
         bus.addListener(CookingService::onContainerOpen);
         bus.addListener(CookingService::onContainerClose);
         bus.addListener(CookingService::onCrafted);

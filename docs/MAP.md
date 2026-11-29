@@ -71,7 +71,7 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 |---|---|---|
 | `rpculinary` | вход мода, подписки, регистрация в Core | `RpCulinary` |
 | `core` | формулы и таблицы без Minecraft (модульные тесты) | `Metabolism`, `NutritionState`, `Settings`; готовка — `Cooking`; мясо — `Source`, `MeatFood`; `Boredom`, `Nutrients`, `Conditions`; таблицы — `Weights`, `Containers`, `Cookbook` |
-| `server` | серверная механика (20 классов) | шаг — `CulinaryService`; еда — `CulinaryEating`, `Sips`, `Feeding`; состав — `NutritionTable`, `FoodMethods`; готовка — `CookingService`, `Provenance`, `Techniques`; мясо — `Butchering`, `Processing`, `SkillYield`; экзотика — `Exotic`, `ExoticEffects`; тело — `BodyEffects`; жизнь игрока — `CulinaryPlayerEvents`; Core — `CulinaryProvider`, `CulinaryStatus`; мешки — `ContainerFill`; ГМ — `CulinaryCommands` |
+| `server` | серверная механика (21 класс) | шаг — `CulinaryService`; еда — `CulinaryEating`, `Sips`, `Feeding`; состав — `NutritionTable`, `FoodMethods`; готовка — `CookingService`, `Provenance`, `Techniques`; утварь рукой (тег `rpculinary:kitchenware`) — `Kitchenware`; мясо — `Butchering`, `Processing`, `SkillYield`; экзотика — `Exotic`, `ExoticEffects`; тело — `BodyEffects`; жизнь игрока — `CulinaryPlayerEvents`; Core — `CulinaryProvider`, `CulinaryStatus`; мешки — `ContainerFill`; ГМ — `CulinaryCommands` |
 | `capability` | данные игрока | `NutritionData` |
 | `config` | привязка `Settings` к конфигу | `CulinaryConfig` |
 | `data` | правила из датапака: состав ингредиентов, вода в напитках | `NutritionRules`, `DrinkRules` |
@@ -95,6 +95,7 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 | последствие еды для тела | `server/BodyEffects` (свои), `ExoticEffects` (экзотика); настоящую болезнь — `RpCoreAPI.body().infect/condition` с простым эффектом взамен | `ExoticEffects.Medicine.infect` | без мода тела должно работать запасное |
 | влияние еды на психику | `ExoticEffects.Psyche.stress / sanityHit` (через RP Core) | «pets» | классы RP Psyche не трогать |
 | новый способ «как приготовлено» или вид еды | `core/NutritionState.METHODS / CATEGORIES`, определение — `server/FoodMethods`, тег `rpculinary:method/…` | — | индексы пишутся в сохранение: добавлять в конец |
+| утварь, которую можно быстро снять голой рукой | id в теге `data/rpculinary/tags/blocks/kitchenware.json` (`required: false`) | `candlelight:cooking_pan` | ломается за ~8 тиков и выпадает предметом (`server/Kitchenware`) |
 | станцию готовки чужого мода | `server/CookingService` (какие меню считать готовкой), состав — `Provenance` | — | миксин — только если мод кормит в обход событий (`CandlelightPlateMixin`) |
 | ступень переработки мяса | `server/Processing` | мясорубка | вид мяса (`core/Source`) должен перейти на результат |
 | рецепт в поваренную книгу | `tools/recipes_spec.py` → `gen_cookbook.py` → `assets/rpculinary/cookbook.json` | — | скрипт |
