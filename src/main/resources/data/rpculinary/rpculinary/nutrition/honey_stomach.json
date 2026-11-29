@@ -1,0 +1,11 @@
+{
+  "items": [
+    "butchery:honey_stomach"
+  ],
+  "protein": 5,
+  "fat": 1,
+  "carbs": 40,
+  "vitamins": 1,
+  "category": "sweet",
+  "per_grams": 100
+}

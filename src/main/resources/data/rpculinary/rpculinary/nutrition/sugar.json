@@ -1,11 +1,12 @@
 {
   "items": [
     "minecraft:sugar",
-    "minecraft:sugar_cane"
+    "soviet:misc/sugar"
   ],
   "protein": 0,
   "fat": 0,
-  "carbs": 10,
+  "carbs": 100,
   "vitamins": 0,
-  "category": "sweet"
+  "category": "sweet",
+  "per_grams": 100
 }

@@ -1,10 +1,12 @@
 {
   "items": [
-    "minecraft:pumpkin"
+    "minecraft:pumpkin",
+    "farmersdelight:pumpkin_slice"
   ],
-  "protein": 4,
-  "fat": 0,
-  "carbs": 26,
-  "vitamins": 20,
-  "category": "vegetables"
+  "protein": 1,
+  "fat": 0.1,
+  "carbs": 6.5,
+  "vitamins": 8,
+  "category": "vegetables",
+  "per_grams": 100
 }

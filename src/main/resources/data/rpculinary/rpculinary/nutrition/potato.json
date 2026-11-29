@@ -1,10 +1,12 @@
 {
   "items": [
-    "minecraft:potato"
+    "minecraft:potato",
+    "csfoundation:radioactive_potato"
   ],
   "protein": 2,
-  "fat": 0,
-  "carbs": 20,
-  "vitamins": 6,
-  "category": "vegetables"
+  "fat": 0.1,
+  "carbs": 17,
+  "vitamins": 7,
+  "category": "vegetables",
+  "per_grams": 100
 }

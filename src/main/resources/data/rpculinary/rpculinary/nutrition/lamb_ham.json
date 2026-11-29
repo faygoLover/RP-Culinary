@@ -1,0 +1,11 @@
+{
+  "items": [
+    "farm_and_charm:lamb_ham"
+  ],
+  "protein": 17,
+  "fat": 20,
+  "carbs": 0,
+  "vitamins": 1,
+  "category": "meat",
+  "per_grams": 100
+}

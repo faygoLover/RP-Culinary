@@ -11,7 +11,12 @@
  "result": [
   {
    "item": "farmersdelight:mutton_chops",
-   "count": 2
+   "count": 1
+  },
+  {
+   "item": "butchery:meat_scraps",
+   "count": 1,
+   "chance": 0.6
   }
  ],
  "conditions": [

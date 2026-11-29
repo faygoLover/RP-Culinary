@@ -2,9 +2,10 @@
   "items": [
     "minecraft:poisonous_potato"
   ],
-  "protein": 1,
-  "fat": 0,
-  "carbs": 10,
+  "protein": 2,
+  "fat": 0.1,
+  "carbs": 17,
   "vitamins": 0,
-  "category": "vegetables"
+  "category": "vegetables",
+  "per_grams": 100
 }

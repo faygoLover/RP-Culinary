@@ -1,0 +1,12 @@
+{
+  "items": [
+    "farmersdelight:chicken_cuts",
+    "farm_and_charm:chicken_parts"
+  ],
+  "protein": 20,
+  "fat": 8,
+  "carbs": 0,
+  "vitamins": 1,
+  "category": "meat",
+  "per_grams": 100
+}

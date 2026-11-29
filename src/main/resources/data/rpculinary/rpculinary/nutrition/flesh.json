@@ -1,0 +1,14 @@
+{
+  "items": [
+    "minecraft:rotten_flesh",
+    "butchery:flesh",
+    "csfoundation:radioactive_flesh",
+    "scpo:mystery_meat"
+  ],
+  "protein": 15,
+  "fat": 8,
+  "carbs": 0,
+  "vitamins": 0,
+  "category": "meat",
+  "per_grams": 100
+}

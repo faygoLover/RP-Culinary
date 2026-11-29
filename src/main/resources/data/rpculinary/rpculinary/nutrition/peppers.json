@@ -5,9 +5,10 @@
     "#forge:crops/chili",
     "#forge:crops/chilipepper"
   ],
-  "protein": 1,
-  "fat": 0,
-  "carbs": 5,
-  "vitamins": 15,
-  "category": "vegetables"
+  "protein": 1.9,
+  "fat": 0.4,
+  "carbs": 9,
+  "vitamins": 20,
+  "category": "vegetables",
+  "per_grams": 100
 }

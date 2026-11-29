@@ -1,0 +1,10 @@
+{
+  "items": [
+    "scpo:pizza_fleshy"
+  ],
+  "protein": 25,
+  "fat": 25,
+  "carbs": 60,
+  "vitamins": 2,
+  "category": "meat"
+}

@@ -1,0 +1,11 @@
+{
+  "items": [
+    "vinery:rotten_cherry"
+  ],
+  "protein": 0.7,
+  "fat": 0.3,
+  "carbs": 10,
+  "vitamins": 2,
+  "category": "fruit",
+  "per_grams": 100
+}

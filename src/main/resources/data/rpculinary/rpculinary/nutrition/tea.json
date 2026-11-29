@@ -6,7 +6,12 @@
     "herbalbrews:yerba_mate_tea",
     "herbalbrews:hibiscus_tea",
     "herbalbrews:lavender_tea",
-    "herbalbrews:rooibos_tea"
+    "herbalbrews:rooibos_tea",
+    "farm_and_charm:strawberry_tea_cup",
+    "farm_and_charm:nettle_tea_cup",
+    "farm_and_charm:ribwort_tea_cup",
+    "farm_and_charm:nettle_tea",
+    "farm_and_charm:ribwort_tea"
   ],
   "protein": 0,
   "fat": 0,

@@ -2,9 +2,10 @@
   "items": [
     "brewery:hops"
   ],
-  "protein": 0,
+  "protein": 2,
   "fat": 0,
-  "carbs": 1,
-  "vitamins": 1,
-  "exempt": true
+  "carbs": 2,
+  "vitamins": 2,
+  "exempt": true,
+  "per_grams": 100
 }

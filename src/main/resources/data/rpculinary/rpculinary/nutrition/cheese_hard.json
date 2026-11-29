@@ -1,0 +1,12 @@
+{
+  "items": [
+    "refurbished_furniture:cheese",
+    "sa_combat:cheese"
+  ],
+  "protein": 25,
+  "fat": 27,
+  "carbs": 1.3,
+  "vitamins": 2,
+  "category": "dairy",
+  "per_grams": 100
+}

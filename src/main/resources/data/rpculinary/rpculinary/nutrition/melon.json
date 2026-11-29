@@ -2,9 +2,10 @@
   "items": [
     "minecraft:melon_slice"
   ],
-  "protein": 0,
-  "fat": 0,
-  "carbs": 8,
+  "protein": 0.6,
+  "fat": 0.2,
+  "carbs": 7.6,
   "vitamins": 6,
-  "category": "fruit"
+  "category": "fruit",
+  "per_grams": 100
 }

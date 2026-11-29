@@ -25,24 +25,14 @@
   "butchery:raw_chuck_steak": [
    [
     "minecraft:beef",
-    24,
-    1
-   ],
-   [
-    "butchery:meat_scraps",
-    2,
+    1,
     1
    ]
   ],
   "butchery:raw_rump_steak": [
    [
     "minecraft:beef",
-    20,
-    1
-   ],
-   [
-    "butchery:meat_scraps",
-    2,
+    1,
     1
    ]
   ],
@@ -85,11 +75,6 @@
   "butchery:raw_pork_shoulder": [
    [
     "minecraft:porkchop",
-    4,
-    1
-   ],
-   [
-    "butchery:meat_scraps",
     1,
     1
    ]
@@ -133,7 +118,7 @@
   "butchery:raw_lamb_shoulder": [
    [
     "minecraft:mutton",
-    2,
+    1,
     1
    ]
   ],
@@ -152,14 +137,19 @@
   "butchery:raw_lamb_loin": [
    [
     "farmersdelight:mutton_chops",
-    2,
+    1,
     1
+   ],
+   [
+    "butchery:meat_scraps",
+    1,
+    0.6
    ]
   ],
   "butchery:raw_lamb_rib": [
    [
     "farmersdelight:mutton_chops",
-    2,
+    1,
     1
    ],
    [
@@ -183,7 +173,7 @@
   "butchery:raw_pork_belly": [
    [
     "farmersdelight:bacon",
-    20,
+    2,
     1
    ]
   ],

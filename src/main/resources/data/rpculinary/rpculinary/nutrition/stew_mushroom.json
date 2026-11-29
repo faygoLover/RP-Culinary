@@ -1,0 +1,11 @@
+{
+  "items": [
+    "minecraft:suspicious_stew",
+    "alexscaves:seething_stew"
+  ],
+  "protein": 4,
+  "fat": 1,
+  "carbs": 15,
+  "vitamins": 6,
+  "category": "mushrooms"
+}

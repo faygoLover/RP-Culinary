@@ -8,7 +8,15 @@
     "vinery:red_savanna_grapejuice",
     "vinery:white_savanna_grapejuice",
     "vinery:red_taiga_grapejuice",
-    "vinery:white_taiga_grapejuice"
+    "vinery:white_taiga_grapejuice",
+    "survival_instinct:orange_juice",
+    "survival_instinct:apple_juice",
+    "sa_combat:grape_juice_box",
+    "sa_combat:berry_juice_box",
+    "sa_combat:apple_juice_box",
+    "sa_combat:orange_juice_box",
+    "sa_combat:peach_juice_bottle",
+    "sa_combat:pineapple_juice_bottle"
   ],
   "protein": 0,
   "fat": 0,

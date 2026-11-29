@@ -1,0 +1,11 @@
+{
+  "items": [
+    "survival_instinct:cod_can",
+    "survival_instinct:tuna_can"
+  ],
+  "protein": 24,
+  "fat": 2,
+  "carbs": 0,
+  "vitamins": 2,
+  "category": "fish"
+}

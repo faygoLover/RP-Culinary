@@ -186,11 +186,12 @@ public final class CulinaryGameTests {
         Food beef = NutritionTable.get(server, Items.BEEF);
         Food steak = NutritionTable.get(server, Items.COOKED_BEEF);
         h.assertTrue(wheat != null && bread != null, "пшеница из датапака, хлеб из рецепта");
-        // Хлеб — три пшеницы по составу, но калории не больше двух ванильных оценок (5 ед. × 90 × 2).
+        // Хлеб — по составу рецепта, без подгонки к ванильной сытости (решение Alex 29.11): ваниль — три пшеницы.
         // Со сборкой (FD) хлеб — из теста в печи (рецепт верстака убран датапаком), доли другие
         if (!ModList.get().isLoaded("farmersdelight"))
             h.assertTrue(Math.abs(bread.carbs() / bread.kcal() - wheat.carbs() / wheat.kcal()) < 1e-6, "доли — как у пшеницы");
-        h.assertTrue(bread.kcal() <= 5 * Settings.get().kcalPerFoodPoint * 2 + 1e-6 && bread.kcal() >= (ModList.get().isLoaded("farmersdelight") ? 300 : 400), "хлеб " + bread.kcal() + " ккал");
+        h.assertTrue(ModList.get().isLoaded("farmersdelight") ? bread.kcal() >= wheat.kcal() - 1e-6 : Math.abs(bread.kcal() - 3 * wheat.kcal()) < 1e-6,
+                "хлеб " + bread.kcal() + " ккал, пшеница " + wheat.kcal());
         h.assertTrue(beef != null && steak != null && Math.abs(steak.kcal() - beef.kcal()) < 1e-6, "жарка состав сохраняет");
         h.assertTrue(NutritionTable.get(server, Items.STONE) == null, "камень — не еда");
         h.assertTrue(NutritionTable.category(server, Items.BREAD) == NutritionState.category("grain"), "хлеб — зерно");
@@ -227,7 +228,7 @@ public final class CulinaryGameTests {
         h.succeed();
     }
 
-    /** Торт — еда с блока: прирост ванильной сытости после клика превращается в калории торта. */
+    /** Торт — еда с блока: кусок после клика — седьмая часть состава торта (по рецепту), ваниль не считается. */
     @GameTest(template = T)
     public static void eatingFromBlockCounts(GameTestHelper h) {
         ServerPlayer p = player(h);
@@ -242,7 +243,8 @@ public final class CulinaryGameTests {
         h.getLevel().getBlockState(pos).use(h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
         tick(p, 1);
         double got = m.gut - before;
-        h.assertTrue(Math.abs(got - 2 * Settings.get().kcalPerFoodPoint) < 1e-6, "кусок торта = 2 ед. × ккал, было " + got);
+        Food cake = NutritionTable.get(h.getLevel().getServer(), Items.CAKE);
+        h.assertTrue(cake != null && Math.abs(got - cake.kcal() / 7) < 1e-6, "кусок торта = 1/7 торта, было " + got);
         h.assertTrue(p.getFoodData().getFoodLevel() == CulinaryService.FOOD_ROOM, "замок вернулся");
         // Без клика прирост ванильной сытости (подкормка на «Мирной») — не еда.
         double s2 = m.gut;

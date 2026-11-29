@@ -1,0 +1,13 @@
+{
+  "items": [
+    "survival_instinct:rotten_apple",
+    "survival_instinct:rotten_orange",
+    "zombie_extreme:rotten_apple"
+  ],
+  "protein": 0.3,
+  "fat": 0.2,
+  "carbs": 12,
+  "vitamins": 2,
+  "category": "fruit",
+  "per_grams": 100
+}

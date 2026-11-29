@@ -1,0 +1,10 @@
+{
+  "items": [
+    "alexscaves:green_soylent"
+  ],
+  "protein": 15,
+  "fat": 5,
+  "carbs": 40,
+  "vitamins": 10,
+  "category": "grain"
+}

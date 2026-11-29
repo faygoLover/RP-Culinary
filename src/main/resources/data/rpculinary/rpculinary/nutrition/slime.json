@@ -1,0 +1,12 @@
+{
+  "items": [
+    "butchery:slime_chunks",
+    "butchery:magma_chunks"
+  ],
+  "protein": 2,
+  "fat": 0,
+  "carbs": 5,
+  "vitamins": 0,
+  "category": "meat",
+  "per_grams": 100
+}

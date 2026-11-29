@@ -2,9 +2,10 @@
   "items": [
     "minecraft:kelp"
   ],
-  "protein": 1,
-  "fat": 0,
-  "carbs": 3,
-  "vitamins": 4,
-  "category": "vegetables"
+  "protein": 1.7,
+  "fat": 0.6,
+  "carbs": 9.6,
+  "vitamins": 6,
+  "category": "vegetables",
+  "per_grams": 100
 }

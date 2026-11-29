@@ -1,0 +1,29 @@
+{
+  "items": [
+    "sa_combat:cola",
+    "sa_combat:pepsi",
+    "sa_combat:fanta_orange_soda",
+    "sa_combat:fanta_grape_soda",
+    "sa_combat:guarana_soda",
+    "survival_instinct:red_soda",
+    "survival_instinct:blue_soda",
+    "survival_instinct:lemon_soda",
+    "survival_instinct:energy_can",
+    "survival_instinct:monster_can",
+    "zombie_extreme:soda",
+    "scpo:cotton_soda_can",
+    "scpo:coke_can",
+    "scpo:carmin_soda",
+    "scpo:stitch_soda",
+    "scpo:redacted_soda_can",
+    "alexscaves:purple_soda_bottle",
+    "cybernetic_system:soda_strenght",
+    "cybernetic_system:soda_haste",
+    "cybernetic_system:soda_absorption"
+  ],
+  "protein": 0,
+  "fat": 0,
+  "carbs": 35,
+  "vitamins": 0,
+  "exempt": true
+}

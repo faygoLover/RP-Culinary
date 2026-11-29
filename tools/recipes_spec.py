@@ -232,24 +232,36 @@ def generate(out, read_json, D):
             disable(r['id'])
     # Сырая котлета — из фарша на доске
     cut('raw_patty', '#rpculinary:mince', [('farmersdelight:minced_beef', 1, 1)])
-    # Крупные куски → порции. Кусок с весом в NBT режет RP Culinary по весу (Butchering.onBoard, блок 4); рецепт — для JEI и кусков без веса
+    # Крупные куски → порции. Кусок с весом в NBT режет RP Culinary по весу (Butchering.onBoard, блок 4); рецепт — для JEI и кусков без веса:
+    # масса сходится с номиналом из weights.json (кусок 250 г — одна порция 250 г; решение Alex 29.11 «всё от граммов»)
     for src, res, n, extra in [
-            ('butchery:raw_chuck_steak', 'minecraft:beef', 24, [('butchery:meat_scraps', 2, 1)]),
-            ('butchery:raw_rump_steak', 'minecraft:beef', 20, [('butchery:meat_scraps', 2, 1)]),
+            ('butchery:raw_chuck_steak', 'minecraft:beef', 1, []),
+            ('butchery:raw_rump_steak', 'minecraft:beef', 1, []),
             ('butchery:raw_ribeye_steak', 'minecraft:beef', 1, [('butchery:meat_scraps', 1, 0.6)]),
             ('butchery:raw_tbone_steak', 'minecraft:beef', 1, [('minecraft:bone', 1, 1)]),
             ('butchery:raw_sirloin_steak', 'minecraft:beef', 1, [('butchery:meat_scraps', 1, 0.6)]),
-            ('butchery:raw_pork_shoulder', 'minecraft:porkchop', 4, [('butchery:meat_scraps', 1, 1)]),
+            ('butchery:raw_pork_shoulder', 'minecraft:porkchop', 1, []),
             ('butchery:raw_pork_loin', 'minecraft:porkchop', 1, [('butchery:meat_scraps', 1, 0.6)]),
             ('butchery:raw_pork_leg', 'minecraft:porkchop', 2, [('minecraft:bone', 1, 1)]),
             ('butchery:raw_ham', 'minecraft:porkchop', 6, [('minecraft:bone', 1, 1)]),
-            ('butchery:raw_lamb_shoulder', 'minecraft:mutton', 2, []),
+            ('butchery:raw_lamb_shoulder', 'minecraft:mutton', 1, []),
             ('farm_and_charm:lamb_ham', 'minecraft:mutton', 2, [('minecraft:bone', 1, 1)]),
-            ('butchery:raw_lamb_loin', 'farmersdelight:mutton_chops', 2, []),
-            ('butchery:raw_lamb_rib', 'farmersdelight:mutton_chops', 2, [('minecraft:bone', 1, 1)]),
+            ('butchery:raw_lamb_loin', 'farmersdelight:mutton_chops', 1, [('butchery:meat_scraps', 1, 0.6)]),
+            ('butchery:raw_lamb_rib', 'farmersdelight:mutton_chops', 1, [('minecraft:bone', 1, 1)]),
             ('butchery:raw_lamb_sirloin', 'minecraft:mutton', 1, [('butchery:meat_scraps', 1, 0.6)])]:
         cut(src.split(':')[1], src, [(res, n, 1)] + extra)
-    cut('pork_belly', 'butchery:raw_pork_belly', [('farmersdelight:bacon', 20, 1)])
+    cut('pork_belly', 'butchery:raw_pork_belly', [('farmersdelight:bacon', 2, 1)])
+    # Овощи FD на доске — по весу частей (решение Alex 29.11): кочан 1 кг → 10 листьев по 100 г, тыква 3 кг → 20 ломтиков по 150 г
+    # Мука и тесто F&C — один к одному (было: колос → 4 муки, мука → 5 теста, тесто → 3 хлеба — калории колоса размазывались в ноль)
+    for rid, n in [('farmersdelight:cutting/cabbage', 10), ('farmersdelight:cutting/pumpkin', 20), ('farm_and_charm:mincer/flour', 1),
+                   ('farm_and_charm:crafting_bowl/dough', 1), ('farm_and_charm:stove/farmers_bread', 1)]:
+        ns, path = rid.split(':', 1)
+        orig = read_json(f'data/{ns}/recipes/{path}.json')
+        if orig:
+            obj = json.loads(json.dumps(orig))
+            res = obj['result']
+            (res[0] if isinstance(res, list) else res)['count'] = n
+            out(f'{ns}/recipes/{path}.json', obj)
     cut('chicken_carcass', 'minecraft:chicken', [('farmersdelight:chicken_cuts', 2, 1), ('farm_and_charm:chicken_parts', 2, 1), ('minecraft:bone', 1, 1)])
     cut('chicken_leg', 'butchery:raw_chicken_leg', [('farm_and_charm:chicken_parts', 2, 1), ('minecraft:bone', 1, 0.5)])
     cut('cod_fillet', 'butchery:raw_cod_fillet', [('farmersdelight:cod_slice', 6, 1)])

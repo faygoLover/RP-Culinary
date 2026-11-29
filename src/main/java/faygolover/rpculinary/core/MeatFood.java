@@ -49,22 +49,26 @@ public final class MeatFood {
     private static final double[] OFFAL = {20.0, 4.0, 3.0};
     private static final double[] UNKNOWN = {18.0, 10.0, 0.7};
 
-    /** Форма мяса: вес сырого мяса в штуке (г), множители белка и жира, вид-основа спрайта (для подкраски). */
-    public record Form(int rawGrams, double protein, double fat, String nativeSpecies, String gender) {}
+    /**
+     * Форма мяса: вес сырого мяса в штуке (г; у жареного — вес сырого исходника), множители белка и жира, вид-основа
+     * спрайта (для подкраски), род слова, вид мяса без пометки (фарш из говядины — корова, колбаски — свинья).
+     */
+    public record Form(int rawGrams, double protein, double fat, String nativeSpecies, String gender, String meat) {}
 
     /** Формы, у которых питание и цвет — от вида (подкраска, «домашний»). */
     public static final Map<String, Form> FORMS = Map.ofEntries(
-            Map.entry("farm_and_charm:minced_beef", new Form(250, 1, 1, "cow", "m")),
-            Map.entry("butchery:raw_beef_mince", new Form(250, 1, 1, "sheep", "m")),
-            Map.entry("butchery:raw_lamb_mince", new Form(250, 1, 1, "pig", "m")),
-            Map.entry("butchery:meat_scraps", new Form(250, 0.6, 1.8, "pig", "pl")),
-            Map.entry("farmersdelight:minced_beef", new Form(250, 1, 1, "cow", "f")),
-            Map.entry("farmersdelight:beef_patty", new Form(250, 1, 1, "cow", "f")),
-            Map.entry("butchery:raw_sausage", new Form(1000, 0.9, 1.1, "pig", "pl")),
-            Map.entry("butchery:cooked_sausage", new Form(1000, 0.9, 1.1, "pig", "pl")),
-            Map.entry("butchery:raw_blood_sausage", new Form(1000, 0.8, 1.0, "pig", "f")),
-            Map.entry("butchery:cooked_blood_sausage", new Form(1000, 0.8, 1.0, "pig", "f")),
-            Map.entry("brewery:sausage", new Form(250, 0.9, 1.1, "pig", "f")));
+            Map.entry("farm_and_charm:minced_beef", new Form(250, 1, 1, "cow", "m", "cow")),
+            Map.entry("butchery:raw_beef_mince", new Form(250, 1, 1, "sheep", "m", "cow")),
+            Map.entry("butchery:raw_lamb_mince", new Form(250, 1, 1, "pig", "m", "sheep")),
+            Map.entry("butchery:meat_scraps", new Form(250, 0.6, 1.8, "pig", "pl", "pig")),
+            Map.entry("farmersdelight:minced_beef", new Form(250, 1, 1, "cow", "f", "cow")),
+            Map.entry("farmersdelight:beef_patty", new Form(250, 1, 1, "cow", "f", "cow")),
+            // Связка — 4 колбаски по 250 г сырого (решение Alex 29.11); жареная легче (700 г), мяса в ней столько же.
+            Map.entry("butchery:raw_sausage", new Form(1000, 0.9, 1.1, "pig", "pl", "pig")),
+            Map.entry("butchery:cooked_sausage", new Form(1000, 0.9, 1.1, "pig", "pl", "pig")),
+            Map.entry("butchery:raw_blood_sausage", new Form(1000, 0.8, 1.0, "pig", "f", "pig")),
+            Map.entry("butchery:cooked_blood_sausage", new Form(1000, 0.8, 1.0, "pig", "f", "pig")),
+            Map.entry("brewery:sausage", new Form(250, 0.9, 1.1, "pig", "f", "pig")));
     /** Фарш из обрезков жирнее, мяса в нём меньше (2 обрезка → 1 фарш). */
     public static final String FATTY = "rpculinary:fatty", OFFAL_FORM = "rpculinary:offal";
 
@@ -82,6 +86,22 @@ public final class MeatFood {
 
     static double[] profile(String species) {
         return SPECIES.getOrDefault(species, UNKNOWN);
+    }
+
+    /**
+     * Форма без пометки (в таблице еды и в рецептах): мясо её вида по умолчанию на вес формы, углеводы и вода — из
+     * правила или рецепта (кровь, крупа, специи). Помеченная штука считается так же, но по своему составу ({@link #adjust}).
+     */
+    public static Food formFood(Form fm, Food base) {
+        return formFood(fm, base, Map.of(fm.meat(), 1), fm.rawGrams(), false, false);
+    }
+
+    private static Food formFood(Form fm, Food base, Map<String, Integer> parts, double grams, boolean offal, boolean fatty) {
+        Food m = meat(parts, grams, offal);
+        if (m == null) return base;
+        double pm = fm.protein() * (fatty ? 0.7 : 1), fmul = fm.fat() * (fatty ? 1.5 : 1);
+        return new Food(m.protein() * pm * 4 + m.fat() * fmul * 9 + base.carbs() * 4, m.protein() * pm, m.fat() * fmul,
+                base.carbs(), m.vitamins(), base.water());
     }
 
     /** Питание {@code grams} сырого мяса по составу (доли) — белок, жир, витамины; ккал = 4·Б + 9·Ж. */
@@ -104,29 +124,27 @@ public final class MeatFood {
      * Питание продукта с учётом состава: формы (фарш, обрезки, котлета, колбаски) — от вида целиком; прочее (блюдо) —
      * рецепт, где мясная часть {@code meatPart} пересчитана по составу. Без пометки — как есть.
      */
-    public static Food adjust(ItemStack st, Food base, Food meatPart) {
+    public static Food adjust(ItemStack st, Food base, Food meatPart, double meatGrams) {
         if (base == null || !Source.marked(st)) return base;
         var parts = Source.parts(st);
         Form fm = form(st);
         boolean offal = st.getTag() != null && st.getTag().getBoolean(OFFAL_FORM);
         if (fm != null) {
             int g = Weights.nbtGrams(st);
-            double grams = g > 0 ? g : fm.rawGrams();
             boolean fatty = st.getTag() != null && st.getTag().getBoolean(FATTY);
-            Food m = meat(parts, grams, offal);
-            if (m == null) return base;
-            double pm = fm.protein() * (fatty ? 0.7 : 1), fmul = fm.fat() * (fatty ? 1.5 : 1);
-            return new Food(m.protein() * pm * 4 + m.fat() * fmul * 9 + base.carbs() * 4, m.protein() * pm, m.fat() * fmul,
-                    base.carbs(), m.vitamins(), base.water());
+            return formFood(fm, base, parts, g > 0 ? g : fm.rawGrams(), offal, fatty);
         }
         // Крупный кусок с весом в NBT: мясная часть — на весь вес, как и base.
-        return dish(base, meatPart == null ? null : meatPart.scale(Weights.nutritionFactor(st)), parts);
+        double k = Weights.nutritionFactor(st);
+        return dish(base, meatPart == null ? null : meatPart.scale(k), meatGrams * k, parts);
     }
 
-    /** Блюдо: мясная часть рецепта (по белку — сколько граммов мяса) заменяется мясом состава. */
-    public static Food dish(Food base, Food meatPart, Map<String, Integer> parts) {
+    /**
+     * Блюдо: мясная часть рецепта ({@code meatGrams} сырого мяса; неизвестно — оценка по белку) заменяется мясом состава.
+     */
+    public static Food dish(Food base, Food meatPart, double meatGrams, Map<String, Integer> parts) {
         if (meatPart == null || meatPart.protein() <= 0 || parts.isEmpty()) return base;
-        double grams = meatPart.protein() / UNKNOWN[0] * 100;
+        double grams = meatGrams > 0 ? meatGrams : meatPart.protein() / UNKNOWN[0] * 100;
         Food m = meat(parts, grams, false);
         if (m == null) return base;
         double p = Math.max(0, base.protein() - meatPart.protein() + m.protein());

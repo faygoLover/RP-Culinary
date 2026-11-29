@@ -1,0 +1,11 @@
+{
+  "items": [
+    "farm_and_charm:rotten_tomato"
+  ],
+  "protein": 0.9,
+  "fat": 0.2,
+  "carbs": 3,
+  "vitamins": 2,
+  "category": "vegetables",
+  "per_grams": 100
+}

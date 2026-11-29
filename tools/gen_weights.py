@@ -59,19 +59,28 @@ GROUPS = {
     (50, 64): ['minecraft:sweet_berries', 'minecraft:glow_berries', 'farm_and_charm:strawberry', 'vinery:cherry', 'minecraft:cocoa_beans',
                'herbalbrews:coffee_beans', 'alexscaves:pine_nuts', 'brewery:hops'],
     (60, 16): ['minecraft:egg', 'minecraft:turtle_egg'],
-    (1000, 8): ['farmersdelight:cabbage', 'farm_and_charm:lettuce', 'farm_and_charm:flour', 'refurbished_furniture:wheat_flour'],
+    (1000, 8): ['farmersdelight:cabbage', 'farm_and_charm:lettuce'],
     (100, 32): ['farmersdelight:cabbage_leaf', 'minecraft:wheat', 'farm_and_charm:barley', 'farm_and_charm:oat', 'farmersdelight:rice',
                 'minecraft:sugar', 'butchery:salt', 'mekanism:salt', 'refurbished_furniture:sea_salt', 'farm_and_charm:butter', 'sa_combat:butter',
-                'farm_and_charm:yeast', 'minecraft:dried_kelp'],
-    (500, 16): ['farmersdelight:wheat_dough', 'farm_and_charm:dough', 'refurbished_furniture:dough', 'candlelight:dough', 'farmersdelight:raw_pasta',
-                'farm_and_charm:raw_pasta', 'refurbished_furniture:cheese', 'sa_combat:cheese', 'candlelight:mozzarella', 'minecraft:bread',
-                'farm_and_charm:farmers_bread'],
+                'minecraft:dried_kelp'],
+    (10, 64): ['farm_and_charm:yeast'],
     (3000, 4): ['minecraft:pumpkin', 'minecraft:melon'],
-    (500, 16): ['farmersdelight:milk_bottle'],
 }
+# Ключи словаря не повторять: второй такой же затирает первый (так до 29.11 пропали веса теста, сыра и хлеба)
+GROUPS[(500, 16)] = ['farmersdelight:milk_bottle']
+# Сыр — 100 г (литр молока → 2 сыра); мука, тесто, хлеб, макароны — вес по рецепту (решение Alex 29.11 «всё от граммов»)
+GROUPS[(100, 32)] += ['refurbished_furniture:cheese', 'sa_combat:cheese', 'candlelight:mozzarella']
 for (g, st), ids in GROUPS.items():
     for i in ids:
         W.setdefault(i, [g, st])
+# Продукты из спецификации состава (tools/nutrition_spec.py), которых ещё нет в таблице: вес штуки «w»
+sys.path.insert(0, HERE)
+import nutrition_spec as NS
+for r in NS.RULES:
+    if r.get('w') and r['per']:
+        for i in r['items']:
+            if not i.startswith('#'):
+                W.setdefault(i, [r['w'], r['stack'] if r.get('stack') is not None else 16])  # стак 0 — родной
 # Мешки и ящики с продуктами — стак 1 (содержимое — блок 6)
 BAGS = ['farm_and_charm:beetroot_bag', 'farm_and_charm:carrot_bag', 'farm_and_charm:corn_bag', 'farm_and_charm:flour_bag', 'farm_and_charm:lettuce_bag',
         'farm_and_charm:oat_bag', 'farm_and_charm:onion_bag', 'farm_and_charm:potato_bag', 'farm_and_charm:strawberry_bag', 'farm_and_charm:tomato_bag',

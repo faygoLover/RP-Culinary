@@ -1,9 +1,12 @@
 {
-  "_comment": "Сладкое (30.10): обычные цифры на штуку, без фанатизма — сытость сладкого от его калорий.",
   "items": [
     "supplementaries:candy",
     "scpo:candy_pink",
-    "scpo:zombie_candy"
+    "scpo:zombie_candy",
+    "scpo:candyred",
+    "scpo:candygreen",
+    "scpo:scp_1079_candy",
+    "alexscaves:jelly_bean"
   ],
   "protein": 0,
   "fat": 0,

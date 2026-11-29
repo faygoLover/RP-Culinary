@@ -1,0 +1,11 @@
+{
+  "items": [
+    "sa_combat:energy_bar",
+    "sa_combat:granola_bar"
+  ],
+  "protein": 7,
+  "fat": 8,
+  "carbs": 38,
+  "vitamins": 2,
+  "category": "grain"
+}

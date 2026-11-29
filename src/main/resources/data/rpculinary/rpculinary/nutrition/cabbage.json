@@ -1,13 +1,12 @@
 {
   "items": [
     "farmersdelight:cabbage",
-    "farm_and_charm:lettuce",
-    "kaleidoscope_cookery:lettuce",
-    "#forge:crops/lettuce"
+    "farmersdelight:cabbage_leaf"
   ],
-  "protein": 1,
-  "fat": 0,
-  "carbs": 6,
+  "protein": 1.3,
+  "fat": 0.1,
+  "carbs": 5.8,
   "vitamins": 12,
-  "category": "vegetables"
+  "category": "vegetables",
+  "per_grams": 100
 }

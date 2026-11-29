@@ -1,10 +1,12 @@
 {
   "items": [
-    "minecraft:carrot"
+    "minecraft:carrot",
+    "csfoundation:radioactive_carrot"
   ],
-  "protein": 1,
-  "fat": 0,
+  "protein": 0.9,
+  "fat": 0.2,
   "carbs": 10,
-  "vitamins": 10,
-  "category": "vegetables"
+  "vitamins": 12,
+  "category": "vegetables",
+  "per_grams": 100
 }

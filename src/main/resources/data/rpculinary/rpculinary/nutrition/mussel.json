@@ -1,0 +1,12 @@
+{
+  "items": [
+    "alexscaves:cooked_mussel"
+  ],
+  "protein": 24,
+  "fat": 4.5,
+  "carbs": 7,
+  "vitamins": 3,
+  "category": "fish",
+  "raw": false,
+  "per_grams": 100
+}

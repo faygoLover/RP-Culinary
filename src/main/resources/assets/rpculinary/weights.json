@@ -1,15 +1,71 @@
 {
  "_": "генерируется tools/gen_weights.py; [граммы, стак]",
  "items": {
+  "alexscaves:cooked_mussel": [
+   100,
+   32
+  ],
   "alexscaves:dinosaur_chop": [
    250,
    16
+  ],
+  "alexscaves:giant_sweetberry": [
+   500,
+   16
+  ],
+  "alexscaves:lanternfish": [
+   500,
+   8
   ],
   "alexscaves:pine_nuts": [
    50,
    64
   ],
+  "alexscaves:radgill": [
+   500,
+   8
+  ],
+  "alexscaves:sea_pig": [
+   150,
+   16
+  ],
+  "alexscaves:stinky_fish": [
+   500,
+   8
+  ],
+  "alexscaves:trilocaris_tail": [
+   500,
+   8
+  ],
+  "alexscaves:tripodfish": [
+   500,
+   8
+  ],
+  "alexscaves:vesper_wing": [
+   20,
+   0
+  ],
   "alexsmobs:banana": [
+   150,
+   32
+  ],
+  "alexsmobs:blobfish": [
+   500,
+   8
+  ],
+  "alexsmobs:boiled_emu_egg": [
+   600,
+   8
+  ],
+  "alexsmobs:cosmic_cod": [
+   500,
+   8
+  ],
+  "alexsmobs:flying_fish": [
+   500,
+   8
+  ],
+  "alexsmobs:gongylidia": [
    150,
    32
   ],
@@ -17,9 +73,21 @@
    250,
    16
   ],
+  "alexsmobs:lobster_tail": [
+   150,
+   16
+  ],
+  "alexsmobs:maggot": [
+   20,
+   0
+  ],
   "alexsmobs:moose_ribs": [
    250,
    16
+  ],
+  "alexsmobs:raw_catfish": [
+   500,
+   8
   ],
   "biomesoplenty:glowshroom": [
    150,
@@ -51,6 +119,10 @@
   ],
   "butchery:brain": [
    250,
+   16
+  ],
+  "butchery:calamari": [
+   150,
    16
   ],
   "butchery:cooked_bat_meat": [
@@ -229,9 +301,49 @@
    100,
    32
   ],
+  "butchery:elder_guardian_eye": [
+   500,
+   8
+  ],
+  "butchery:enderman_intestines": [
+   250,
+   16
+  ],
+  "butchery:enderman_kidney": [
+   250,
+   16
+  ],
+  "butchery:enderman_liver": [
+   250,
+   16
+  ],
+  "butchery:enderman_lungs": [
+   250,
+   16
+  ],
+  "butchery:enderman_stomach": [
+   250,
+   16
+  ],
+  "butchery:eye": [
+   50,
+   32
+  ],
+  "butchery:flesh": [
+   250,
+   0
+  ],
+  "butchery:frog_heart": [
+   50,
+   32
+  ],
   "butchery:heart": [
    250,
    16
+  ],
+  "butchery:honey_stomach": [
+   100,
+   32
   ],
   "butchery:intestines": [
    100,
@@ -249,13 +361,25 @@
    250,
    16
   ],
+  "butchery:magma_chunks": [
+   250,
+   0
+  ],
   "butchery:meat_scraps": [
    250,
    16
   ],
+  "butchery:poison_sac": [
+   50,
+   32
+  ],
   "butchery:raw_bat_meat": [
    100,
    32
+  ],
+  "butchery:raw_bee_back_meat": [
+   250,
+   16
   ],
   "butchery:raw_beef_mince": [
    250,
@@ -269,6 +393,10 @@
    100,
    32
   ],
+  "butchery:raw_brown_axolotl_fillet": [
+   150,
+   16
+  ],
   "butchery:raw_camel_meat": [
    250,
    16
@@ -276,6 +404,10 @@
   "butchery:raw_cat_meat": [
    250,
    16
+  ],
+  "butchery:raw_cave_spider_leg": [
+   100,
+   32
   ],
   "butchery:raw_chicken_leg": [
    250,
@@ -293,8 +425,16 @@
    600,
    8
   ],
+  "butchery:raw_creeper_leg": [
+   100,
+   32
+  ],
   "butchery:raw_creeper_steak": [
    250,
+   16
+  ],
+  "butchery:raw_cyan_axolotl_fillet": [
+   150,
    16
   ],
   "butchery:raw_dolphin_meat": [
@@ -305,13 +445,37 @@
    250,
    16
   ],
+  "butchery:raw_dragon_meat": [
+   250,
+   16
+  ],
+  "butchery:raw_elder_guardian_meat": [
+   250,
+   16
+  ],
   "butchery:raw_enderman_steak": [
+   250,
+   16
+  ],
+  "butchery:raw_endermite_chunks": [
+   100,
+   32
+  ],
+  "butchery:raw_evoker_meat": [
    250,
    16
   ],
   "butchery:raw_fox_meat": [
    250,
    16
+  ],
+  "butchery:raw_gold_axolotl_fillet": [
+   150,
+   16
+  ],
+  "butchery:raw_gray_frog_leg": [
+   100,
+   32
   ],
   "butchery:raw_green_frog_leg": [
    100,
@@ -353,6 +517,10 @@
    400,
    8
   ],
+  "butchery:raw_leg_of_lamb": [
+   250,
+   16
+  ],
   "butchery:raw_llama_steak": [
    250,
    16
@@ -365,8 +533,20 @@
    250,
    16
   ],
+  "butchery:raw_orange_frog_leg": [
+   100,
+   32
+  ],
   "butchery:raw_panda_steak": [
    250,
+   16
+  ],
+  "butchery:raw_pillager_meat": [
+   250,
+   16
+  ],
+  "butchery:raw_pink_axolotl_fillet": [
+   150,
    16
   ],
   "butchery:raw_polar_bear_meat": [
@@ -389,6 +569,10 @@
    250,
    16
   ],
+  "butchery:raw_pufferfish": [
+   500,
+   8
+  ],
   "butchery:raw_ravager_meat": [
    250,
    16
@@ -408,6 +592,10 @@
   "butchery:raw_sausage": [
    1000,
    4
+  ],
+  "butchery:raw_shulker_meat": [
+   250,
+   16
   ],
   "butchery:raw_silverfish_chunks": [
    100,
@@ -437,7 +625,19 @@
    250,
    16
   ],
+  "butchery:raw_villager_steak": [
+   250,
+   16
+  ],
+  "butchery:raw_vindicator_meat": [
+   250,
+   16
+  ],
   "butchery:raw_warden_meat": [
+   250,
+   16
+  ],
+  "butchery:raw_witch_meat": [
    250,
    16
   ],
@@ -445,13 +645,77 @@
    250,
    16
   ],
+  "butchery:rawhumanmeat": [
+   250,
+   16
+  ],
+  "butchery:rotten_heart": [
+   250,
+   16
+  ],
+  "butchery:rotten_intestines": [
+   250,
+   16
+  ],
+  "butchery:rotten_kidney": [
+   250,
+   16
+  ],
+  "butchery:rotten_liver": [
+   250,
+   16
+  ],
+  "butchery:rotten_lungs": [
+   250,
+   16
+  ],
+  "butchery:rotten_stomach": [
+   250,
+   16
+  ],
   "butchery:salt": [
    100,
    32
   ],
+  "butchery:slime_chunks": [
+   250,
+   0
+  ],
   "butchery:stomach": [
    250,
    16
+  ],
+  "butchery:tentacles": [
+   150,
+   16
+  ],
+  "butchery:withered_heart": [
+   250,
+   16
+  ],
+  "candlelight:mozzarella": [
+   100,
+   32
+  ],
+  "clanginghowl:hematoma_lump": [
+   50,
+   32
+  ],
+  "csfoundation:radioactive_carrot": [
+   150,
+   32
+  ],
+  "csfoundation:radioactive_flesh": [
+   250,
+   0
+  ],
+  "csfoundation:radioactive_potato": [
+   150,
+   32
+  ],
+  "farm_and_charm:bacon": [
+   100,
+   32
   ],
   "farm_and_charm:barley": [
    100,
@@ -480,10 +744,6 @@
   "farm_and_charm:corn_bag": [
    0,
    1
-  ],
-  "farm_and_charm:flour": [
-   1000,
-   8
   ],
   "farm_and_charm:flour_bag": [
    0,
@@ -525,6 +785,10 @@
    0,
    1
   ],
+  "farm_and_charm:rotten_tomato": [
+   150,
+   32
+  ],
   "farm_and_charm:strawberry": [
    50,
    64
@@ -542,8 +806,8 @@
    1
   ],
   "farm_and_charm:yeast": [
-   100,
-   32
+   10,
+   64
   ],
   "farmersdelight:bacon": [
    100,
@@ -661,6 +925,50 @@
    50,
    64
   ],
+  "immersive_weathering:azalea_flowers": [
+   20,
+   0
+  ],
+  "immersive_weathering:enchanted_golden_moss_clump": [
+   20,
+   0
+  ],
+  "immersive_weathering:moss_clump": [
+   20,
+   0
+  ],
+  "kaleidoscope_cookery:green_chili": [
+   50,
+   64
+  ],
+  "kaleidoscope_cookery:lettuce": [
+   300,
+   16
+  ],
+  "kaleidoscope_cookery:red_chili": [
+   50,
+   64
+  ],
+  "kaleidoscope_cookery:tomato": [
+   150,
+   32
+  ],
+  "kaleidoscope_tavern:gold_grape": [
+   150,
+   32
+  ],
+  "kaleidoscope_tavern:grape": [
+   150,
+   32
+  ],
+  "kaleidoscope_tavern:green_grape": [
+   150,
+   32
+  ],
+  "kaleidoscope_tavern:ice_grape": [
+   150,
+   32
+  ],
   "mekanism:salt": [
    100,
    32
@@ -692,6 +1000,10 @@
   "minecraft:chicken": [
    800,
    4
+  ],
+  "minecraft:chorus_fruit": [
+   150,
+   0
   ],
   "minecraft:cocoa_beans": [
    50,
@@ -729,6 +1041,10 @@
    1400,
    4
   ],
+  "minecraft:crimson_fungus": [
+   150,
+   32
+  ],
   "minecraft:dried_kelp": [
    100,
    32
@@ -749,6 +1065,10 @@
    150,
    32
   ],
+  "minecraft:kelp": [
+   100,
+   0
+  ],
   "minecraft:melon": [
    3000,
    4
@@ -761,6 +1081,10 @@
    250,
    16
   ],
+  "minecraft:poisonous_potato": [
+   150,
+   32
+  ],
   "minecraft:porkchop": [
    250,
    16
@@ -768,6 +1092,10 @@
   "minecraft:potato": [
    150,
    32
+  ],
+  "minecraft:pufferfish": [
+   500,
+   8
   ],
   "minecraft:pumpkin": [
    3000,
@@ -781,25 +1109,49 @@
    150,
    32
   ],
+  "minecraft:rotten_flesh": [
+   250,
+   0
+  ],
   "minecraft:salmon": [
    2000,
    4
+  ],
+  "minecraft:spider_eye": [
+   50,
+   0
   ],
   "minecraft:sugar": [
    100,
    32
   ],
+  "minecraft:sugar_cane": [
+   100,
+   0
+  ],
   "minecraft:sweet_berries": [
    50,
    64
+  ],
+  "minecraft:tropical_fish": [
+   500,
+   8
   ],
   "minecraft:turtle_egg": [
    60,
    16
   ],
+  "minecraft:warped_fungus": [
+   150,
+   32
+  ],
   "minecraft:wheat": [
    100,
    32
+  ],
+  "quark:ancient_fruit": [
+   150,
+   16
   ],
   "quark:apple_crate": [
    0,
@@ -821,6 +1173,10 @@
    0,
    1
   ],
+  "quark:crab_leg": [
+   150,
+   16
+  ],
   "quark:glowberry_sack": [
    0,
    1
@@ -841,19 +1197,79 @@
    0,
    1
   ],
-  "refurbished_furniture:sea_salt": [
+  "refurbished_furniture:cheese": [
    100,
    32
   ],
-  "refurbished_furniture:wheat_flour": [
-   1000,
-   8
+  "refurbished_furniture:sea_salt": [
+   100,
+   32
   ],
   "sa_combat:butter": [
    100,
    32
   ],
+  "sa_combat:cheese": [
+   100,
+   32
+  ],
+  "scpo:mystery_meat": [
+   250,
+   0
+  ],
+  "soviet:misc/sugar": [
+   100,
+   32
+  ],
+  "stardew_fishing:blazing_oarfish": [
+   500,
+   8
+  ],
+  "stardew_fishing:chromatic_arapaima": [
+   500,
+   8
+  ],
+  "stardew_fishing:crystalline_snakehead": [
+   500,
+   8
+  ],
+  "stardew_fishing:cyclops_mahimahi": [
+   500,
+   8
+  ],
+  "stardew_fishing:demon_gar": [
+   500,
+   8
+  ],
+  "stardew_fishing:golden_snook": [
+   500,
+   8
+  ],
+  "stardew_fishing:goliath_grouper": [
+   500,
+   8
+  ],
+  "stardew_fishing:sabretoothed_tigerfish": [
+   500,
+   8
+  ],
+  "stardew_fishing:storm_tarpon": [
+   500,
+   8
+  ],
+  "stardew_fishing:vampire_payara": [
+   500,
+   8
+  ],
   "survival_instinct:orange": [
+   150,
+   32
+  ],
+  "survival_instinct:rotten_apple": [
+   150,
+   32
+  ],
+  "survival_instinct:rotten_orange": [
    150,
    32
   ],
@@ -868,6 +1284,18 @@
   "vinery:cherry_bag": [
    0,
    1
+  ],
+  "vinery:jungle_grapes_red": [
+   150,
+   32
+  ],
+  "vinery:jungle_grapes_white": [
+   150,
+   32
+  ],
+  "vinery:red_grape": [
+   150,
+   32
   ],
   "vinery:red_grape_bag": [
    0,
@@ -884,6 +1312,30 @@
   "vinery:red_taiga_grape_bag": [
    0,
    1
+  ],
+  "vinery:rotten_cherry": [
+   50,
+   64
+  ],
+  "vinery:savanna_grapes_red": [
+   150,
+   32
+  ],
+  "vinery:savanna_grapes_white": [
+   150,
+   32
+  ],
+  "vinery:taiga_grapes_red": [
+   150,
+   32
+  ],
+  "vinery:taiga_grapes_white": [
+   150,
+   32
+  ],
+  "vinery:white_grape": [
+   150,
+   32
   ],
   "vinery:white_grape_bag": [
    0,
@@ -902,6 +1354,10 @@
    1
   ],
   "zombie_extreme:green_apple": [
+   150,
+   32
+  ],
+  "zombie_extreme:rotten_apple": [
    150,
    32
   ]

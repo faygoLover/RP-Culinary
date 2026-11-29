@@ -1,10 +1,12 @@
 {
   "items": [
-    "minecraft:mutton"
+    "minecraft:mutton",
+    "farmersdelight:mutton_chops"
   ],
-  "protein": 48,
-  "fat": 40,
+  "protein": 16,
+  "fat": 21,
   "carbs": 0,
-  "vitamins": 2,
-  "category": "meat"
+  "vitamins": 1,
+  "category": "meat",
+  "per_grams": 100
 }

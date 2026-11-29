@@ -9,7 +9,11 @@
     "brewery:whiskey_lilitusinglemalt",
     "brewery:whiskey_maggoallan",
     "brewery:whiskey_smokey_reverie",
-    "brewery:dark_brew"
+    "brewery:dark_brew",
+    "survival_instinct:whiskey",
+    "survival_instinct:tequila",
+    "zombie_extreme:vodka",
+    "zombie_extreme:whiskey"
   ],
   "protein": 0,
   "fat": 0,

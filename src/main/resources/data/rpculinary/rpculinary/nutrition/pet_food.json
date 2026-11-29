@@ -1,0 +1,11 @@
+{
+  "items": [
+    "zombie_extreme:cat_food",
+    "zombie_extreme:dog_food"
+  ],
+  "protein": 10,
+  "fat": 6,
+  "carbs": 5,
+  "vitamins": 2,
+  "category": "meat"
+}

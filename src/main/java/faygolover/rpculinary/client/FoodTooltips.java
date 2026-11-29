@@ -22,6 +22,7 @@ import faygolover.rpculinary.core.MeatFood;
 import faygolover.rpculinary.core.Settings;
 import faygolover.rpculinary.core.Source;
 import faygolover.rpculinary.core.Weights;
+import faygolover.rpculinary.core.Masses;
 import faygolover.rpculinary.network.PatientCardPacket;
 import faygolover.rpculinary.network.SyncPacket;
 import faygolover.rpculinary.server.CookingService;
@@ -77,7 +78,7 @@ public final class FoodTooltips {
         Food f = id != null ? ClientNutrition.FOODS.get(id) : null;
         if (f != null) {
             Food meatPart = ClientNutrition.FOODS.get(new ResourceLocation("rpculinary_meat", id.getNamespace() + "/" + id.getPath()));
-            f = MeatFood.adjust(stack, f.scale(Weights.nutritionFactor(stack)), meatPart);
+            f = MeatFood.adjust(stack, f.scale(Weights.nutritionFactor(stack)), meatPart, Masses.meat(stack.getItem()));
         }
         if (f == null || f.kcal() <= 0 && f.water() <= 0) return;
         Settings s = Settings.get();
@@ -213,6 +214,7 @@ public final class FoodTooltips {
     static void weightLine(ItemTooltipEvent e) {
         var st = e.getItemStack();
         int g = Weights.grams(st);
+        if (g <= 0) g = (int) Math.round(Masses.of(st.getItem()));  // блюдо — вес по рецепту
         Component src = sources(st);
         if (g <= 0) {  // блюдо: только «из кого»
             if (src != null) e.getToolTip().add(tr("meat_of", src).withStyle(ChatFormatting.GRAY));

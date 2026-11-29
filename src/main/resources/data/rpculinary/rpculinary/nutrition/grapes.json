@@ -13,9 +13,10 @@
     "kaleidoscope_tavern:ice_grape",
     "kaleidoscope_tavern:gold_grape"
   ],
-  "protein": 1,
-  "fat": 0,
+  "protein": 0.7,
+  "fat": 0.2,
   "carbs": 17,
-  "vitamins": 8,
-  "category": "fruit"
+  "vitamins": 6,
+  "category": "fruit",
+  "per_grams": 100
 }

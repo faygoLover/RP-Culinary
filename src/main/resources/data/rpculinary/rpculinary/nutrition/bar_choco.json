@@ -1,0 +1,11 @@
+{
+  "items": [
+    "sa_combat:smirkers_bar",
+    "sa_combat:sniksnak_bar"
+  ],
+  "protein": 5,
+  "fat": 13,
+  "carbs": 30,
+  "vitamins": 0,
+  "category": "sweet"
+}

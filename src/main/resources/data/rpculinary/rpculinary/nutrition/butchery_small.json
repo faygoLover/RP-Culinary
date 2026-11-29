@@ -9,11 +9,13 @@
     "butchery:raw_green_frog_leg",
     "butchery:raw_orange_frog_leg",
     "butchery:raw_endermite_chunks",
-    "butchery:raw_silverfish_chunks"
+    "butchery:raw_silverfish_chunks",
+    "butchery:bird_foot"
   ],
-  "protein": 22,
+  "protein": 18,
   "fat": 10,
   "carbs": 0,
   "vitamins": 1,
-  "category": "meat"
+  "category": "meat",
+  "per_grams": 100
 }

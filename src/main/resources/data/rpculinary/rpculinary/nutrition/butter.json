@@ -1,10 +1,12 @@
 {
   "items": [
-    "farm_and_charm:butter"
+    "farm_and_charm:butter",
+    "sa_combat:butter"
   ],
-  "protein": 1,
-  "fat": 80,
-  "carbs": 0,
+  "protein": 0.9,
+  "fat": 81,
+  "carbs": 0.1,
   "vitamins": 2,
-  "category": "dairy"
+  "category": "dairy",
+  "per_grams": 100
 }

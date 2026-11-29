@@ -1,0 +1,13 @@
+{
+  "items": [
+    "survival_instinct:potato_chips",
+    "survival_instinct:cheese_chips",
+    "zombie_extreme:chips",
+    "pneumaticcraft:chips"
+  ],
+  "protein": 5,
+  "fat": 25,
+  "carbs": 40,
+  "vitamins": 2,
+  "category": "grain"
+}

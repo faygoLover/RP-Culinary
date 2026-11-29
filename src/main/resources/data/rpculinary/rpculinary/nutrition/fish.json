@@ -1,8 +1,20 @@
 {
   "items": [
     "minecraft:cod",
+    "farmersdelight:cod_slice",
+    "butchery:raw_cod_fillet",
+    "alexsmobs:cosmic_cod",
     "minecraft:tropical_fish",
     "minecraft:pufferfish",
+    "butchery:raw_pufferfish",
+    "alexsmobs:raw_catfish",
+    "alexsmobs:flying_fish",
+    "alexsmobs:blobfish",
+    "alexscaves:radgill",
+    "alexscaves:lanternfish",
+    "alexscaves:tripodfish",
+    "alexscaves:stinky_fish",
+    "alexscaves:trilocaris_tail",
     "stardew_fishing:blazing_oarfish",
     "stardew_fishing:chromatic_arapaima",
     "stardew_fishing:crystalline_snakehead",
@@ -14,9 +26,10 @@
     "stardew_fishing:storm_tarpon",
     "stardew_fishing:vampire_payara"
   ],
-  "protein": 35,
-  "fat": 4,
+  "protein": 17.8,
+  "fat": 0.7,
   "carbs": 0,
-  "vitamins": 3,
-  "category": "fish"
+  "vitamins": 2,
+  "category": "fish",
+  "per_grams": 100
 }

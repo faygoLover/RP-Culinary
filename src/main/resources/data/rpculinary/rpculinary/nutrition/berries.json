@@ -5,9 +5,10 @@
     "farm_and_charm:strawberry",
     "vinery:cherry"
   ],
-  "protein": 0,
-  "fat": 0,
-  "carbs": 6,
-  "vitamins": 8,
-  "category": "fruit"
+  "protein": 0.7,
+  "fat": 0.3,
+  "carbs": 12,
+  "vitamins": 15,
+  "category": "fruit",
+  "per_grams": 100
 }

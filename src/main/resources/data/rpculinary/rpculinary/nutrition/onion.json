@@ -3,9 +3,10 @@
     "farmersdelight:onion",
     "farm_and_charm:onion"
   ],
-  "protein": 1,
-  "fat": 0,
-  "carbs": 9,
+  "protein": 1.1,
+  "fat": 0.1,
+  "carbs": 9.3,
   "vitamins": 6,
-  "category": "vegetables"
+  "category": "vegetables",
+  "per_grams": 100
 }

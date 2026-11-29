@@ -1,0 +1,11 @@
+{
+  "items": [
+    "zombie_extreme:canned_fruit",
+    "zombie_extreme:canned_apples"
+  ],
+  "protein": 1,
+  "fat": 0,
+  "carbs": 40,
+  "vitamins": 10,
+  "category": "fruit"
+}

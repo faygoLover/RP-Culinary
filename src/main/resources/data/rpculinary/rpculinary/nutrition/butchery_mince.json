@@ -3,9 +3,10 @@
     "butchery:raw_beef_mince",
     "butchery:raw_lamb_mince"
   ],
-  "protein": 40,
-  "fat": 30,
+  "protein": 17,
+  "fat": 17,
   "carbs": 0,
-  "vitamins": 2,
-  "category": "meat"
+  "vitamins": 1,
+  "category": "meat",
+  "per_grams": 100
 }

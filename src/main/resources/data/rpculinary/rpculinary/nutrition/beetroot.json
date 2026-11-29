@@ -2,9 +2,10 @@
   "items": [
     "minecraft:beetroot"
   ],
-  "protein": 2,
-  "fat": 0,
+  "protein": 1.6,
+  "fat": 0.2,
   "carbs": 10,
-  "vitamins": 8,
-  "category": "vegetables"
+  "vitamins": 6,
+  "category": "vegetables",
+  "per_grams": 100
 }

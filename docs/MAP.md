@@ -35,8 +35,9 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 
 **Съел.** `LivingEntityUseItemEvent` → `server/CulinaryEating.onUseStart / onUseTick / onUseFinish`: предмет едят
 укусами (`bite`) и пьют глотками (`server/Sips`, `sip`) → `eatPortion(игрок, данные, предмет, доля)` →
-состав порции — `server/NutritionTable` (базовые ингредиенты из датапака `nutrition` + разбор рецептов + вид мяса
-`core/MeatFood`) → сытость порции «для всех» `CulinaryEating.satBase` (плотность, качество, свежесть) × перки едока
+состав порции — `server/NutritionTable` (всё от граммов, `docs/10`: базовые продукты из датапака `nutrition` на 100 г
+по весу штуки + разбор рецептов с массой блюда + вид мяса `core/MeatFood`; ванильная сытость — только у нового, ещё
+не посчитанного; таблица строится на старте сервера) → сытость порции «для всех» `CulinaryEating.satBase` (плотность, качество, свежесть) × перки едока
 `CulinaryService.satMult` → `consume`: в шкалу и желудок, «приелось» (`core/Boredom`), вкусы → `foodPoisoning` →
 `server/ExoticEffects.afterEating` (группы экзотики) → события Core `FoodEatenEvent`, `RpConsumeEvent`.
 Еда с блока (торт и т. п.) — `CulinaryEating.onRightClickBlock` → `eatFromBlock`. Укусы: 1/8 шкалы, не меньше укуса
@@ -70,7 +71,7 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 | Пакет | За что отвечает | С чего начать читать |
 |---|---|---|
 | `rpculinary` | вход мода, подписки, регистрация в Core | `RpCulinary` |
-| `core` | формулы и таблицы без Minecraft (модульные тесты) | `Metabolism`, `NutritionState`, `Settings`; готовка — `Cooking`; мясо — `Source`, `MeatFood`; `Boredom`, `Nutrients`, `Conditions`; таблицы — `Weights`, `Containers`, `Cookbook` |
+| `core` | формулы и таблицы без Minecraft (модульные тесты) | `Metabolism`, `NutritionState`, `Settings`; готовка — `Cooking`; мясо — `Source`, `MeatFood`; `Boredom`, `Nutrients`, `Conditions`; таблицы — `Weights`, `Containers`, `Cookbook`; вес блюд по рецепту — `Masses`; куски и порции блока — `BlockPortions` |
 | `server` | серверная механика (21 класс) | шаг — `CulinaryService`; еда — `CulinaryEating`, `Sips`, `Feeding`; состав — `NutritionTable`, `FoodMethods`; готовка — `CookingService`, `Provenance`, `Techniques`; утварь рукой (тег `rpculinary:kitchenware`) — `Kitchenware`; мясо — `Butchering`, `Processing`, `SkillYield`; экзотика — `Exotic`, `ExoticEffects`; тело — `BodyEffects`; жизнь игрока — `CulinaryPlayerEvents`; Core — `CulinaryProvider`, `CulinaryStatus`; мешки — `ContainerFill`; ГМ — `CulinaryCommands` |
 | `capability` | данные игрока | `NutritionData` |
 | `config` | привязка `Settings` к конфигу | `CulinaryConfig` |
@@ -88,7 +89,7 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 | Что | Где | Образец | Не забыть |
 |---|---|---|---|
 | настройку | поле с `@Cfg(section = "…", doc = "…")` в `core/Settings` | `hungerEnabled` | больше ничего: ключ (`hunger_enabled`) и раздел появятся сами; типы — `double` и `boolean` |
-| состав базового ингредиента | JSON в `data/<ns>/rpculinary/nutrition/` | файлы в `resources/data/rpculinary/rpculinary/nutrition` | блюда считаются из рецептов сами — им состав не писать; `per_grams` — на сколько граммов дан состав |
+| состав базового продукта | строка в `tools/nutrition_spec.py` → `python -I tools/gen_rules.py` → `python -I tools/gen_weights.py` | `R('cabbage', …)` | на 100 г (`per` 100) и вес штуки (`w`), если продукта нет в таблице весов; без `per` — на штуку (напитки, консервы); блюда считаются из рецептов сами — им состав не писать; не еда — `NOT_FOOD` (тег `rpculinary:not_food`) |
 | воду в напитке | датапак `rpculinary/drinks` (`data/DrinkRules`); общие свойства напитка — `Consumables` RP Core | — | — |
 | вес и размер стака ингредиента | `tools/gen_weights.py` → `assets/rpculinary/weights.json` | — | файл создаётся скриптом, руками не править |
 | новую группу экзотики | имя в `server/Exotic.GROUPS` (+ навык для знания в `SKILL`), состав — `tools/groups_spec.py` → `gen_groups.py` (теги), действие — блок `if (has(mask, "имя"))` в `ExoticEffects.afterEating` | `insects` | знание группы — служебная черта `rpculinary:exotic/<имя>`, её выдаёт RP Perks; документ `docs/groups_2026-10-29.md` |
@@ -136,14 +137,21 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 
 ## 8. Сеть
 
-`network/Net` (протокол 6). Клиенту: `SyncPacket`, `FoodTablePacket`, `PortionDonePacket`, `FeedPosePacket`,
+`network/Net` (протокол 7: в `FoodTablePacket` веса блюд по рецепту и граммы мяса). Клиенту: `SyncPacket`, `FoodTablePacket`, `PortionDonePacket`, `FeedPosePacket`,
 `PatientCardPacket`. На сервер:
 `CookbookPacket` (переписать рецепт в личную книгу) — сервер сам проверяет книгу в руках и рецепт.
 
 ## 9. Ловушки
 
-- **Таблицы в `assets/rpculinary/*.json` и теги групп создают скрипты `tools/`** — править спецификацию и запускать
-  скрипт, а не JSON руками. `scripts/gen_nutrition.py` не знает про `per_grams` — не запускать.
+- **Таблицы в `assets/rpculinary/*.json`, правила `data/rpculinary/rpculinary/nutrition` и теги групп создают скрипты
+  `tools/`** — править спецификацию и запускать скрипт, а не JSON руками. `scripts/gen_nutrition.py` устарел — не
+  запускать. `tools/gen_food_pack.py` читает моды инстанса `DEP_S5_rev`, которого больше нет: без него он стирает
+  часть пака — правки 29.11 (доска, капуста, тыква, мука F&C) внесены в спецификацию и в JSON пака одинаково.
+- **Масса — одна шкала (29.11, `docs/10`).** Жарка калорий не меняет (меняется вес), дележ целого — по плотности
+  целого, но не больше его доли (калорий из воздуха нет), блюдо легче ингредиентов по таблице весов — лишнее не входит,
+  крупный кусок в блюде — не больше 250 г на штуку. Подгонки к ванильной сытости нет. Рецепт: сначала свой
+  (`rpculinary:*`), вариант тега — с наименьшими калориями (бутылка молока, а не ведро). Мешки и ящики, металлы,
+  кости и съедобное с сытостью 0 — не еда.
 - **Три класса `CulinaryService`, `CulinaryEating`, `CulinaryPlayerEvents` связаны статическим импортом:** метод
   вызывается без имени класса; где он лежит — смотреть в `docs/INDEX.md`.
 - **Ванильная сытость заперта** (`FOOD_ROOM`, `FOOD_FULL` в `CulinaryService`): её держат в коридоре, чтобы игрок
@@ -153,8 +161,9 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
   (паразиты, поганка) считаются от них.
 - **Встроенный пак `FoodPack` всегда выше остальных** (`PackRepositoryMixin`): правки рецептов чужих модов идут туда.
 - Капельница (питание через мод тела) переживает смерть — известная находка, не исправлена.
-- **Масса блюда.** Плотность еды (сытость на калорию) считается по граммам из `weights.json`; готовых блюд там нет —
-  у супов и похлёбок по названию порция `soup_portion_g` (500 г), у остального без записи плотность не учитывается.
+- **Масса блюда.** Плотность еды (сытость на калорию) считается по граммам из `weights.json`, у блюда без записи — по
+  массе рецепта (`core/Masses`, клиенту — в `FoodTablePacket`); масса неизвестна (вода в рецепте) — у супов порция
+  `soup_portion_g` (500 г), у остального плотность не учитывается.
 - **Слова телосложения на клиенте** — только по состоянию из `SyncPacket` (гистерезис на сервере), не считать заново.
 
 ## 10. Тесты
@@ -179,4 +188,5 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 | `02_plan_rework_2026-10-29.md`, `03_audit_and_plan_2026-10-29.md` | история: план переделки, выполнен |
 | `04_recipes_visibility_2026-11-02.md` | действует: поваренные книги |
 | `05_open_items_2026-11-06.md` | открытые вопросы — сверять с кодом |
+| `10_kbju_audit_2026-11-29.md`, `reference/kbju_*` | аудит КБЖУ и исправление «всё от граммов» (сделано 29.11); таблица до и после |
 | `ideas_archive.md`, `reference/` | архив идей и справочные материалы |

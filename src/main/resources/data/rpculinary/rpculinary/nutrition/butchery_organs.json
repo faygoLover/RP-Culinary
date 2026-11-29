@@ -5,11 +5,24 @@
     "butchery:lungs",
     "butchery:stomach",
     "butchery:intestines",
-    "butchery:brain"
+    "butchery:brain",
+    "butchery:enderman_intestines",
+    "butchery:enderman_kidney",
+    "butchery:enderman_liver",
+    "butchery:enderman_lungs",
+    "butchery:enderman_stomach",
+    "butchery:withered_heart",
+    "butchery:rotten_heart",
+    "butchery:rotten_intestines",
+    "butchery:rotten_kidney",
+    "butchery:rotten_liver",
+    "butchery:rotten_lungs",
+    "butchery:rotten_stomach"
   ],
-  "protein": 30,
-  "fat": 8,
+  "protein": 16,
+  "fat": 4,
   "carbs": 1,
-  "vitamins": 10,
-  "category": "meat"
+  "vitamins": 8,
+  "category": "meat",
+  "per_grams": 100
 }

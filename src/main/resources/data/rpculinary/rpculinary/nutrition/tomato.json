@@ -6,9 +6,10 @@
     "#forge:crops/tomato",
     "#forge:vegetables/tomato"
   ],
-  "protein": 1,
-  "fat": 0,
-  "carbs": 5,
+  "protein": 0.9,
+  "fat": 0.2,
+  "carbs": 3.9,
   "vitamins": 8,
-  "category": "vegetables"
+  "category": "vegetables",
+  "per_grams": 100
 }

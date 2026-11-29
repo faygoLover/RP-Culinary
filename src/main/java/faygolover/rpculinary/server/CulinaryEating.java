@@ -42,6 +42,8 @@ import faygolover.rpculinary.core.Boredom;
 import faygolover.rpculinary.core.Cooking;
 import faygolover.rpculinary.core.MeatFood;
 import faygolover.rpculinary.core.Weights;
+import faygolover.rpculinary.core.Masses;
+import faygolover.rpculinary.core.BlockPortions;
 import faygolover.rpculinary.network.PortionDonePacket;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -210,7 +212,10 @@ public final class CulinaryEating {
      */
     public static double portionGrams(ItemStack st, Settings s) {
         int g = Weights.grams(st);
-        return g > 0 ? g : soup(st) ? s.soupPortionG : 0;
+        if (g > 0) return g;
+        // Блюдо без записи в таблице весов — вес по рецепту (сумма ингредиентов на штуку).
+        double m = Masses.of(st.getItem());
+        return m > 0 ? m : soup(st) ? s.soupPortionG : 0;
     }
 
     /**
@@ -411,7 +416,7 @@ public final class CulinaryEating {
         // Крупный кусок с весом в NBT: питание по весу (6 кг лопатки = 24 порции).
         base = base.scale(Weights.nutritionFactor(stack));
         // Состав мяса: фарш, котлета, колбаски — по виду; блюдо — мясная часть рецепта по составу (решение 29.10).
-        return MeatFood.adjust(stack, base, NutritionTable.meatPart(sp.server, item));
+        return MeatFood.adjust(stack, base, NutritionTable.meatPart(sp.server, item), NutritionTable.meatGrams(sp.server, item));
     }
 
     /** Кликнул по блоку: если в этот тик прибавится ванильная сытость — значит, съел с него. */
@@ -427,13 +432,22 @@ public final class CulinaryEating {
                 ? c.getItem(0).copy() : ItemStack.EMPTY;
     }
 
-    /** Кусок с блока: калории — по ванильной сытости куска, доли БЖУ — по составу блюда. */
+    /**
+     * Кусок с блока (торт, пирог): состав блока на число кусков (свойство {@code bites}). Блок без кусков или без
+     * состава — новый, ещё не посчитанный: по ванильной сытости куска.
+     */
     static void eatFromBlock(ServerPlayer sp, NutritionData d, @Nullable Block block, int points) {
         Settings s = Settings.get();
-        double kcal = points * s.kcalPerFoodPoint;
         Item item = block != null ? block.asItem() : null;
         Food base = item != null ? NutritionTable.get(sp.server, item) : null;
-        Food food = base != null ? base.withKcalScaled(kcal) : new Food(kcal, kcal * 0.08 / 4, kcal * 0.12 / 9, kcal * 0.8 / 4, 2, 0);
+        int pieces = block != null ? BlockPortions.bites(block) : 0;
+        Food food;
+        if (base != null && pieces > 0) {
+            food = base.scale(1.0 / pieces);
+        } else {
+            double kcal = points * s.kcalPerFoodPoint;
+            food = base != null ? base.withKcalScaled(kcal) : new Food(kcal, kcal * 0.08 / 4, kcal * 0.12 / 9, kcal * 0.8 / 4, 2, 0);
+        }
         int cat = item != null ? NutritionTable.category(sp.server, item) : -1;
         double sat = Metabolism.satBase(food, Double.NaN, 1, s) * satMult(sp, d.state, s);
         consume(sp, d, food, sat, new Boredom.Meal(cat, -1, "", 1, false, false), item != null ? new ItemStack(item) : ItemStack.EMPTY);

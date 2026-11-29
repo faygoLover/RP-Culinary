@@ -2,11 +2,11 @@
   "items": [
     "farmersdelight:smoked_ham"
   ],
-  "protein": 45,
-  "fat": 25,
+  "protein": 21,
+  "fat": 12,
   "carbs": 0,
-  "vitamins": 2,
+  "vitamins": 1,
   "category": "meat",
   "raw": false,
-  "per_grams": 175
+  "per_grams": 100
 }

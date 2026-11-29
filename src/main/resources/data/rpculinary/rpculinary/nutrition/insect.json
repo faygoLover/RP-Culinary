@@ -1,0 +1,12 @@
+{
+  "items": [
+    "alexsmobs:maggot",
+    "alexscaves:vesper_wing"
+  ],
+  "protein": 18,
+  "fat": 5,
+  "carbs": 2,
+  "vitamins": 1,
+  "category": "meat",
+  "per_grams": 100
+}

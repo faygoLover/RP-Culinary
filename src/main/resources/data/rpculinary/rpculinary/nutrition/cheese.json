@@ -6,5 +6,6 @@
   "fat": 22,
   "carbs": 2,
   "vitamins": 2,
-  "category": "dairy"
+  "category": "dairy",
+  "per_grams": 100
 }

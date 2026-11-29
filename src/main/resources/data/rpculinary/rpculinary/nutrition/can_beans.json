@@ -1,0 +1,11 @@
+{
+  "items": [
+    "survival_instinct:bean_can",
+    "zombie_extreme:canned_beans"
+  ],
+  "protein": 20,
+  "fat": 2,
+  "carbs": 55,
+  "vitamins": 8,
+  "category": "vegetables"
+}

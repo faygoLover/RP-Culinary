@@ -1,0 +1,12 @@
+{
+  "items": [
+    "alexsmobs:boiled_emu_egg"
+  ],
+  "protein": 12.6,
+  "fat": 9.5,
+  "carbs": 0.7,
+  "vitamins": 3,
+  "category": "eggs",
+  "raw": false,
+  "per_grams": 100
+}

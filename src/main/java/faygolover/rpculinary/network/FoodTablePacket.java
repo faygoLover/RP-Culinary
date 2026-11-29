@@ -10,9 +10,9 @@ import java.util.Map;
 import java.util.function.Supplier;
 import faygolover.rpculinary.client.ClientNutrition;
 
-/** Состав всей известной еды и её виды — для подсказок (шлётся при входе и перезагрузке датапаков). */
+/** Состав всей известной еды, её виды и веса блюд по рецепту — для подсказок (шлётся при входе и перезагрузке датапаков). */
 public record FoodTablePacket(Map<ResourceLocation, Food> foods, Map<ResourceLocation, Integer> categories,
-                              Map<ResourceLocation, int[]> drinks) {
+                              Map<ResourceLocation, int[]> drinks, Map<ResourceLocation, Double> masses) {
     /** Ключ ванильной бутылки воды (у зелий один id предмета). */
     public static final ResourceLocation WATER_POTION = new ResourceLocation("rpculinary", "water_potion");
 
@@ -38,6 +38,11 @@ public record FoodTablePacket(Map<ResourceLocation, Food> foods, Map<ResourceLoc
             buf.writeVarInt(d[0]);
             buf.writeVarInt(d[1]);
         });
+        buf.writeVarInt(p.masses.size());
+        p.masses.forEach((id, g) -> {
+            buf.writeResourceLocation(id);
+            buf.writeFloat(g.floatValue());
+        });
     }
 
     public static FoodTablePacket decode(FriendlyByteBuf buf) {
@@ -51,11 +56,14 @@ public record FoodTablePacket(Map<ResourceLocation, Food> foods, Map<ResourceLoc
         Map<ResourceLocation, int[]> drinks = new HashMap<>();
         int dn = buf.readVarInt();
         for (int i = 0; i < dn; i++) drinks.put(buf.readResourceLocation(), new int[]{buf.readVarInt(), buf.readVarInt()});
-        return new FoodTablePacket(foods, cats, drinks);
+        Map<ResourceLocation, Double> masses = new HashMap<>();
+        int mn = buf.readVarInt();
+        for (int i = 0; i < mn; i++) masses.put(buf.readResourceLocation(), (double) buf.readFloat());
+        return new FoodTablePacket(foods, cats, drinks, masses);
     }
 
     public static void handle(FoodTablePacket p, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> ClientNutrition.setFoods(p.foods, p.categories, p.drinks));
+        ctx.get().enqueueWork(() -> ClientNutrition.setFoods(p.foods, p.categories, p.drinks, p.masses));
         ctx.get().setPacketHandled(true);
     }
 }

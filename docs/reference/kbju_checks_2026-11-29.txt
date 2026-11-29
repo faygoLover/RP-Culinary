@@ -1,0 +1,588 @@
+## density: 20
+   | butchery:raw_blood_sausage | RULE | meat | 1000 | 364 | 36
+   | butchery:raw_cod_fillet | RULE | fish | 600 | 165 | 28
+   | butchery:raw_salmon | RULE | fish | 600 | 165 | 28
+   | butchery:raw_sausage | RULE | meat | 1000 | 364 | 36
+   | farm_and_charm:corn | RULE | grain | 150 | 97 | 65
+   | farm_and_charm:lamb_ham | ESTIMATE | meat | 700 | 180 | 26
+   | farm_and_charm:lettuce | RULE | vegetables | 1000 | 28 | 3
+   | farmersdelight:cabbage | RULE | vegetables | 1000 | 28 | 3
+   | farmersdelight:ham | RULE | meat | 1000 | 405 | 40
+   | minecraft:chicken | RULE | meat | 800 | 310 | 39
+   | minecraft:cod | RULE | fish | 1500 | 176 | 12
+   | minecraft:cooked_cod | RECIPE | fish | 1050 | 225 | 21
+   | minecraft:cooked_rabbit | RECIPE | meat | 910 | 232 | 25
+   | minecraft:cooked_salmon | RECIPE | fish | 1400 | 385 | 28
+   | minecraft:golden_apple | RECIPE | vegetables | 150 | 720 | 480
+   | minecraft:golden_carrot | RECIPE | vegetables | 150 | 524 | 349
+   | minecraft:pumpkin | RULE | vegetables | 3000 | 120 | 4
+   | minecraft:rabbit | RULE | meat | 1300 | 232 | 18
+   | minecraft:salmon | RULE | fish | 2000 | 385 | 19
+   | minecraft:sugar | RULE | sweet | 100 | 40 | 40
+## clamp: 201
+   | alexscaves:biome_treat | alexscaves:biome_treat | 1 | 5/7 | 760 | 900 | -1 | 1.18
+   | alexscaves:block_of_chocolate_frosting | alexscaves:block_of_chocolate_frosting | 8 | 9/9 | 203 | 180 | 1 | 0.89
+   | alexscaves:block_of_frosting | alexscaves:block_of_frosting | 1 | 4/4 | 360 | 180 | 1 | 0.5
+   | alexscaves:block_of_vanilla_frosting | alexscaves:block_of_vanilla_frosting | 8 | 9/9 | 185 | 180 | 1 | 0.97
+   | alexscaves:candy_cane_block | alexscaves:candy_cane_block | 1 | 4/4 | 720 | 360 | 2 | 0.5
+   | alexscaves:candy_cane_pole | alexscaves:candy_cane_pole | 1 | 3/3 | 540 | 180 | 1 | 0.33
+   | alexscaves:caramel_apple | alexscaves:caramel_apple | 1 | 9/9 | 1116 | 1080 | 6 | 0.97
+   | alexscaves:chiseled_candy_cane_block | alexscaves:chiseled_candy_cane_block | 1 | 2/2 | 1620 | 360 | 2 | 0.22
+   | alexscaves:cooked_radgill | alexscaves:furnace/cooked_radgill_campfire | 1 | 1/1 | 180 | 225 | 5 | 1.25
+   | alexscaves:cooked_trilocaris_tail | alexscaves:furnace/cooked_trilocaris_tail_campfire | 1 | 1/1 | 180 | 225 | 5 | 1.25
+   | alexscaves:cooked_tripodfish | alexscaves:furnace/cooked_tripodfish_campfire | 1 | 1/1 | 180 | 225 | 5 | 1.25
+   | alexscaves:darkened_apple | alexscaves:darkened_apple | 1 | 1/5 | 100 | 180 | 4 | 1.8
+   | alexscaves:deep_sea_sushi_roll | alexscaves:deep_sea_sushi_roll | 2 | 4/4 | 203 | 315 | 7 | 1.55
+   | alexscaves:frosted_gingerbread_brick_stairs | alexscaves:frosted_gingerbread_brick_stairs | 4 | 6/6 | 810 | 360 | 2 | 0.44
+   | alexscaves:frosted_gingerbread_brick_wall | alexscaves:frosted_gingerbread_brick_wall | 6 | 6/6 | 540 | 360 | 2 | 0.67
+   | alexscaves:frosted_gingerbread_door | alexscaves:frosted_gingerbread_door | 3 | 6/6 | 1080 | 360 | 2 | 0.33
+   | alexscaves:frosted_gingerbread_stairs | alexscaves:frosted_gingerbread_stairs | 4 | 6/6 | 810 | 360 | 2 | 0.44
+   | alexscaves:frosted_gingerbread_wall | alexscaves:frosted_gingerbread_wall | 6 | 6/6 | 540 | 360 | 2 | 0.67
+   | alexscaves:frostmint | alexscaves:frostmint | 6 | 8/9 | 120 | 135 | 3 | 1.12
+   | alexscaves:gelatin_blue | alexscaves:furnace/gelatin_blue_campfire | 1 | 1/1 | 76 | 135 | 3 | 1.78
+   | alexscaves:gelatin_green | alexscaves:furnace/gelatin_green_campfire | 1 | 1/1 | 76 | 135 | 3 | 1.78
+   | alexscaves:gelatin_pink | alexscaves:furnace/gelatin_pink_campfire | 1 | 1/1 | 76 | 135 | 3 | 1.78
+   | alexscaves:gelatin_red | alexscaves:furnace/gelatin_red_campfire | 1 | 1/1 | 76 | 135 | 3 | 1.78
+   | alexscaves:gelatin_yellow | alexscaves:furnace/gelatin_yellow_campfire | 1 | 1/1 | 76 | 135 | 3 | 1.78
+   | alexscaves:gingerbarrel | alexscaves:gingerbarrel | 1 | 8/8 | 720 | 360 | 2 | 0.5
+   | alexscaves:gingerbread_brick_stairs | alexscaves:gingerbread_brick_stairs | 4 | 6/6 | 540 | 360 | 2 | 0.67
+   | alexscaves:gingerbread_door | alexscaves:gingerbread_door | 3 | 6/6 | 720 | 360 | 2 | 0.5
+   | alexscaves:gingerbread_stairs | alexscaves:gingerbread_stairs | 4 | 6/6 | 540 | 360 | 2 | 0.67
+   | alexscaves:licoroot_sprout | alexscaves:licoroot_sprout | 1 | 4/4 | 310 | 180 | 1 | 0.58
+   | alexscaves:primordial_soup | rpculinary:pot/primordial_soup | 1 | 1/2 | 225 | 270 | 6 | 1.2
+   | alexscaves:spelunkie | alexscaves:spelunkie | 2 | 2/3 | 40 | 90 | 2 | 2.25
+   | alexscaves:sugar_glass | alexscaves:sugar_glass | 1 | 4/4 | 260 | 180 | 1 | 0.69
+   | alexscaves:wafer_cookie_stairs | alexscaves:wafer_cookie_stairs | 4 | 6/6 | 540 | 180 | 1 | 0.33
+   | alexscaves:wafer_cookie_wall | alexscaves:wafer_cookie_wall | 6 | 6/6 | 360 | 180 | 1 | 0.5
+   | alexsmobs:cooked_catfish | alexsmobs:cooked_catfish | 1 | 1/1 | 180 | 225 | 5 | 1.25
+   | alexsmobs:cooked_lobster_tail | alexsmobs:cooked_lobster_tail | 1 | 1/1 | 180 | 270 | 6 | 1.5
+   | alexsmobs:cooked_moose_ribs | alexsmobs:cooked_moose_ribs | 1 | 1/1 | 270 | 315 | 7 | 1.17
+   | alexsmobs:kangaroo_burger | rpculinary:board/kangaroo_burger | 1 | 4/4 | 508 | 540 | 12 | 1.06
+   | brewery:dumplings | farm_and_charm:pot_cooking/dumplings | 1 | 2/2 | 163 | 270 | 6 | 1.66
+   | brewery:half_chicken | rpculinary:cutting/half_chicken | 2 | 1/1 | 155 | 270 | 6 | 1.74
+   | brewery:mashed_potatoes | farm_and_charm:mincer/mashed_potatoes | 2 | 1/1 | 113 | 135 | 3 | 1.19
+   | brewery:pork_knuckle | farm_and_charm:stove/pork_knuckle | 4 | 2/2 | 178 | 270 | 6 | 1.52
+   | brewery:potato_salad | farm_and_charm:crafting_bowl/potato_salad | 2 | 4/4 | 163 | 270 | 6 | 1.66
+   | butchery:cooked_bat_meat | butchery:batmeatrecipe_1 | 1 | 1/1 | 162 | 360 | 8 | 2.22
+   | butchery:cooked_blood_sausage | butchery:bloodsausagerecipe_1 | 1 | 1/1 | 364 | 540 | 12 | 1.48
+   | butchery:cooked_blue_axolotl_fillet | butchery:blueaxolotlrecipe_1 | 1 | 1/1 | 165 | 405 | 9 | 2.45
+   | butchery:cooked_brown_axolotl_fillet | butchery:brownaxolotlrecipe_1 | 1 | 1/1 | 165 | 405 | 9 | 2.45
+   | butchery:cooked_chicken_leg | butchery:chickenlegrecipe_1 | 1 | 1/1 | 178 | 315 | 7 | 1.77
+   | butchery:cooked_chicken_wing | butchery:chickenwingrecipe_1 | 1 | 1/1 | 178 | 360 | 8 | 2.02
+   | butchery:cooked_cod_fillet | butchery:codfillet_recipe_1 | 1 | 1/1 | 165 | 360 | 8 | 2.18
+   | butchery:cooked_creeper_leg | butchery:creeperlegrecipe_1 | 1 | 1/1 | 178 | 360 | 8 | 2.02
+   | butchery:cooked_creeper_steak | butchery:creeper_steakrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:cooked_cyan_axolotl_fillet | butchery:cyanaxolotlrecipe_1 | 1 | 1/1 | 165 | 405 | 9 | 2.45
+   | butchery:cooked_donkey_steak | butchery:donkeysteakrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:cooked_dragon_meat | butchery:cookingdragonmeat_1 | 1 | 1/1 | 405 | 720 | 16 | 1.78
+   | butchery:cooked_elder_guardian_meat | butchery:elderguardianmeatrecipe_1 | 1 | 1/1 | 405 | 810 | 18 | 2.0
+   | butchery:cooked_enderman_steak | butchery:endermanrecipe_1 | 1 | 1/1 | 405 | 540 | 12 | 1.33
+   | butchery:cooked_enderman_stomach | butchery:endermanstomachrecipe_1 | 1 | 1/1 | 450 | 540 | 12 | 1.2
+   | butchery:cooked_endermite_chunks | butchery:endermitechunksrecipe_1 | 1 | 1/1 | 178 | 360 | 8 | 2.02
+   | butchery:cooked_evoker_meat | butchery:evokermeatrecipe_1 | 1 | 1/1 | 405 | 585 | 13 | 1.44
+   | butchery:cooked_gold_axolotl_fillet | butchery:goldaxolotlrecipe_1 | 1 | 1/1 | 165 | 405 | 9 | 2.45
+   | butchery:cooked_gray_frog_leg | butchery:grayfroglegrecipe_1 | 1 | 1/1 | 178 | 315 | 7 | 1.77
+   | butchery:cooked_green_frog_leg | butchery:greenfroglegrecipe_1 | 1 | 1/1 | 178 | 315 | 7 | 1.77
+   | butchery:cooked_ham | butchery:porkhamrecipe_1 | 1 | 1/1 | 3240 | 1440 | 8 | 0.44
+   | butchery:cooked_heart | butchery:heartrecipe_1 | 1 | 1/1 | 196 | 315 | 7 | 1.61
+   | butchery:cooked_hoglin_chunk | butchery:hoglinchunkrecipe_1 | 1 | 1/1 | 405 | 675 | 15 | 1.67
+   | butchery:cooked_horse_meat | butchery:horsemeatrecipe_1 | 1 | 1/1 | 405 | 495 | 11 | 1.22
+   | butchery:cooked_kidney | butchery:kidneyrecipe_1 | 1 | 1/1 | 196 | 225 | 5 | 1.15
+   | butchery:cooked_liver | butchery:liverrecipe_1 | 1 | 1/1 | 190 | 270 | 6 | 1.42
+   | butchery:cooked_llama_steak | butchery:llamasteakrecipe_1 | 1 | 1/1 | 405 | 540 | 12 | 1.33
+   | butchery:cooked_lungs | butchery:lungsrecipe_1 | 1 | 1/1 | 196 | 315 | 7 | 1.61
+   | butchery:cooked_mule_steak | butchery:mulesteakrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:cooked_orange_frog_leg | butchery:orangefroglegrecipe_1 | 1 | 1/1 | 178 | 315 | 7 | 1.77
+   | butchery:cooked_panda_steak | butchery:pandasteakrecipe_1 | 1 | 1/1 | 405 | 630 | 14 | 1.56
+   | butchery:cooked_pillager_meat | butchery:pillagermeatrecipe_1 | 1 | 1/1 | 405 | 585 | 13 | 1.44
+   | butchery:cooked_pink_axolotl_fillet | butchery:pinkaxolotlrecipe_1 | 1 | 1/1 | 165 | 405 | 9 | 2.45
+   | butchery:cooked_polar_bear_meat | butchery:polarbearmeatrecipe_1 | 1 | 1/1 | 405 | 720 | 16 | 1.78
+   | butchery:cooked_pork_belly | butchery:porkbellyrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:cooked_pufferfish | butchery:pufferfishrecipe_1 | 1 | 1/1 | 165 | 315 | 7 | 1.91
+   | butchery:cooked_ravager_meat | butchery:ravagermeatrecipe_1 | 1 | 1/1 | 405 | 630 | 14 | 1.56
+   | butchery:cooked_salmon | butchery:salmonrecipe_1 | 1 | 1/1 | 165 | 360 | 8 | 2.18
+   | butchery:cooked_sausage | butchery:sausagerecipe_1 | 1 | 1/1 | 364 | 495 | 11 | 1.36
+   | butchery:cooked_shulker_meat | butchery:shulkermeatrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:cooked_silverfish_chunks | butchery:silverfishrecipe_1 | 1 | 1/1 | 178 | 270 | 6 | 1.52
+   | butchery:cooked_sniffer_steak | butchery:sniffersteakrecipe_1 | 1 | 1/1 | 405 | 495 | 11 | 1.22
+   | butchery:cooked_stomach | butchery:stomachrecipe_1 | 1 | 1/1 | 196 | 270 | 6 | 1.38
+   | butchery:cooked_strider_meat | butchery:stridermeatrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:cooked_vindicator_meat | butchery:vindicatormeatrecipe_1 | 1 | 1/1 | 405 | 585 | 13 | 1.44
+   | butchery:cooked_warden_meat | butchery:wardenmeatrecipe_1 | 1 | 1/1 | 405 | 855 | 19 | 2.11
+   | butchery:cooked_witch_meat | butchery:witchmeatrecipe_1 | 1 | 1/1 | 405 | 585 | 13 | 1.44
+   | butchery:cooked_wolf_meat | butchery:wolfmeatrecipe_1 | 1 | 1/1 | 405 | 495 | 11 | 1.22
+   | butchery:cookedhumanmeat | butchery:humanmeatrecipe_1 | 1 | 1/1 | 405 | 450 | 10 | 1.11
+   | butchery:meat_scraps | butchery:scrapsrecipe | 4 | 1/5 | 1097 | 360 | 2 | 0.33
+   | candlelight:bolognese | farm_and_charm:roaster/bolognese | 4 | 6/6 | 294 | 450 | 10 | 1.53
+   | candlelight:chicken_alfredo | farm_and_charm:stove/chicken_alfredo | 2 | 3/3 | 150 | 315 | 7 | 2.1
+   | candlelight:chicken_teriyaki | farm_and_charm:pot_cooking/chicken_teriyaki | 4 | 3/3 | 108 | 360 | 8 | 3.33
+   | candlelight:chicken_with_vegetables | farm_and_charm:stove/chicken_with_vegetables | 2 | 3/3 | 263 | 270 | 6 | 1.03
+   | candlelight:harvest_plate | farm_and_charm:crafting_bowl/harvest_plate | 3 | 4/4 | 227 | 315 | 7 | 1.39
+   | candlelight:khinkali | farm_and_charm:pot_cooking/khinkali | 4 | 2/2 | 130 | 270 | 6 | 2.08
+   | candlelight:lasagne | farm_and_charm:stove/lasagne | 2 | 3/3 | 417 | 450 | 10 | 1.08
+   | candlelight:mushroom_soup | farm_and_charm:pot_cooking/mushroom_soup | 1 | 4/4 | 1508 | 720 | 4 | 0.48
+   | candlelight:omelet | farm_and_charm:roaster/omelet | 6 | 5/5 | 204 | 360 | 8 | 1.76
+   | candlelight:pasta_with_mozzarella | farm_and_charm:pot_cooking/pasta_with_mozzarella | 4 | 4/4 | 144 | 450 | 10 | 3.12
+   | candlelight:roastbeef_with_glazed_carrots | farm_and_charm:stove/roastbeef_with_glazed_carrots | 6 | 3/3 | 107 | 360 | 8 | 3.36
+   | candlelight:roasted_lamb_with_lettuce | farm_and_charm:roaster/roasted_lamb_with_lettuce | 2 | 3/3 | 164 | 360 | 8 | 2.2
+   | candlelight:salad | farm_and_charm:crafting_bowl/salad | 4 | 4/4 | 218 | 225 | 5 | 1.03
+   | candlelight:tomato_soup | farm_and_charm:pot_cooking/tomato_soup | 4 | 3/3 | 42 | 270 | 6 | 6.43
+   | candlelight:tropical_fish_supreme | farm_and_charm:stove/tropical_fish_supreme | 3 | 3/3 | 108 | 270 | 6 | 2.5
+   | csfoundation:flesh | csaugmentations:cultivating_crude_flesh | 3 | 1/1 | 2459 | 540 | 3 | 0.22
+   | farm_and_charm:baked_lamb_ham | farm_and_charm:stove/baked_lamb_ham | 1 | 2/2 | 208 | 360 | 8 | 1.73
+   | farm_and_charm:dough | farm_and_charm:crafting_bowl/dough | 5 | 2/3 | 77 | 90 | 2 | 1.17
+   | farm_and_charm:farmer_salad | farm_and_charm:crafting_bowl/farmer_salad | 2 | 4/4 | 58 | 315 | 7 | 5.43
+   | farm_and_charm:farmers_bread | farm_and_charm:stove/farmers_bread | 3 | 1/2 | 30 | 270 | 6 | 9.0
+   | farm_and_charm:grandmothers_strawberry_cake | farm_and_charm:stove/grandmothers_strawberry_cake | 2 | 3/3 | 77 | 180 | 4 | 2.34
+   | farm_and_charm:pasta_with_onion_sauce | farm_and_charm:stove/pasta_with_onion_sauce | 4 | 3/3 | 43 | 270 | 6 | 6.28
+   | farm_and_charm:potato_soup | farm_and_charm:pot_cooking/potato_soup | 1 | 2/2 | 128 | 225 | 5 | 1.76
+   | farm_and_charm:raw_pasta | farm_and_charm:mincer/raw_pasta | 2 | 1/1 | 45 | 90 | 2 | 2.0
+   | farm_and_charm:roasted_chicken | farm_and_charm:stove/roasted_chicken | 3 | 3/3 | 75 | 225 | 5 | 3.0
+   | farm_and_charm:simple_tomato_soup | farm_and_charm:pot_cooking/simple_tomato_soup | 1 | 3/3 | 88 | 270 | 6 | 3.07
+   | farm_and_charm:stuffed_rabbit | farm_and_charm:stove/stuffed_rabbit | 1 | 3/3 | 316 | 405 | 9 | 1.28
+   | farmersdelight:bacon | rpculinary:cutting/pork_belly | 20 | 1/1 | 20 | 90 | 2 | 4.5
+   | farmersdelight:bacon_and_eggs | rpculinary:board/bacon_and_eggs | 1 | 2/2 | 360 | 450 | 10 | 1.25
+   | farmersdelight:bacon_sandwich | rpculinary:board/bacon_sandwich | 1 | 5/5 | 352 | 450 | 10 | 1.28
+   | farmersdelight:baked_cod_stew | farmersdelight:cooking/baked_cod_stew | 1 | 4/4 | 361 | 630 | 14 | 1.75
+   | farmersdelight:bone_broth | farmersdelight:cooking/bone_broth | 1 | 1/2 | 24 | 360 | 8 | 15.0
+   | farmersdelight:cabbage_leaf | farmersdelight:cutting/cabbage | 2 | 1/1 | 14 | 45 | 1 | 3.21
+   | farmersdelight:chicken_soup | farmersdelight:cooking/chicken_soup | 1 | 4/4 | 298 | 540 | 12 | 1.81
+   | farmersdelight:cooked_bacon | farmersdelight:cooked_bacon | 1 | 1/1 | 90 | 180 | 4 | 2.0
+   | farmersdelight:cooked_cod_slice | farmersdelight:cooked_cod_slice | 1 | 1/1 | 88 | 135 | 3 | 1.53
+   | farmersdelight:dog_food | farmersdelight:cooking/dog_food | 1 | 4/4 | 1051 | 720 | 4 | 0.69
+   | farmersdelight:dumplings | farmersdelight:cooking/dumplings | 2 | 4/4 | 303 | 360 | 8 | 1.19
+   | farmersdelight:egg_sandwich | rpculinary:board/egg_sandwich | 1 | 3/3 | 300 | 360 | 8 | 1.2
+   | farmersdelight:fish_stew | farmersdelight:cooking/fish_stew | 1 | 3/3 | 385 | 540 | 12 | 1.4
+   | farmersdelight:fried_egg | farmersdelight:fried_egg | 1 | 1/1 | 73 | 180 | 4 | 2.47
+   | farmersdelight:fried_rice | farmersdelight:cooking/fried_rice | 1 | 4/4 | 500 | 540 | 12 | 1.08
+   | farmersdelight:honey_cookie | rpculinary:stove/honey_cookie | 8 | 2/2 | 85 | 90 | 2 | 1.06
+   | farmersdelight:minced_beef | rpculinary:cutting/raw_patty | 1 | 1/1 | 430 | 360 | 2 | 0.84
+   | farmersdelight:mushroom_rice | farmersdelight:cooking/mushroom_rice | 1 | 4/4 | 427 | 540 | 12 | 1.26
+   | farmersdelight:mutton_chops | rpculinary:cutting/raw_lamb_loin | 2 | 1/1 | 324 | 180 | 1 | 0.56
+   | farmersdelight:pie_crust | rpculinary:bowl/pie_crust | 1 | 3/3 | 1728 | 360 | 2 | 0.21
+   | farmersdelight:pumpkin_slice | farmersdelight:cutting/pumpkin | 4 | 1/1 | 30 | 135 | 3 | 4.5
+   | farmersdelight:ratatouille | farmersdelight:cooking/ratatouille | 1 | 4/4 | 160 | 450 | 10 | 2.81
+   | farmersdelight:roasted_mutton_chops | rpculinary:roaster/roasted_mutton_chops | 1 | 4/4 | 587 | 630 | 14 | 1.07
+   | farmersdelight:salmon_slice | farmersdelight:cutting/salmon | 2 | 1/1 | 193 | 180 | 1 | 0.93
+   | farmersdelight:squid_ink_pasta | farmersdelight:cooking/squid_ink_pasta | 1 | 3/4 | 549 | 630 | 14 | 1.15
+   | farmersdelight:sweet_berry_cookie | rpculinary:stove/sweet_berry_cookie | 8 | 3/3 | 53 | 90 | 2 | 1.7
+   | farmersdelight:tomato_sauce | farmersdelight:cooking/tomato_sauce | 1 | 2/2 | 48 | 180 | 4 | 3.75
+   | farmersdelight:vegetable_noodles | farmersdelight:cooking/vegetable_noodles | 1 | 5/5 | 500 | 630 | 14 | 1.26
+   | farmersdelight:vegetable_soup | farmersdelight:cooking/vegetable_soup | 1 | 4/4 | 208 | 540 | 12 | 2.6
+   | farmersdelight:wheat_dough | farmersdelight:wheat_dough_from_egg | 3 | 4/4 | 370 | 360 | 2 | 0.97
+   | immersive_weathering:golden_moss_clump | immersive_weathering:golden_moss_clump | 1 | 9/9 | 4410 | 720 | 4 | 0.16
+   | industrialhellscape:aspic | industrialhellscape:aspic | 1 | 2/6 | 2416 | 1080 | 6 | 0.45
+   | minecraft:baked_potato | minecraft:baked_potato | 1 | 1/1 | 88 | 225 | 5 | 2.56
+   | minecraft:beetroot_soup | farmersdelight:cooking/beetroot_soup | 1 | 3/3 | 144 | 270 | 6 | 1.88
+   | minecraft:cooked_cod | minecraft:cooked_cod | 1 | 1/1 | 176 | 225 | 5 | 1.28
+   | minecraft:cookie | rpculinary:stove/cookie | 8 | 3/3 | 60 | 90 | 2 | 1.5
+   | minecraft:dried_kelp | minecraft:dried_kelp_from_campfire_cooking | 1 | 1/1 | 16 | 45 | 1 | 2.81
+   | minecraft:golden_apple | minecraft:golden_apple | 1 | 9/9 | 4420 | 720 | 4 | 0.16
+   | minecraft:mushroom_stew | farmersdelight:cooking/mushroom_stew | 1 | 2/2 | 40 | 270 | 6 | 6.75
+   | minecraft:rabbit_stew | farmersdelight:cooking/rabbit_stew | 1 | 4/4 | 384 | 450 | 10 | 1.17
+   | pneumaticcraft:sourdough_bread | pneumaticcraft:sourdough_bread | 1 | 1/1 | 148 | 315 | 7 | 2.13
+   | quark:cooked_crab_leg | quark:mobs/campfire/cooked_crab_leg | 1 | 1/1 | 90 | 360 | 8 | 4.0
+   | refurbished_furniture:cheese | rpculinary:bowl/cheese | 2 | 2/3 | 420 | 360 | 2 | 0.86
+   | refurbished_furniture:glow_berry_jam_toast | refurbished_furniture:combining/glow_berry_jam_toast | 1 | 2/2 | 252 | 270 | 6 | 1.07
+   | refurbished_furniture:sweet_berry_jam_toast | refurbished_furniture:combining/sweet_berry_jam_toast | 1 | 2/2 | 252 | 270 | 6 | 1.07
+   | refurbished_furniture:vegetable_pizza_slice | refurbished_furniture:slicing/vegetable_pizza_slice_from_cooked_vegetable_pizza | 6 | 1/1 | 220 | 225 | 5 | 1.02
+   | sa_combat:canned_carrots_open | sa_combat:canned/open_canned_carrots | 1 | 2/2 | 853 | 720 | 4 | 0.84
+   | sa_combat:canned_corn_open | sa_combat:canned/open_canned_corn | 1 | 2/2 | 959 | 720 | 4 | 0.75
+   | sa_combat:canned_dog_food_open | sa_combat:canned/open_canned_dog_food | 1 | 2/2 | 1485 | 540 | 3 | 0.36
+   | sa_combat:canned_evaporated_milk_open | sa_combat:canned/open_canned_evaporated_milk | 1 | 1/2 | 765 | 720 | 4 | 0.94
+   | sa_combat:canned_fruit_beverage_open | sa_combat:canned/open_canned_fruit_beverage | 1 | 2/2 | 905 | 720 | 4 | 0.8
+   | sa_combat:canned_fruit_cocktail_open | sa_combat:canned/open_canned_fruit_cocktail | 1 | 2/2 | 937 | 900 | 5 | 0.96
+   | sa_combat:canned_peas_open | sa_combat:canned/open_canned_peas | 1 | 1/2 | 765 | 720 | 4 | 0.94
+   | sa_combat:canned_potato_open | sa_combat:canned/open_canned_potato | 1 | 2/2 | 2021 | 1080 | 6 | 0.53
+   | sa_combat:canned_sardines | rpculinary:pot/can_sardines | 1 | 1/2 | 176 | 315 | 7 | 1.79
+   | sa_combat:canned_spaghetti_bolognese_open | sa_combat:canned/open_canned_spaghetti_bolognese | 1 | 2/2 | 1599 | 1440 | 8 | 0.9
+   | sa_combat:cheese | rpculinary:bowl/cheese_sa | 1 | 3/4 | 1265 | 540 | 3 | 0.43
+   | sa_combat:chips | rpculinary:roaster/chips | 2 | 3/4 | 468 | 360 | 2 | 0.77
+   | sa_combat:coxinha | sa_combat:food/coxinha_from_raw | 1 | 1/1 | 180 | 270 | 6 | 1.5
+   | sa_combat:coxinha_dough | sa_combat:food/coxinha_dough | 4 | 4/5 | 278 | 180 | 1 | 0.65
+   | sa_combat:hot_dog | rpculinary:board/hot_dog | 4 | 3/3 | 149 | 270 | 6 | 1.81
+   | sa_combat:meat_pastel | sa_combat:food/meat_pastel_from_raw | 1 | 1/1 | 180 | 270 | 6 | 1.5
+   | sa_combat:milk_box | sa_combat:drinks/milk_box | 1 | 2/2 | 1004 | 540 | 3 | 0.54
+   | sa_combat:pastel_dough | sa_combat:food/pastel_dough | 6 | 5/6 | 237 | 180 | 1 | 0.76
+   | sa_combat:raw_cheese_pastel | sa_combat:food/raw_cheese_pastel | 3 | 9/9 | 660 | 180 | 1 | 0.27
+   | sa_combat:raw_coxinha | sa_combat:food/raw_coxinha | 3 | 9/9 | 583 | 180 | 1 | 0.31
+   | sa_combat:raw_meat_pastel | sa_combat:food/raw_meat_pastel | 3 | 9/9 | 639 | 180 | 1 | 0.28
+   | sa_combat:raw_wind_pastel | sa_combat:food/raw_wind_pastel | 3 | 8/8 | 480 | 180 | 1 | 0.38
+   | scpo:pizza_bianca | rpculinary:stove/pizza_bianca | 1 | 3/3 | 1298 | 900 | 5 | 0.69
+   | scpo:pizza_cheese | rpculinary:roaster/pizza_cheese | 1 | 4/4 | 1128 | 900 | 5 | 0.8
+   | scpo:pizza_chicken | rpculinary:roaster/pizza_chicken | 1 | 5/5 | 1086 | 900 | 5 | 0.83
+   | scpo:pizza_colzone | rpculinary:stove/pizza_calzone | 1 | 3/3 | 1059 | 900 | 5 | 0.85
+   | scpo:pizza_deepdish | rpculinary:roaster/pizza_deepdish | 1 | 6/6 | 1918 | 900 | 5 | 0.47
+   | scpo:pizza_hawaiian | rpculinary:roaster/pizza_hawaiian | 1 | 4/5 | 1239 | 900 | 5 | 0.73
+   | scpo:pizza_pepperoni | rpculinary:roaster/pizza_pepperoni | 1 | 4/4 | 1329 | 900 | 5 | 0.68
+   | scpo:pizza_square | rpculinary:roaster/pizza_square | 1 | 4/4 | 1194 | 900 | 5 | 0.75
+   | scpo:pizza_swedish | rpculinary:roaster/pizza_swedish | 1 | 5/5 | 1349 | 900 | 5 | 0.67
+   | scpo:pizza_taco | rpculinary:roaster/pizza_taco | 1 | 5/5 | 1091 | 900 | 5 | 0.82
+   | survival_instinct:fruit_can | rpculinary:pot/can_fruit_si | 1 | 3/3 | 156 | 270 | 6 | 1.73
+   | survival_instinct:rice_cookie | rpculinary:stove/rice_cookie | 4 | 3/3 | 114 | 135 | 3 | 1.18
+   | vinery:apple_mash | vinery:apple_mashing/apple_mash | 1 | 1/1 | 100 | 180 | 4 | 1.8
+## unknown: 40
+   | alexscaves:biome_treat | alexscaves:biome_treat | 5/7 | 900 | [['#alexscaves:rock_candies'], ['#alexscaves:rock_candies'], ['#alexscaves:rock_candies'], ['#alexscaves:rock_candies'], ['alexscaves:radiant_essence'], ['alexscaves:radiant_essence'], ['alexscaves:candy_cane']]
+   | alexscaves:darkened_apple | alexscaves:darkened_apple | 1/5 | 180 | [['alexscaves:pure_darkness'], ['alexscaves:pure_darkness'], ['alexscaves:pure_darkness'], ['alexscaves:pure_darkness'], ['minecraft:apple']]
+   | alexscaves:frostmint | alexscaves:frostmint | 8/9 | 135 | [['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['minecraft:blue_ice']]
+   | alexscaves:primordial_soup | rpculinary:pot/primordial_soup | 1/2 | 270 | [['alexscaves:cooked_trilocaris_tail'], ['alexscaves:tree_star']]
+   | alexscaves:rock_candy_blue | alexscaves:rock_candy_blue | 8/9 | 130 | [['minecraft:sugar'], ['minecraft:sugar'], ['minecraft:sugar'], ['minecraft:sugar'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['#forge:dyes/blue']]
+   | alexscaves:rock_candy_yellow | alexscaves:rock_candy_yellow | 8/9 | 130 | [['minecraft:sugar'], ['minecraft:sugar'], ['minecraft:sugar'], ['minecraft:sugar'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['alexscaves:peppermint_powder'], ['#forge:dyes/yellow']]
+   | alexscaves:serene_salad | alexscaves:serene_salad | 2/4 | 705 | [['alexscaves:fiddlehead'], ['alexscaves:tree_star'], ['alexscaves:pine_nuts'], ['minecraft:bowl']]
+   | alexscaves:slam | alexscaves:slam | 2/4 | 620 | [['alexscaves:sulfur_dust'], ['alexscaves:sulfur_dust'], ['minecraft:porkchop'], ['minecraft:bone_meal']]
+   | alexscaves:spelunkie | alexscaves:spelunkie | 2/3 | 90 | [['alexscaves:sulfur_dust'], ['minecraft:sugar'], ['minecraft:sugar']]
+   | alexscaves:sundrop | alexscaves:sundrop | 8/9 | 524 | [['#alexscaves:gelatins'], ['#alexscaves:gelatins'], ['#alexscaves:gelatins'], ['#alexscaves:gelatins'], ['alexscaves:caramel'], ['alexscaves:caramel'], ['alexscaves:caramel'], ['alexscaves:caramel'], ['alexscaves:radiant_essence']]
+   | alexscaves:vesper_stew | alexscaves:vesper_stew | 3/4 | 815 | [['alexscaves:vesper_wing'], ['alexscaves:thornwood_branch'], ['minecraft:brown_mushroom'], ['minecraft:bowl']]
+   | alexsmobs:sopa_de_macaco | alexsmobs:sopa_de_macaco | 2/4 | 545 | [['minecraft:bowl'], ['alexsmobs:banana_peel'], ['minecraft:brown_mushroom'], ['minecraft:bone']]
+   | butchery:meat_scraps | butchery:scrapsrecipe | 1/5 | 360 | [['#butchery:scrappable'], ['#butchery:jei_empty_tag'], ['#butchery:jei_empty_tag'], ['#butchery:jei_empty_tag'], ['#butchery:jei_empty_tag']]
+   | cybernetic_system:pill_with_nano_virus | cybernetic_system:craft_pwvn | 1/3 | 7098 | [['cybernetic_system:universal_module'], ['cybernetic_system:nanomachines'], ['minecraft:amethyst_shard']]
+   | farm_and_charm:barley_soup | farm_and_charm:pot_cooking/barley_soup | 3/4 | 759 | [['#farm_and_charm:barley'], ['#farm_and_charm:barley'], ['#farm_and_charm:water_bottles'], ['minecraft:egg']]
+   | farm_and_charm:chicken_feed | farm_and_charm:chicken_feed | 4/6 | 260 | [['#farm_and_charm:wheat'], ['#farm_and_charm:wheat'], ['minecraft:carrot'], ['minecraft:carrot'], ['minecraft:wheat_seeds'], ['minecraft:wheat_seeds']]
+   | farm_and_charm:dough | farm_and_charm:crafting_bowl/dough | 2/3 | 90 | [['#farm_and_charm:flour'], ['farm_and_charm:yeast'], ['#farm_and_charm:water_bottles']]
+   | farm_and_charm:farmers_bread | farm_and_charm:stove/farmers_bread | 1/2 | 270 | [['#farm_and_charm:dough'], ['#farm_and_charm:water_bottles']]
+   | farm_and_charm:strawberry_tea | farm_and_charm:pot_cooking/strawberry_tea | 2/3 | 48 | [['#farm_and_charm:water_bottles'], ['#farm_and_charm:strawberry'], ['#farm_and_charm:strawberry']]
+   | farmersdelight:bone_broth | farmersdelight:cooking/bone_broth | 1/2 | 360 | [['#forge:bones'], ['minecraft:glow_berries', '#forge:mushrooms', 'minecraft:hanging_roots', 'minecraft:glow_lichen']]
+   | farmersdelight:melon_popsicle | farmersdelight:melon_popsicle | 5/7 | 478 | [['minecraft:melon_slice'], ['minecraft:melon_slice'], ['minecraft:melon_slice'], ['minecraft:melon_slice'], ['minecraft:ice'], ['minecraft:ice'], ['minecraft:stick']]
+   | farmersdelight:squid_ink_pasta | farmersdelight:cooking/squid_ink_pasta | 3/4 | 630 | [['#forge:raw_fishes'], ['#forge:pasta'], ['#forge:crops/tomato'], ['minecraft:ink_sac']]
+   | industrialhellscape:aspic | industrialhellscape:aspic | 2/6 | 1080 | [['industrialhellscape:inhell_haven_device'], ['minecraft:bone'], ['minecraft:bone'], ['minecraft:bone'], ['minecraft:water_bucket'], ['minecraft:cooked_cod']]
+   | refurbished_furniture:cheese | rpculinary:bowl/cheese | 2/3 | 360 | [['minecraft:milk_bucket'], ['#forge:salt'], ['butchery:stomach']]
+   | sa_combat:canned_beans_open | sa_combat:canned/open_canned_beans | 1/2 | 765 | [['sa_combat:canned_beans'], ['sa_core:can_opener']]
+   | sa_combat:canned_evaporated_milk_open | sa_combat:canned/open_canned_evaporated_milk | 1/2 | 720 | [['sa_combat:canned_evaporated_milk'], ['sa_core:can_opener']]
+   | sa_combat:canned_peaches_open | sa_combat:canned/open_canned_peaches | 1/2 | 765 | [['sa_combat:canned_peaches'], ['sa_core:can_opener']]
+   | sa_combat:canned_peas_open | sa_combat:canned/open_canned_peas | 1/2 | 720 | [['sa_combat:canned_peas'], ['sa_core:can_opener']]
+   | sa_combat:canned_pineapple_open | sa_combat:canned/open_canned_pineapple | 1/2 | 765 | [['sa_combat:canned_pineapple'], ['sa_core:can_opener']]
+   | sa_combat:canned_sardines | rpculinary:pot/can_sardines | 1/2 | 315 | [['minecraft:cod'], ['#forge:salt']]
+   | sa_combat:canned_tuna | rpculinary:pot/can_tuna | 1/2 | 385 | [['minecraft:salmon'], ['#forge:salt']]
+   | sa_combat:cheese | rpculinary:bowl/cheese_sa | 3/4 | 540 | [['farmersdelight:milk_bottle'], ['farmersdelight:milk_bottle'], ['#forge:salt'], ['butchery:stomach']]
+   | sa_combat:chips | rpculinary:roaster/chips | 3/4 | 360 | [['minecraft:potato'], ['minecraft:potato'], ['butchery:animal_fat'], ['#forge:salt']]
+   | sa_combat:coxinha_dough | sa_combat:food/coxinha_dough | 4/5 | 180 | [['minecraft:wheat'], ['minecraft:wheat'], ['minecraft:wheat'], ['minecraft:egg'], ['sa_core:water_bottle']]
+   | sa_combat:pastel_dough | sa_combat:food/pastel_dough | 5/6 | 180 | [['minecraft:wheat'], ['minecraft:wheat'], ['minecraft:wheat'], ['minecraft:wheat'], ['minecraft:sugar'], ['sa_core:water_bottle']]
+   | scpo:pizza_hawaiian | rpculinary:roaster/pizza_hawaiian | 4/5 | 900 | [['#forge:dough'], ['farmersdelight:tomato_sauce'], ['#forge:cheeses'], ['butchery:raw_ham'], ['sa_combat:canned_pineapple']]
+   | supplementaries:soap | supplementaries:soap | 1/6 | 93 | [['minecraft:water_bucket'], ['#forge:ash'], ['#forge:ash'], ['#forge:ash'], ['#forge:ash'], ['minecraft:porkchop']]
+   | survival_instinct:meat_can | rpculinary:pot/can_meat_si | 2/3 | 1215 | [['#forge:cooked_beef'], ['#forge:cooked_pork'], ['#forge:salt']]
+   | survival_instinct:survival_medkit | survival_instinct:survival_medkit_recipe | 8/9 | 380 | [['survival_instinct:analgesic'], ['survival_instinct:adrenaline_syringe'], ['survival_instinct:bandage'], ['survival_instinct:blood_syringe'], ['survival_instinct:empty_bag'], ['survival_instinct:morphine_syringe'], ['survival_instinct:antibiotics'], ['survival_instinct:antibiotics'], ['survival_instinct:alcohol_wipes']]
+   | zombie_extreme:bandage | zombie_extreme:bandage_good_rag_recipe | 1/2 | 0 | [['zombie_extreme:good_rag'], ['zombie_extreme:vodka']]
+## split: 14
+   | alexscaves:peppermint_powder | alexscaves:candy_cane | 2 | 0 | 0 | 180 | 90 | 1.0 | None
+   | brewery:half_chicken | minecraft:cooked_chicken | 2 | 560 | 280 | 310 | 270 | 1.74 | 1.0
+   | brewery:mashed_potatoes | minecraft:baked_potato | 2 | 150 | 0 | 225 | 135 | 1.2 | None
+   | farm_and_charm:chicken_parts | butchery:raw_chicken_leg | 2 | 250 | 100 | 178 | 90 | 1.01 | 0.8
+   | farmersdelight:bacon | butchery:raw_pork_belly | 20 | 250 | 100 | 405 | 90 | 4.44 | 8.0
+   | farmersdelight:cabbage_leaf | farmersdelight:cabbage | 2 | 1000 | 100 | 28 | 45 | 3.21 | 0.2
+   | farmersdelight:chicken_cuts | minecraft:chicken | 2 | 800 | 250 | 310 | 155 | 1.0 | 0.62
+   | farmersdelight:cod_slice | minecraft:cod | 2 | 1500 | 100 | 176 | 88 | 1.0 | 0.13
+   | farmersdelight:kelp_roll_slice | farmersdelight:kelp_roll | 3 | 0 | 0 | 869 | 290 | 1.0 | None
+   | farmersdelight:mutton_chops | butchery:raw_lamb_loin | 2 | 400 | 250 | 648 | 180 | 0.56 | 1.25
+   | farmersdelight:pumpkin_pie_slice | minecraft:pumpkin_pie | 4 | 0 | 0 | 608 | 152 | 1.0 | None
+   | farmersdelight:pumpkin_slice | minecraft:pumpkin | 4 | 3000 | 150 | 120 | 135 | 4.5 | 0.2
+   | farmersdelight:salmon_slice | minecraft:salmon | 2 | 2000 | 100 | 385 | 180 | 0.94 | 0.1
+   | refurbished_furniture:bread_slice | minecraft:bread | 6 | 0 | 0 | 360 | 60 | 1.0 | None
+## cook: 15
+   | butchery:cooked_blood_sausage | butchery:raw_blood_sausage | 1000 | 700 | 364 | 540 | 36 | 77
+   | butchery:cooked_chicken_leg | butchery:raw_chicken_leg | 250 | 175 | 178 | 315 | 71 | 180
+   | butchery:cooked_chicken_wing | butchery:raw_chicken_wing | 100 | 70 | 178 | 360 | 178 | 514
+   | butchery:cooked_cod_fillet | butchery:raw_cod_fillet | 600 | 420 | 165 | 360 | 28 | 86
+   | butchery:cooked_enderman_steak | butchery:raw_enderman_steak | 250 | 175 | 405 | 540 | 162 | 309
+   | butchery:cooked_hoglin_chunk | butchery:raw_hoglin_chunk | 250 | 175 | 405 | 675 | 162 | 386
+   | butchery:cooked_llama_steak | butchery:raw_llama_steak | 250 | 175 | 405 | 540 | 162 | 309
+   | butchery:cooked_panda_steak | butchery:raw_panda_steak | 250 | 175 | 405 | 630 | 162 | 360
+   | butchery:cooked_polar_bear_meat | butchery:raw_polar_bear_meat | 250 | 175 | 405 | 720 | 162 | 411
+   | butchery:cooked_ravager_meat | butchery:raw_ravager_meat | 250 | 175 | 405 | 630 | 162 | 360
+   | butchery:cooked_salmon | butchery:raw_salmon | 600 | 420 | 165 | 360 | 28 | 86
+   | butchery:cooked_sausage | butchery:raw_sausage | 1000 | 700 | 364 | 495 | 36 | 71
+   | butchery:cooked_warden_meat | butchery:raw_warden_meat | 250 | 175 | 405 | 855 | 162 | 489
+   | farmersdelight:cooked_bacon | farmersdelight:bacon | 100 | 70 | 90 | 180 | 90 | 257
+   | farmersdelight:cooked_cod_slice | farmersdelight:cod_slice | 100 | 70 | 88 | 135 | 88 | 193
+## estimate: 209
+   | alexscaves:block_of_chocolate | 2 | 180 | 0
+   | alexscaves:cake_layer | 1 | 90 | 0
+   | alexscaves:candy_cane | 2 | 180 | 0
+   | alexscaves:cooked_mussel | 4 | 360 | 0
+   | alexscaves:dinosaur_nugget | 3 | 270 | 0
+   | alexscaves:dough_block | 2 | 180 | 0
+   | alexscaves:giant_sweetberry | 5 | 450 | 0
+   | alexscaves:gingerbread_crumbs | 1 | 90 | 0
+   | alexscaves:green_soylent | 3 | 270 | 0
+   | alexscaves:gumball_pile | 3 | 270 | 0
+   | alexscaves:jelly_bean | 1 | 90 | 0
+   | alexscaves:lanternfish | 1 | 90 | 0
+   | alexscaves:licoroot_vine | 1 | 90 | 0
+   | alexscaves:lollipop_bunch | 1 | 90 | 0
+   | alexscaves:pine_nuts | 2 | 180 | 50
+   | alexscaves:purple_soda_bottle | 2 | 180 | 0
+   | alexscaves:radgill | 2 | 180 | 0
+   | alexscaves:sea_pig | 1 | 90 | 0
+   | alexscaves:seething_stew | 6 | 540 | 0
+   | alexscaves:sharpened_candy_cane | 2 | 180 | 0
+   | alexscaves:sprinkles | 1 | 90 | 0
+   | alexscaves:stinky_fish | 1 | 90 | 0
+   | alexscaves:stripped_candy_cane_block | 2 | 180 | 0
+   | alexscaves:stripped_candy_cane_pole | 1 | 90 | 0
+   | alexscaves:sweet_puff | 1 | 90 | 0
+   | alexscaves:trilocaris_tail | 2 | 180 | 0
+   | alexscaves:tripodfish | 2 | 180 | 0
+   | alexscaves:vesper_wing | 3 | 270 | 0
+   | alexsmobs:banana | 4 | 360 | 150
+   | alexsmobs:blobfish | 3 | 270 | 0
+   | alexsmobs:boiled_emu_egg | 4 | 360 | 0
+   | alexsmobs:cosmic_cod | 6 | 540 | 0
+   | alexsmobs:flying_fish | 3 | 270 | 0
+   | alexsmobs:gongylidia | 3 | 270 | 0
+   | alexsmobs:kangaroo_meat | 4 | 360 | 250
+   | alexsmobs:lobster_tail | 2 | 180 | 0
+   | alexsmobs:maggot | 1 | 90 | 0
+   | alexsmobs:moose_ribs | 3 | 270 | 250
+   | alexsmobs:mosquito_repellent_stew | 4 | 360 | 0
+   | alexsmobs:rainbow_jelly | 1 | 90 | 0
+   | alexsmobs:raw_catfish | 2 | 180 | 0
+   | alexsmobs:shrimp_fried_rice | 12 | 1080 | 0
+   | anomaly_rephased:totem | 0 | 0 | 0
+   | butchery:bird_foot | 2 | 180 | 100
+   | butchery:bottle_of_infected_blood | 6 | 540 | 0
+   | butchery:elder_guardian_eye | 8 | 720 | 0
+   | butchery:enderman_intestines | 6 | 540 | 0
+   | butchery:enderman_kidney | 6 | 540 | 0
+   | butchery:enderman_liver | 6 | 540 | 0
+   | butchery:enderman_lungs | 8 | 720 | 0
+   | butchery:enderman_stomach | 5 | 450 | 0
+   | butchery:eye | 2 | 180 | 0
+   | butchery:flesh | 5 | 450 | 0
+   | butchery:frog_heart | 5 | 450 | 0
+   | butchery:honey_stomach | 5 | 450 | 0
+   | butchery:magma_chunks | 8 | 720 | 0
+   | butchery:poison_sac | 3 | 270 | 0
+   | butchery:rotten_heart | 3 | 270 | 0
+   | butchery:rotten_intestines | 2 | 180 | 0
+   | butchery:rotten_kidney | 3 | 270 | 0
+   | butchery:rotten_liver | 3 | 270 | 0
+   | butchery:rotten_lungs | 4 | 360 | 0
+   | butchery:rotten_stomach | 2 | 180 | 0
+   | butchery:slime_chunks | 7 | 630 | 0
+   | butchery:tentacles | 1 | 90 | 0
+   | butchery:withered_heart | 18 | 1620 | 0
+   | clanginghowl:hematoma_lump | 1 | 90 | 0
+   | csfoundation:radioactive_carrot | 3 | 270 | 0
+   | csfoundation:radioactive_flesh | 4 | 360 | 0
+   | csfoundation:radioactive_potato | 1 | 90 | 0
+   | cybernetic_system:pill_with_nanomachines | 0 | 0 | 0
+   | cybernetic_system:soda_absorption | 0 | 0 | 0
+   | cybernetic_system:soda_haste | 0 | 0 | 0
+   | cybernetic_system:soda_strenght | 0 | 0 | 0
+   | farm_and_charm:bacon | 3 | 270 | 0
+   | farm_and_charm:lamb_ham | 2 | 180 | 700
+   | farm_and_charm:nettle_tea | 1 | 90 | 0
+   | farm_and_charm:nettle_tea_cup | 1 | 90 | 0
+   | farm_and_charm:ribwort_tea | 1 | 90 | 0
+   | farm_and_charm:ribwort_tea_cup | 1 | 90 | 0
+   | farm_and_charm:rotten_tomato | 2 | 180 | 0
+   | farm_and_charm:strawberry_tea_cup | 1 | 90 | 0
+   | farmersdelight:gleaming_salad | 14 | 1260 | 0
+   | farmersdelight:honey_glazed_ham | 14 | 1260 | 0
+   | farmersdelight:roast_chicken | 14 | 1260 | 0
+   | farmersdelight:shepherds_pie | 14 | 1260 | 0
+   | farmersdelight:stuffed_pumpkin | 14 | 1260 | 0
+   | immersive_weathering:azalea_flowers | 0 | 0 | 0
+   | immersive_weathering:enchanted_golden_moss_clump | 6 | 540 | 0
+   | immersive_weathering:icicle | 0 | 0 | 0
+   | immersive_weathering:moss_clump | 1 | 90 | 0
+   | mekanismelements:tablet_iodine | 0 | 0 | 0
+   | minecraft:enchanted_golden_apple | 4 | 360 | 0
+   | minecraft:suspicious_stew | 6 | 540 | 0
+   | pneumaticcraft:chips | 5 | 450 | 0
+   | pneumaticcraft:salmon_tempura | 12 | 1080 | 0
+   | quark:ancient_fruit | 4 | 360 | 0
+   | quark:crab_leg | 1 | 90 | 0
+   | sa_combat:apple_juice_box | 3 | 270 | 0
+   | sa_combat:berry_juice_box | 3 | 270 | 0
+   | sa_combat:big_burger_rotten | 4 | 360 | 0
+   | sa_combat:biscuit_rotten | 1 | 90 | 0
+   | sa_combat:burger | 7 | 630 | 0
+   | sa_combat:burger_rotten | 3 | 270 | 0
+   | sa_combat:burrito_rotten | 3 | 270 | 0
+   | sa_combat:cereal_fruit_loops_flakes | 1 | 90 | 0
+   | sa_combat:cereal_kelloggys_flakes | 1 | 90 | 0
+   | sa_combat:cheese_burger_rotten | 3 | 270 | 0
+   | sa_combat:cola | 2 | 180 | 0
+   | sa_combat:donut_rotten | 1 | 90 | 0
+   | sa_combat:energy_bar | 4 | 360 | 0
+   | sa_combat:fanta_grape_soda | 2 | 180 | 0
+   | sa_combat:fanta_orange_soda | 2 | 180 | 0
+   | sa_combat:granola_bar | 4 | 360 | 0
+   | sa_combat:grape_juice_box | 3 | 270 | 0
+   | sa_combat:guarana_soda | 2 | 180 | 0
+   | sa_combat:hot_dog_rotten | 3 | 270 | 0
+   | sa_combat:orange_juice_box | 3 | 270 | 0
+   | sa_combat:pacoquita | 3 | 270 | 0
+   | sa_combat:peach_juice_bottle | 4 | 360 | 0
+   | sa_combat:peanut_butter | 5 | 450 | 0
+   | sa_combat:pepsi | 2 | 180 | 0
+   | sa_combat:pineapple_juice_bottle | 4 | 360 | 0
+   | sa_combat:pizza | 4 | 360 | 0
+   | sa_combat:rotten_coxinha | 2 | 180 | 0
+   | sa_combat:smirkers_bar | 4 | 360 | 0
+   | sa_combat:sniksnak_bar | 4 | 360 | 0
+   | sa_combat:taco_rotten | 2 | 180 | 0
+   | sa_combat:toast | 3 | 270 | 0
+   | sa_combat:toast_rotten | 1 | 90 | 0
+   | sa_combat:waffles_rotten | 2 | 180 | 0
+   | scpo:baja_dile_can | 3 | 270 | 0
+   | scpo:candygreen | 1 | 90 | 0
+   | scpo:candyred | 1 | 90 | 0
+   | scpo:carmin_soda | 3 | 270 | 0
+   | scpo:coffee_can | 3 | 270 | 0
+   | scpo:coke_can | 3 | 270 | 0
+   | scpo:cotton_soda_can | 3 | 270 | 0
+   | scpo:mystery_meat | 4 | 360 | 0
+   | scpo:papercup_coffee | 2 | 180 | 0
+   | scpo:papercup_water | 0 | 0 | 0
+   | scpo:pizza_fleshy | 5 | 450 | 0
+   | scpo:redacted_soda_can | 3 | 270 | 0
+   | scpo:scp_1079_candy | 1 | 90 | 0
+   | scpo:scp_207 | 6 | 540 | 0
+   | scpo:stitch_soda | 3 | 270 | 0
+   | soviet:misc/sugar | 1 | 90 | 0
+   | superbwarfare:crust | 10 | 900 | 0
+   | survival_instinct:adrenaline_injector | 0 | 0 | 0
+   | survival_instinct:adrenaline_syringe | 0 | 0 | 0
+   | survival_instinct:analgesic | 0 | 0 | 0
+   | survival_instinct:antibiotics | 1 | 90 | 0
+   | survival_instinct:apple_juice | 3 | 270 | 0
+   | survival_instinct:bean_can | 7 | 630 | 0
+   | survival_instinct:beer | 2 | 180 | 0
+   | survival_instinct:blood_syringe | 0 | 0 | 0
+   | survival_instinct:blue_soda | 1 | 90 | 0
+   | survival_instinct:bottle_of_water | 1 | 90 | 0
+   | survival_instinct:cheese_chips | 4 | 360 | 0
+   | survival_instinct:cod_can | 6 | 540 | 0
+   | survival_instinct:energy_can | 4 | 360 | 0
+   | survival_instinct:gallon_of_milk | 5 | 450 | 0
+   | survival_instinct:gallon_of_water | 2 | 180 | 0
+   | survival_instinct:gasoline_can | 12 | 1080 | 0
+   | survival_instinct:homemade_bandage | 0 | 0 | 0
+   | survival_instinct:lemon_soda | 1 | 90 | 0
+   | survival_instinct:medkit_bag | 0 | 0 | 0
+   | survival_instinct:military_can | 6 | 540 | 0
+   | survival_instinct:milk | 3 | 270 | 0
+   | survival_instinct:monster_can | 4 | 360 | 0
+   | survival_instinct:morphine_injector | 0 | 0 | 0
+   | survival_instinct:morphine_syringe | 0 | 0 | 0
+   | survival_instinct:orange | 3 | 270 | 150
+   | survival_instinct:orange_juice | 4 | 360 | 0
+   | survival_instinct:potato_chips | 4 | 360 | 0
+   | survival_instinct:red_soda | 1 | 90 | 0
+   | survival_instinct:rotten_apple | 2 | 180 | 0
+   | survival_instinct:rotten_orange | 2 | 180 | 0
+   | survival_instinct:sardine_can | 6 | 540 | 0
+   | survival_instinct:tequila | 2 | 180 | 0
+   | survival_instinct:tomato_soup | 7 | 630 | 0
+   | survival_instinct:tuna_can | 5 | 450 | 0
+   | survival_instinct:whiskey | 2 | 180 | 0
+   | survival_instinct:wine | 2 | 180 | 0
+   | vinery:eiswein | 0 | 0 | 0
+   | vinery:rotten_cherry | 2 | 180 | 0
+   | zombie_extreme:canned_apples | 6 | 540 | 0
+   | zombie_extreme:canned_beans | 5 | 450 | 0
+   | zombie_extreme:canned_fruit | 5 | 450 | 0
+   | zombie_extreme:cat_food | 5 | 450 | 0
+   | zombie_extreme:chips | 1 | 90 | 0
+   | zombie_extreme:dizziness_pill | 0 | 0 | 0
+   | zombie_extreme:dog_food | 5 | 450 | 0
+   | zombie_extreme:experimental_pill | 0 | 0 | 0
+   | zombie_extreme:experimental_serum | 0 | 0 | 0
+   | zombie_extreme:green_apple | 4 | 360 | 150
+   | zombie_extreme:pill_against_radiation | 0 | 0 | 0
+   | zombie_extreme:pill_anti_hunger | 0 | 0 | 0
+   | zombie_extreme:pill_night_vision | 0 | 0 | 0
+   | zombie_extreme:pill_psycho | 0 | 0 | 0
+   | zombie_extreme:rotten_apple | 1 | 90 | 0
+   | zombie_extreme:soda | 2 | 180 | 0
+   | zombie_extreme:syringe_adrenaline | 0 | 0 | 0
+   | zombie_extreme:syringe_antidote | 0 | 0 | 0
+   | zombie_extreme:syringe_drug | 0 | 0 | 0
+   | zombie_extreme:syringe_night_vision | 0 | 0 | 0
+   | zombie_extreme:syringe_stimulator | 0 | 0 | 0
+   | zombie_extreme:vodka | 0 | 0 | 0
+   | zombie_extreme:whiskey | 0 | 0 | 0
+## rule_per_item: 81
+   | brewery:hops | 50 | 4 | 8
+   | butchery:animal_fat | 250 | 760 | 304
+   | butchery:brain | 250 | 196 | 78
+   | butchery:heart | 250 | 196 | 78
+   | butchery:kidney | 250 | 196 | 78
+   | butchery:liver | 250 | 190 | 76
+   | butchery:lungs | 250 | 196 | 78
+   | butchery:raw_beef_mince | 250 | 430 | 172
+   | butchery:raw_blood_sausage | 1000 | 364 | 36
+   | butchery:raw_camel_meat | 250 | 405 | 162
+   | butchery:raw_cat_meat | 250 | 405 | 162
+   | butchery:raw_chicken_leg | 250 | 178 | 71
+   | butchery:raw_chuck_steak | 250 | 405 | 162
+   | butchery:raw_cod_fillet | 600 | 165 | 28
+   | butchery:raw_creeper_steak | 250 | 405 | 162
+   | butchery:raw_dolphin_meat | 250 | 405 | 162
+   | butchery:raw_donkey_steak | 250 | 405 | 162
+   | butchery:raw_enderman_steak | 250 | 405 | 162
+   | butchery:raw_fox_meat | 250 | 405 | 162
+   | butchery:raw_guardian_meat | 250 | 405 | 162
+   | butchery:raw_ham | 2000 | 3240 | 162
+   | butchery:raw_hoglin_chunk | 250 | 405 | 162
+   | butchery:raw_horse_meat | 250 | 405 | 162
+   | butchery:raw_lamb_loin | 400 | 648 | 162
+   | butchery:raw_lamb_mince | 250 | 430 | 172
+   | butchery:raw_lamb_rib | 400 | 648 | 162
+   | butchery:raw_lamb_shoulder | 250 | 405 | 162
+   | butchery:raw_lamb_sirloin | 400 | 648 | 162
+   | butchery:raw_llama_steak | 250 | 405 | 162
+   | butchery:raw_mule_steak | 250 | 405 | 162
+   | butchery:raw_ocelot_meat | 250 | 405 | 162
+   | butchery:raw_panda_steak | 250 | 405 | 162
+   | butchery:raw_polar_bear_meat | 250 | 405 | 162
+   | butchery:raw_pork_belly | 250 | 405 | 162
+   | butchery:raw_pork_leg | 500 | 810 | 162
+   | butchery:raw_pork_loin | 400 | 648 | 162
+   | butchery:raw_pork_shoulder | 250 | 405 | 162
+   | butchery:raw_ravager_meat | 250 | 405 | 162
+   | butchery:raw_ribeye_steak | 400 | 648 | 162
+   | butchery:raw_rump_steak | 250 | 405 | 162
+   | butchery:raw_salmon | 600 | 165 | 28
+   | butchery:raw_sausage | 1000 | 364 | 36
+   | butchery:raw_sirloin_steak | 400 | 648 | 162
+   | butchery:raw_sniffer_steak | 250 | 405 | 162
+   | butchery:raw_strider_meat | 250 | 405 | 162
+   | butchery:raw_tbone_steak | 400 | 648 | 162
+   | butchery:raw_turtle_meat | 250 | 405 | 162
+   | butchery:raw_warden_meat | 250 | 405 | 162
+   | butchery:raw_wolf_meat | 250 | 405 | 162
+   | butchery:stomach | 250 | 196 | 78
+   | farm_and_charm:corn | 150 | 97 | 65
+   | farm_and_charm:lettuce | 1000 | 28 | 3
+   | farm_and_charm:onion | 150 | 40 | 27
+   | farm_and_charm:strawberry | 50 | 24 | 48
+   | farm_and_charm:tomato | 150 | 24 | 16
+   | farmersdelight:cabbage | 1000 | 28 | 3
+   | farmersdelight:ham | 1000 | 405 | 40
+   | farmersdelight:onion | 150 | 40 | 27
+   | farmersdelight:smoked_ham | 1400 | 3240 | 231
+   | farmersdelight:tomato | 150 | 24 | 16
+   | herbalbrews:coffee_beans | 50 | 21 | 42
+   | minecraft:apple | 150 | 100 | 67
+   | minecraft:beef | 250 | 478 | 191
+   | minecraft:beetroot | 150 | 48 | 32
+   | minecraft:brown_mushroom | 150 | 20 | 13
+   | minecraft:carrot | 150 | 44 | 29
+   | minecraft:chicken | 800 | 310 | 39
+   | minecraft:cocoa_beans | 50 | 77 | 154
+   | minecraft:cod | 1500 | 176 | 12
+   | minecraft:egg | 60 | 73 | 122
+   | minecraft:glow_berries | 50 | 24 | 48
+   | minecraft:melon_slice | 150 | 32 | 21
+   | minecraft:mutton | 250 | 552 | 221
+   | minecraft:porkchop | 250 | 560 | 224
+   | minecraft:potato | 150 | 88 | 59
+   | minecraft:pumpkin | 3000 | 120 | 4
+   | minecraft:rabbit | 1300 | 232 | 18
+   | minecraft:red_mushroom | 150 | 20 | 13
+   | minecraft:salmon | 2000 | 385 | 19
+   | minecraft:sweet_berries | 50 | 24 | 48
+   | vinery:cherry | 50 | 24 | 48
+## sources {'RULE': 241, 'RECIPE': 415, 'ESTIMATE': 209} with weight 178

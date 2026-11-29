@@ -10,6 +10,7 @@ import faygolover.rpcore.api.event.RpTimeSkipEvent;
 import faygolover.rpculinary.capability.NutritionData;
 import faygolover.rpculinary.core.Metabolism;
 import faygolover.rpculinary.core.NutritionState;
+import faygolover.rpculinary.core.Weights;
 import faygolover.rpculinary.core.Nutrients;
 import faygolover.rpculinary.core.Settings;
 import faygolover.rpculinary.integration.Lso;
@@ -149,16 +150,23 @@ public final class CulinaryCommands {
         var server = src.getServer();
         EnumMap<NutritionTable.Source, Integer> counts = new EnumMap<>(NutritionTable.Source.class);
         List<String> estimated = new ArrayList<>();
-        StringBuilder file = new StringBuilder("# RP Culinary: состав еды (id, источник, ккал, Б, Ж, У, вит., вода)").append(System.lineSeparator());
+        StringBuilder file = new StringBuilder("# RP Culinary: состав еды (id, источник, ккал, Б, Ж, У, вит., вода, вес в таблице, вес по рецепту, ваниль, вид, мясо ккал, мясо г, рецепт, штук, известно, ккал по сумме)").append(System.lineSeparator());
         for (Item item : ForgeRegistries.ITEMS) {
             var id = ForgeRegistries.ITEMS.getKey(item);
             if (id == null || (!namespace.isEmpty() && !id.getNamespace().equals(namespace))) continue;
+            // Только еда и базовые ингредиенты, как в таблице для клиента: по прочим предметам перебор рецептов долгий.
+            if (!item.isEdible() && faygolover.rpculinary.data.NutritionRules.base(item) == null) continue;
             NutritionTable.Source src0 = NutritionTable.source(server, item);
             if (src0 == null) continue;
             counts.merge(src0, 1, Integer::sum);
             var f = NutritionTable.get(server, item);
-            file.append(String.format(Locale.ROOT, "%s;%s;%.0f;%.1f;%.1f;%.1f;%.1f;%.0f%n", id, src0, f.kcal(), f.protein(), f.fat(),
-                    f.carbs(), f.vitamins(), f.water()));
+            var fp = item.getFoodProperties();
+            var meat = NutritionTable.meatPart(server, item);
+            int cat = NutritionTable.category(server, item);
+            file.append(String.format(Locale.ROOT, "%s;%s;%.0f;%.1f;%.1f;%.1f;%.1f;%.0f;%d;%.0f;%d;%s;%.0f;%.0f;%s%n", id, src0, f.kcal(), f.protein(),
+                    f.fat(), f.carbs(), f.vitamins(), f.water(), Weights.nominal(item), NutritionTable.mass(server, item),
+                    fp != null ? fp.getNutrition() : -1, cat >= 0 ? NutritionState.CATEGORIES[cat] : "-", meat != null ? meat.kcal() : 0,
+                    NutritionTable.meatGrams(server, item), NutritionTable.trace(server, item)));
             if (src0 == NutritionTable.Source.ESTIMATE) estimated.add(id.toString());
         }
         try {

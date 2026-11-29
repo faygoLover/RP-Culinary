@@ -159,7 +159,7 @@ public final class CulinaryPlayerEvents {
         MinecraftServer server = sp.server;
         var foods = new HashMap<>(NutritionTable.snapshot(server));
         foods.putAll(NutritionTable.meatSnapshot());  // мясные части блюд — для подсказки по составу (ключи rpculinary_meat:<ns>/<path>)
-        Net.send(sp, new FoodTablePacket(foods, NutritionTable.categories(server), drinkTable()));
+        Net.send(sp, new FoodTablePacket(foods, NutritionTable.categories(server), drinkTable(), NutritionTable.massSnapshot()));
     }
 
     /** Глотки и вода (всего, %) по общей базе RP Core — для подсказок и шкалы на клиенте. */

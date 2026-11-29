@@ -1,0 +1,11 @@
+{
+  "items": [
+    "scpo:baja_dile_can",
+    "survival_instinct:military_can"
+  ],
+  "protein": 30,
+  "fat": 22,
+  "carbs": 20,
+  "vitamins": 2,
+  "category": "meat"
+}

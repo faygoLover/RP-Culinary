@@ -2,9 +2,10 @@
   "items": [
     "butchery:liver"
   ],
-  "protein": 30,
-  "fat": 6,
+  "protein": 20,
+  "fat": 4,
   "carbs": 4,
-  "vitamins": 25,
-  "category": "meat"
+  "vitamins": 20,
+  "category": "meat",
+  "per_grams": 100
 }

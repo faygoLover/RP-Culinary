@@ -1,6 +1,7 @@
 {
   "items": [
-    "butchery:bottle_of_blood"
+    "butchery:bottle_of_blood",
+    "butchery:bottle_of_infected_blood"
   ],
   "protein": 8,
   "fat": 1,

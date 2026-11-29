@@ -1,10 +1,13 @@
 {
   "items": [
-    "minecraft:apple"
+    "minecraft:apple",
+    "zombie_extreme:green_apple",
+    "quark:ancient_fruit"
   ],
-  "protein": 0,
-  "fat": 0,
-  "carbs": 25,
-  "vitamins": 10,
-  "category": "fruit"
+  "protein": 0.3,
+  "fat": 0.2,
+  "carbs": 14,
+  "vitamins": 8,
+  "category": "fruit",
+  "per_grams": 100
 }

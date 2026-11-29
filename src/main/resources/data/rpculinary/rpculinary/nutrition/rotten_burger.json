@@ -1,0 +1,11 @@
+{
+  "items": [
+    "sa_combat:burger",
+    "sa_combat:burger_rotten"
+  ],
+  "protein": 25,
+  "fat": 20,
+  "carbs": 35,
+  "vitamins": 3,
+  "category": "meat"
+}

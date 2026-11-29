@@ -1,0 +1,11 @@
+{
+  "items": [
+    "sa_combat:cereal_fruit_loops_flakes",
+    "sa_combat:cereal_kelloggys_flakes"
+  ],
+  "protein": 2,
+  "fat": 0.5,
+  "carbs": 25,
+  "vitamins": 4,
+  "category": "grain"
+}

@@ -1,6 +1,8 @@
 {
   "items": [
-    "herbalbrews:coffee"
+    "herbalbrews:coffee",
+    "scpo:coffee_can",
+    "scpo:papercup_coffee"
   ],
   "protein": 0,
   "fat": 0,

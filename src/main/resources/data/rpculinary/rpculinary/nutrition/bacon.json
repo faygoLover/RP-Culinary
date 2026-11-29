@@ -1,0 +1,12 @@
+{
+  "items": [
+    "farmersdelight:bacon",
+    "farm_and_charm:bacon"
+  ],
+  "protein": 13,
+  "fat": 40,
+  "carbs": 1,
+  "vitamins": 1,
+  "category": "meat",
+  "per_grams": 100
+}

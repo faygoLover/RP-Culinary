@@ -1,0 +1,11 @@
+{
+  "items": [
+    "butchery:elder_guardian_eye"
+  ],
+  "protein": 15,
+  "fat": 3,
+  "carbs": 1,
+  "vitamins": 4,
+  "category": "meat",
+  "per_grams": 100
+}

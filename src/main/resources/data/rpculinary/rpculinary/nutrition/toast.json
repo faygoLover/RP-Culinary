@@ -1,0 +1,11 @@
+{
+  "items": [
+    "sa_combat:toast",
+    "sa_combat:toast_rotten"
+  ],
+  "protein": 3,
+  "fat": 1,
+  "carbs": 15,
+  "vitamins": 0,
+  "category": "grain"
+}

@@ -1,0 +1,77 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "survival_instinct:gasoline_can",
+      "required": false
+    },
+    {
+      "id": "supplementaries:soap",
+      "required": false
+    },
+    {
+      "id": "supplementaries:lumisene_bottle",
+      "required": false
+    },
+    {
+      "id": "survival_instinct:antibiotics",
+      "required": false
+    },
+    {
+      "id": "survival_instinct:gallon_of_water",
+      "required": false
+    },
+    {
+      "id": "survival_instinct:bottle_of_water",
+      "required": false
+    },
+    {
+      "id": "scpo:papercup_water",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:icicle",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:ice_sickle",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots",
+      "required": false
+    },
+    {
+      "id": "#forge:nuggets",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts",
+      "required": false
+    },
+    {
+      "id": "#forge:gems",
+      "required": false
+    },
+    {
+      "id": "#forge:raw_materials",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks",
+      "required": false
+    },
+    {
+      "id": "#forge:bones",
+      "required": false
+    },
+    {
+      "id": "minecraft:bone",
+      "required": false
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "required": false
+    }
+  ]
+}

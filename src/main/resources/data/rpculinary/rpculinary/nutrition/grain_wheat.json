@@ -2,9 +2,10 @@
   "items": [
     "minecraft:wheat"
   ],
-  "protein": 12,
-  "fat": 2,
-  "carbs": 70,
+  "protein": 12.6,
+  "fat": 1.5,
+  "carbs": 71,
   "vitamins": 2,
-  "category": "grain"
+  "category": "grain",
+  "per_grams": 100
 }

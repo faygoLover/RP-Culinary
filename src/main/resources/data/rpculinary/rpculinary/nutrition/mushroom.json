@@ -3,11 +3,13 @@
     "minecraft:brown_mushroom",
     "minecraft:red_mushroom",
     "minecraft:crimson_fungus",
-    "minecraft:warped_fungus"
+    "minecraft:warped_fungus",
+    "alexsmobs:gongylidia"
   ],
-  "protein": 2,
-  "fat": 0,
-  "carbs": 3,
-  "vitamins": 3,
-  "category": "mushrooms"
+  "protein": 3.1,
+  "fat": 0.3,
+  "carbs": 3.3,
+  "vitamins": 4,
+  "category": "mushrooms",
+  "per_grams": 100
 }

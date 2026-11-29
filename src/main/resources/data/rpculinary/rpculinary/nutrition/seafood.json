@@ -1,0 +1,15 @@
+{
+  "items": [
+    "butchery:calamari",
+    "butchery:tentacles",
+    "quark:crab_leg",
+    "alexsmobs:lobster_tail",
+    "alexscaves:sea_pig"
+  ],
+  "protein": 16,
+  "fat": 1.2,
+  "carbs": 2,
+  "vitamins": 2,
+  "category": "fish",
+  "per_grams": 100
+}

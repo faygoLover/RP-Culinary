@@ -48,10 +48,10 @@
     "butchery:raw_dolphin_meat",
     "butchery:raw_creeper_steak"
   ],
-  "protein": 45,
-  "fat": 25,
+  "protein": 18,
+  "fat": 10,
   "carbs": 0,
-  "vitamins": 2,
+  "vitamins": 1,
   "category": "meat",
-  "per_grams": 250
+  "per_grams": 100
 }

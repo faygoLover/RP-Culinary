@@ -1,0 +1,13 @@
+{
+  "items": [
+    "farm_and_charm:lettuce",
+    "kaleidoscope_cookery:lettuce",
+    "#forge:crops/lettuce"
+  ],
+  "protein": 1.4,
+  "fat": 0.2,
+  "carbs": 2.9,
+  "vitamins": 10,
+  "category": "vegetables",
+  "per_grams": 100
+}

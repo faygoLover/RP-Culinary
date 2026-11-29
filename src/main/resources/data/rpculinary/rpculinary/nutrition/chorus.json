@@ -6,5 +6,6 @@
   "fat": 0,
   "carbs": 15,
   "vitamins": 3,
-  "category": "fruit"
+  "category": "fruit",
+  "per_grams": 100
 }

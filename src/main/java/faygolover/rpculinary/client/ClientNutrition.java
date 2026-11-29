@@ -34,7 +34,9 @@ public final class ClientNutrition {
         known = true;
     }
 
-    public static void setFoods(Map<ResourceLocation, Food> foods, Map<ResourceLocation, Integer> cats, Map<ResourceLocation, int[]> drinks) {
+    public static void setFoods(Map<ResourceLocation, Food> foods, Map<ResourceLocation, Integer> cats, Map<ResourceLocation, int[]> drinks,
+                                Map<ResourceLocation, Double> masses) {
+        faygolover.rpculinary.core.Masses.replace(masses);
         FOODS.clear();
         FOODS.putAll(foods);
         CATEGORIES.clear();
@@ -71,6 +73,7 @@ public final class ClientNutrition {
         FOODS.clear();
         CATEGORIES.clear();
         DRINKS.clear();
+        faygolover.rpculinary.core.Masses.clear();
     }
 
     /** Карта пациента Диетолога (§3.5): последний осмотренный, когда пришла (мс). */

@@ -2,9 +2,10 @@
   "items": [
     "herbalbrews:coffee_beans"
   ],
-  "protein": 1,
-  "fat": 1,
-  "carbs": 2,
+  "protein": 12,
+  "fat": 13,
+  "carbs": 40,
   "vitamins": 0,
-  "exempt": true
+  "exempt": true,
+  "per_grams": 100
 }

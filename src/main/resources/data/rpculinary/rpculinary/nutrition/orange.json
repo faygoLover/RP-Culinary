@@ -1,0 +1,11 @@
+{
+  "items": [
+    "survival_instinct:orange"
+  ],
+  "protein": 0.9,
+  "fat": 0.1,
+  "carbs": 12,
+  "vitamins": 14,
+  "category": "fruit",
+  "per_grams": 100
+}

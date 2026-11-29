@@ -1,0 +1,15 @@
+{
+  "items": [
+    "butchery:raw_blue_axolotl_fillet",
+    "butchery:raw_brown_axolotl_fillet",
+    "butchery:raw_cyan_axolotl_fillet",
+    "butchery:raw_gold_axolotl_fillet",
+    "butchery:raw_pink_axolotl_fillet"
+  ],
+  "protein": 16,
+  "fat": 1,
+  "carbs": 0,
+  "vitamins": 2,
+  "category": "fish",
+  "per_grams": 100
+}

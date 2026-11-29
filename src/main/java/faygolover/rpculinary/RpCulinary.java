@@ -82,6 +82,7 @@ public class RpCulinary {
         var bus = MinecraftForge.EVENT_BUS;
         bus.addListener(this::reloadListeners);
         bus.addListener(CulinaryCommands::register);
+        bus.addListener((net.minecraftforge.event.server.ServerStartedEvent e) -> faygolover.rpculinary.server.NutritionTable.warm(e.getServer()));
         bus.addListener(CulinaryService::onPlayerTick);
         bus.addListener(CulinaryEating::onUseTick);
         bus.addListener(CulinaryEating::onUseStart);
