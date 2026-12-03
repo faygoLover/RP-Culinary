@@ -493,5 +493,11 @@
   "rpculinary.screen.stage_surplus_small": "slight surplus",
   "rpculinary.exam.stage_surplus_small": "Overeats a little.",
   "rpculinary.screen.stage_surplus": "surplus",
-  "rpculinary.exam.stage_surplus": "Overeats."
+  "rpculinary.exam.stage_surplus": "Overeats.",
+  "item.rpculinary.sugar_pack": "Bag of Sugar",
+  "item.rpculinary.salt_pack": "Bag of Salt",
+  "item.rpculinary.flour_pack": "Bag of Flour",
+  "item.rpculinary.zazharka": "Sautéed Vegetables",
+  "item.rpculinary.seasoned_mince": "Seasoned Mince",
+  "rpculinary.pack.left": "%s of %s g left"
 }

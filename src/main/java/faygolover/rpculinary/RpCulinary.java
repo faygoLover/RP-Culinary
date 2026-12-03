@@ -64,6 +64,7 @@ public class RpCulinary {
             if (Exotic.learnable(g)) e.accept(ResearchNotes.of(g));
         for (String s : Cookbook.SECTIONS) e.accept(CookbookItems.book(s));
         e.accept(new ItemStack(CookbookItems.NOTEBOOK.get()));
+        for (var it : faygolover.rpculinary.item.KitchenItems.all()) e.accept(new ItemStack(it.get()));
     }
 
     public RpCulinary() {
@@ -74,6 +75,7 @@ public class RpCulinary {
         modBus.addListener(this::onConfig);
         modBus.addListener(this::onConfigReload);
         CookbookItems.init();
+        faygolover.rpculinary.item.KitchenItems.init();
         ResearchNotes.ITEMS.register(modBus);
         modBus.addListener(this::creativeTab);
         FoodPack.register(modBus);

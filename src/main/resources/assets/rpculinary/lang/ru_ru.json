@@ -493,5 +493,11 @@
   "rpculinary.screen.stage_surplus_small": "небольшой избыток",
   "rpculinary.exam.stage_surplus_small": "Немного переедает.",
   "rpculinary.screen.stage_surplus": "избыток",
-  "rpculinary.exam.stage_surplus": "Переедает."
+  "rpculinary.exam.stage_surplus": "Переедает.",
+  "item.rpculinary.sugar_pack": "Пачка сахара",
+  "item.rpculinary.salt_pack": "Пачка соли",
+  "item.rpculinary.flour_pack": "Мешочек муки",
+  "item.rpculinary.zazharka": "Зажарка",
+  "item.rpculinary.seasoned_mince": "Фарш со специями",
+  "rpculinary.pack.left": "Осталось %s из %s г"
 }

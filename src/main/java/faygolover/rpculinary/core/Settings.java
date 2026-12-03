@@ -324,6 +324,10 @@ public final class Settings {
     public boolean excessEffects = false;
     @Cfg(section = "nutrients", doc = "Нехватка (ниже), избыток (выше), баланс (все в полосе).")
     public double nutrientLow = 20;
+    @Cfg(section = "cooking", doc = "Кухонный стол: каждая необязательная добавка (соль, специи, зелень) — как столько уровней «Кулинарии» к качеству.")
+    public double kitchenExtraLevel = 0.5;
+    @Cfg(section = "cooking", doc = "Кухонный стол: блюдо тяжелее минимума рецепта не больше чем во столько раз.")
+    public double kitchenAmountMax = 2.5;
     @Cfg(section = "nutrients", doc = "Нехватка (ниже), избыток (выше), баланс (все в полосе).")
     public double nutrientHigh = 100;
     @Cfg(section = "nutrients", doc = "Нехватка (ниже), избыток (выше), баланс (все в полосе).")

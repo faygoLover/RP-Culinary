@@ -206,7 +206,57 @@ public final class CookingService {
 
     /** Верстак (и в инвентаре) и печь сообщают сами: столько-то таких блюд пометить при следующей проверке. */
     public static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
+        CompoundTag t = e.getCrafting().getTag();
+        if (t != null && t.contains(KITCHEN_STATION) && e.getEntity() instanceof ServerPlayer sp) {
+            kitchen(sp, e.getCrafting(), e.getInventory());
+            return;
+        }
         pending(e.getEntity(), e.getCrafting(), false);
+    }
+
+    /** Метка станции RP Crafting на результате во время события крафта (кухонный стол). */
+    static final String KITCHEN_STATION = "rpcraft_station", KITCHEN_AMOUNT = "rpcraft_amount", KITCHEN_EXTRAS = "rpcraft_extras";
+
+    /**
+     * Блюдо с кухонного стола (docs/11 §9): событие несёт саму стопку, поэтому всё ставится прямо на неё. Положено
+     * больше минимума — блюдо тяжелее и питательнее (вес в NBT); вид мяса — из положенного; качество — по навыку
+     * плюс добавки (соль, специи, зелень) — без огня не подгорает.
+     */
+    static void kitchen(ServerPlayer sp, ItemStack result, net.minecraft.world.Container used) {
+        Settings s = Settings.get();
+        CompoundTag t = result.getOrCreateTag();
+        double amount = t.getDouble(KITCHEN_AMOUNT);
+        int extras = t.getInt(KITCHEN_EXTRAS);
+        t.remove(KITCHEN_AMOUNT);
+        t.remove(KITCHEN_EXTRAS);
+        int nominal = faygolover.rpculinary.core.Weights.nominal(result.getItem());
+        if (amount > 1.05 && nominal > 0 && result.getCount() == 1)
+            t.putInt(faygolover.rpculinary.core.Weights.TAG_WEIGHT, (int) Math.round(nominal * Math.min(amount, s.kitchenAmountMax)));
+        java.util.List<ItemStack> meat = new java.util.ArrayList<>();
+        for (int i = 0; i < used.getContainerSize(); i++) {
+            ItemStack u = used.getItem(i);
+            if (!u.isEmpty() && faygolover.rpculinary.core.Source.marked(u)) meat.add(u);
+        }
+        if (!meat.isEmpty())
+            faygolover.rpculinary.core.Source.setParts(result, faygolover.rpculinary.core.Source.mix(meat), faygolover.rpculinary.core.Source.look(meat.get(0)));
+        if (!s.cookingEnabled || !dish(sp, result) || stamped(result)) return;
+        if (result.is(Techniques.PRESERVES) && !Techniques.allowed(sp, Techniques.PRESERVER)) {  // заготовка без «Заготовщика» не вышла
+            result.setCount(0);
+            sp.displayClientMessage(Component.translatable("rpculinary.msg.need_preserver").withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        int level = level(sp);
+        double cookLevel = cookingLevel(sp, NutritionData.get(sp)) + extras * s.kitchenExtraLevel;
+        int complexity = NutritionTable.complexity(sp.server, result.getItem());
+        boolean wild = Exotic.unknownMask(sp, NutritionTable.exoticMask(sp.server, result.getItem())) != 0;
+        if (wild) cookLevel -= s.exoticCookPenalty;
+        int q = Cooking.roll(cookLevel, complexity, RANDOM.nextGaussian(), RANDOM.nextDouble(), wild ? Cooking.GOOD : Cooking.MASTERPIECE, s);
+        if (!Cooking.success(q)) q = Cooking.NORMAL;
+        int flags = (RpCoreAPI.hasTrait(sp, RpIds.CLEAN) ? F_CLEAN : 0) | (wild ? F_WILD : 0);
+        put(result, q, flags);
+        if (q == Cooking.MASTERPIECE)
+            sp.displayClientMessage(Component.translatable("rpculinary.msg.masterpiece").withStyle(ChatFormatting.GOLD), true);
+        award(sp, result.getItem(), level, complexity, result.getCount());
     }
 
     public static void onSmelted(PlayerEvent.ItemSmeltedEvent e) {
