@@ -320,6 +320,8 @@ public final class CulinaryGameTests {
         m.sat = 0;
         m.gut = 0;
         m.pool = Settings.get().poolMin;
+        m.dayEaten = 0;  // баланс суток (docs/11 §3): сутки ничего не ел при обычном расходе
+        m.daySpent = Settings.get().krefKcal;
         tick(p, 400);
         h.assertTrue(Metabolism.hungerStage(m, Settings.get()) == 3, "истощение");
         h.assertTrue(p.getFoodData().getFoodLevel() >= CulinaryService.FOOD_ROOM, "ванильная сытость не ниже замка");

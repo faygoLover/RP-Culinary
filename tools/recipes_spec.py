@@ -365,7 +365,8 @@ def generate(out, read_json, D):
     pot('vegetable_soup_zazharka', [Z, 'minecraft:potato', 'minecraft:beetroot', '#forge:salad_ingredients'], 'farmersdelight:vegetable_soup', 'minecraft:bowl', path='alt/pot')
     pot('chicken_soup_zazharka', ['#forge:raw_chicken', Z, 'minecraft:potato', '#forge:salad_ingredients'], 'farmersdelight:chicken_soup', 'minecraft:bowl', path='alt/pot')
     pot('pasta_meatballs_seasoned', [SM, '#forge:pasta', 'farmersdelight:tomato_sauce'], 'farmersdelight:pasta_with_meatballs', 'minecraft:bowl', path='alt/pot')
-    rec('alt/smelting/patty_seasoned', {'type': 'minecraft:smelting', 'ingredient': I(SM), 'result': 'farmersdelight:beef_patty',
+    # результат объектом: условие «мод загружен» берётся из 'item' (строкой — без условия, и печь падает без FD)
+    rec('alt/smelting/patty_seasoned', {'type': 'minecraft:smelting', 'ingredient': I(SM), 'result': {'item': 'farmersdelight:beef_patty'},
                                      'experience': 0.35, 'cookingtime': 200})
 
     kitchen_recipes(rec, read_json, D)

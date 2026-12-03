@@ -114,10 +114,46 @@ public final class Processing {
         return it == null ? Items.AIR : it;
     }
 
+    // ------------------------------------------------------------------ RP Medicine (запрос 03.12)
+
+    /** Отнятая конечность: сначала на доску (на кости), выход — по части тела. Орган — сразу в мясорубку, ливерный фарш. */
+    static final String LIMB = "rpmedicine:severed_limb", ORGAN = "rpmedicine:organ";
+    private static final String HUMAN_STEAK = "butchery:raw_villager_steak";
+    private static final Map<String, List<Unit>> LIMB_PLANS = Map.of(
+            "arm", limbPlan(2), "leg", limbPlan(4), "foot", limbPlan(1));
+    /** Сколько фарша даёт орган, граммы (кратно порции 250 г). */
+    private static final Map<String, Integer> ORGAN_GRAMS = Map.of("liver", 750, "lungs", 500, "brain", 500,
+            "intestines", 500, "heart", 250, "kidneys", 250, "spleen", 250);
+
+    private static List<Unit> limbPlan(int steaks) {
+        List<Unit> out = new ArrayList<>();
+        for (int i = 0; i < steaks; i++) out.add(new Unit(HUMAN_STEAK, 1));
+        out.add(new Unit("minecraft:bone", 1));
+        return List.copyOf(out);
+    }
+
+    /** План доски: по предмету, у конечности — по части тела ({@code Part}: right_arm, left_leg…). */
+    static List<Unit> planFor(ItemStack st) {
+        String id = id(st.getItem());
+        if (!LIMB.equals(id)) return plans().get(id);
+        String part = st.getTag() != null ? st.getTag().getString("Part") : "";
+        return LIMB_PLANS.get(part.endsWith("leg") ? "leg" : part.endsWith("foot") ? "foot" : "arm");
+    }
+
+    /** Вес штуки для мясорубки: у органа — по органу, иначе по таблице весов. */
+    static int unitGrams(ItemStack st) {
+        if (ORGAN.equals(id(st.getItem())) && Weights.nbtGrams(st) <= 0) {
+            String organ = st.getTag() != null ? st.getTag().getString("Organ") : "";
+            return ORGAN_GRAMS.getOrDefault(organ, PORTION);
+        }
+        return Weights.grams(st);
+    }
+
     /** Кусок на крупной кости (в плане доски есть кость, и это не стейк на косточке). */
     static boolean bigBone(ItemStack st) {
         String id = id(st.getItem());
         if (SMALL_BONE.contains(id)) return false;
+        if (LIMB.equals(id)) return true;
         List<Unit> plan = plans().get(id);
         return plan != null && plan.stream().anyMatch(u -> u.item().equals("minecraft:bone") && u.chance() >= 0.5);
     }
@@ -138,7 +174,7 @@ public final class Processing {
         ItemStack stored = handler.getStackInSlot(0);
         int lvl = stored.isEmpty() ? -1 : Butchering.meatLevel(stored);
         if (lvl < 0 && !meat(stored)) return;  // не мясо — доска FD как обычно
-        List<Unit> plan = plans().get(id(stored.getItem()));
+        List<Unit> plan = planFor(stored);
         int grams = Weights.nbtGrams(stored);
         if (grams <= 0 && plan == null) return;
         Settings s = Settings.get();
@@ -223,7 +259,8 @@ public final class Processing {
     private static final Set<String> NOT_MINCE = Set.of("butchery:intestines", "butchery:stomach", "butchery:bottle_of_blood",
             "butchery:blood_bucket", "butchery:eye", "butchery:hoof", "butchery:bird_foot", "butchery:animal_fat", "butchery:wishbone");
     /** Субпродукты — в ливерный фарш. */
-    private static final Set<String> OFFAL = Set.of("butchery:liver", "butchery:heart", "butchery:kidney", "butchery:lungs", "butchery:brain");
+    private static final Set<String> OFFAL = Set.of("butchery:liver", "butchery:heart", "butchery:kidney", "butchery:lungs", "butchery:brain",
+            ORGAN);
     private static final String SCRAPS_ID = "butchery:meat_scraps";
     private static final int MAX_SCRAPS = 32;
 
@@ -293,7 +330,7 @@ public final class Processing {
         boolean single = Weights.nbtGrams(held) > 0 || held.getMaxStackSize() == 1;
         int n = single ? 1 : held.getCount();
         t.put("piece", held.copyWithCount(1).save(new CompoundTag()));
-        t.putInt("g", Math.max(1, Weights.grams(held)) * n);
+        t.putInt("g", Math.max(1, unitGrams(held)) * n);
         t.putBoolean("single", single);
         t.putBoolean("bone", SMALL_BONE.contains(id(held.getItem())));
         t.putInt("taken", n);
@@ -323,7 +360,7 @@ public final class Processing {
         }
         ItemStack piece = ItemStack.of(t.getCompound("piece"));
         if (t.getBoolean("single") || !ItemStack.isSameItemSameTags(piece, held.copyWithCount(1))) return false;
-        t.putInt("g", t.getInt("g") + Math.max(1, Weights.grams(held)) * held.getCount());
+        t.putInt("g", t.getInt("g") + Math.max(1, unitGrams(held)) * held.getCount());
         if (!creative) held.setCount(0);
         return true;
     }
@@ -336,7 +373,7 @@ public final class Processing {
             return out;
         }
         ItemStack piece = ItemStack.of(t.getCompound("piece"));
-        int unit = Math.max(1, Weights.grams(piece)), g = t.getInt("g");
+        int unit = Math.max(1, unitGrams(piece)), g = t.getInt("g");
         if (t.getBoolean("single")) {
             if (g < unit) piece.getOrCreateTag().putInt(Weights.TAG_WEIGHT, g);
             out.add(piece);
@@ -363,6 +400,7 @@ public final class Processing {
             q.remove(0);
             out = new ItemStack(minceFor(level, a, lookOf(a)));
             Source.setParts(out, Source.mix(List.of(a, b)), lookOf(a));
+            MeatFood.carrySpoiled(List.of(a, b), out);
             out.getOrCreateTag().putBoolean(MeatFood.FATTY, true);
             cur.put("scraps", q);
             done = q.size() < 2 && q.isEmpty();

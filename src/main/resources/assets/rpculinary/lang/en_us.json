@@ -191,6 +191,7 @@
   "rpculinary.sense.human": "I ate a person... I feel sick.",
   "rpculinary.tooltip.weight": "Weight: %s",
   "rpculinary.tooltip.weight_source": "%s · %s",
+  "rpculinary.tooltip.spoiled": "Spoiled",
   "rpculinary.source.cow": "Cow",
   "rpculinary.source.pig": "Pig",
   "rpculinary.source.sheep": "Sheep",

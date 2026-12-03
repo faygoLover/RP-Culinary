@@ -436,7 +436,8 @@ public final class NutritionTable {
 
     /** Группы экзотики продукта: предмета и видов мяса, из которых он сделан ({@link faygolover.rpculinary.core.Source}). */
     public static int exoticMask(MinecraftServer server, ItemStack st) {
-        return exoticMask(server, st.getItem()) | Exotic.speciesMask(faygolover.rpculinary.core.Source.list(st));
+        return exoticMask(server, st.getItem()) | Exotic.speciesMask(faygolover.rpculinary.core.Source.list(st))
+                | (faygolover.rpculinary.core.MeatFood.spoiled(st) ? Exotic.bit("spoiled") : 0);
     }
 
     /** Группы экзотики предмета (битовая маска {@link Exotic#GROUPS}): свои и от ингредиентов рецепта. */

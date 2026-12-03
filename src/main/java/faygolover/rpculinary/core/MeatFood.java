@@ -1,5 +1,6 @@
 package faygolover.rpculinary.core;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -72,8 +73,34 @@ public final class MeatFood {
     /** Фарш из обрезков жирнее, мяса в нём меньше (2 обрезка → 1 фарш). */
     public static final String FATTY = "rpculinary:fatty", OFFAL_FORM = "rpculinary:offal";
 
+    /**
+     * Испорченное (запрос 03.12): из испорченного органа, конечности, крови — испорченные фарш, колбаса, блюдо. Отметка
+     * переходит дальше, если испорчено хоть что-то из исходного; при еде — группа «Испорченное». Медицина (RP Medicine)
+     * ставит на свои испорченные предметы {@code Spoiled}.
+     */
+    public static final String SPOILED = "rpculinary:spoiled", MEDICINE_SPOILED = "Spoiled";
+
+    public static boolean spoiled(ItemStack st) {
+        CompoundTag t = st.getTag();
+        if (t == null) return false;
+        if (t.getBoolean(SPOILED)) return true;
+        if (!t.getBoolean(MEDICINE_SPOILED)) return false;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
+        return id != null && id.getNamespace().equals("rpmedicine");
+    }
+
+    /** Испорчено хоть что-то из исходного — испорчен и результат. */
+    public static void carrySpoiled(Iterable<ItemStack> from, ItemStack to) {
+        if (to.isEmpty()) return;
+        for (ItemStack s : from) if (spoiled(s)) {
+            to.getOrCreateTag().putBoolean(SPOILED, true);
+            return;
+        }
+    }
+
     /** Ливерное и жирное переходят на следующую форму (фарш → колбаски → жареные), если такими были все исходные. */
     public static void carryFlags(List<ItemStack> from, ItemStack to) {
+        carrySpoiled(from, to);
         if (from.isEmpty() || form(to) == null) return;
         for (String flag : new String[]{FATTY, OFFAL_FORM})
             if (from.stream().allMatch(s -> s.getTag() != null && s.getTag().getBoolean(flag))) to.getOrCreateTag().putBoolean(flag, true);

@@ -71,6 +71,8 @@ public final class FoodTooltips {
         }
         if (e.getEntity() == null) return;
         weightLine(e);
+        if (e.getItemStack().getTag() != null && e.getItemStack().getTag().getBoolean(faygolover.rpculinary.core.MeatFood.SPOILED))
+            e.getToolTip().add(tr("spoiled").withStyle(ChatFormatting.DARK_RED));
         if (!ClientNutrition.known) return;
         drinkLine(e);
         ItemStack stack = e.getItemStack();

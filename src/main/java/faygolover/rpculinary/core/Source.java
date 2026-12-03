@@ -33,7 +33,9 @@ public final class Source {
             Map.entry("farm_and_charm:chicken_parts", "chicken"), Map.entry("farmersdelight:mutton_chops", "sheep"),
             Map.entry("butchery:raw_sausage", "pig"), Map.entry("butchery:cooked_sausage", "pig"), Map.entry("butchery:raw_blood_sausage", "pig"),
             Map.entry("butchery:cooked_blood_sausage", "pig"), Map.entry("minecraft:cod", "fish"), Map.entry("minecraft:salmon", "fish"),
-            Map.entry("alexsmobs:kangaroo_meat", "kangaroo"), Map.entry("alexsmobs:moose_ribs", "moose"), Map.entry("alexscaves:dinosaur_chop", "dinosaur"));
+            Map.entry("alexsmobs:kangaroo_meat", "kangaroo"), Map.entry("alexsmobs:moose_ribs", "moose"), Map.entry("alexscaves:dinosaur_chop", "dinosaur"),
+            // RP Medicine (запрос 03.12): отнятая конечность и изъятый орган — человечина.
+            Map.entry("rpmedicine:severed_limb", "human"), Map.entry("rpmedicine:organ", "human"));
 
     public static String implied(ItemStack st) {
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
@@ -111,6 +113,7 @@ public final class Source {
 
     /** Переписать состав и облик с другого продукта (кусок → порция, фарш → котлета). */
     public static void copy(ItemStack from, ItemStack to) {
+        MeatFood.carrySpoiled(java.util.List.of(from), to);
         if (!marked(from)) {
             String imp = implied(from);
             if (imp != null && !imp.equals(implied(to))) set(to, imp);

@@ -191,6 +191,7 @@
   "rpculinary.sense.human": "Я ел человека... меня мутит.",
   "rpculinary.tooltip.weight": "Вес: %s",
   "rpculinary.tooltip.weight_source": "%s · %s",
+  "rpculinary.tooltip.spoiled": "Испорчено",
   "rpculinary.source.cow": "Корова",
   "rpculinary.source.pig": "Свинья",
   "rpculinary.source.sheep": "Овца",
