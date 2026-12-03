@@ -136,6 +136,8 @@ public final class NutritionData {
         t.putDouble("day_eaten", m.dayEaten);
         t.putDouble("day_load", m.dayLoad);
         t.putDouble("trend", m.trend);
+        t.putDouble("weight_clock", m.weightClock);
+        t.putBoolean("reset_1203", m.reset1203);
         t.putDouble("s_zero_h", m.satZeroHours);
         t.putDouble("exhaust_h", m.exhaustHours);
         t.putDouble("dehydrated", m.dehydratedSeconds);
@@ -180,6 +182,7 @@ public final class NutritionData {
         sweetPortions = t.getDouble("sweet_portions");
         NutritionState m = state;
         m.initialized = t.getBoolean("init");
+        m.reset1203 = t.getBoolean("reset_1203");
         m.water = t.contains("water") ? t.getDouble("water") : 100;
         for (int i = 0; i < NutritionState.COUNT; i++)
             if (t.contains(NutritionState.NUTRIENTS[i])) m.nutrients[i] = t.getDouble(NutritionState.NUTRIENTS[i]);
@@ -206,6 +209,7 @@ public final class NutritionData {
             m.dayEaten = t.getDouble("day_eaten");
             m.dayLoad = t.getDouble("day_load");
             m.trend = t.getDouble("trend");
+            m.weightClock = t.getDouble("weight_clock");
             m.satZeroHours = t.getDouble("s_zero_h");
             m.exhaustHours = t.getDouble("exhaust_h");
             m.migrate = false;

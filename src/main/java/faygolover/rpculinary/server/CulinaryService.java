@@ -82,16 +82,33 @@ public final class CulinaryService {
     /** Первое знакомство — стартовое тело; старые данные (до Веса 2.0) — переход. Нужен игрок: рост, пол, перки. */
     static void ensureInit(Player p, NutritionData d) {
         NutritionState m = d.state;
-        if (m.initialized && !m.migrate) return;
+        if (m.initialized && !m.migrate) {
+            if (!m.reset1203) reset1203(m, Settings.get());
+            return;
+        }
         Settings s = Settings.get();
         Metabolism.Body b = body(p, s);
         if (!m.initialized) {
             m.resetFood(s);
             start(p, m, b, s);
             m.initialized = true;
+            m.reset1203 = true;
         } else {
             migrate(p, m, b, s);
+            reset1203(m, s);
         }
+    }
+
+    /**
+     * Разовый переход упрощения 03.12 (docs/11 §10): нутриенты, накопленные по старым калориям, — не ниже стартовой
+     * нормы, болезни питания сняты. Вес, мышцы, сытость не трогаются.
+     */
+    static void reset1203(NutritionState m, Settings s) {
+        for (int i = 0; i < NutritionState.COUNT; i++) m.nutrients[i] = Math.max(m.nutrients[i], s.nutrientStart);
+        java.util.Arrays.fill(m.condActive, false);
+        java.util.Arrays.fill(m.condProgress, 0);
+        java.util.Arrays.fill(m.condRecover, 0);
+        m.reset1203 = true;
     }
 
     /** Тело для формул: анкета RP Core (рост, пол, возраст), перк телосложения, сырые Сила и Телосложение. */

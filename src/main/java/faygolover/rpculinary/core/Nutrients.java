@@ -9,7 +9,7 @@ public final class Nutrients {
     }
 
     public static boolean high(NutritionState m, int i, Settings s) {
-        return s.nutrientsEnabled && m.nutrients[i] > s.nutrientHigh;
+        return s.nutrientsEnabled && s.excessEffects && m.nutrients[i] > s.nutrientHigh;
     }
 
     public static boolean anyLow(NutritionState m, Settings s) {

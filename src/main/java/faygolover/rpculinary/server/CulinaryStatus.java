@@ -40,7 +40,7 @@ public final class CulinaryStatus implements StatusLines.Source {
         }
         if (!s.nutrientsEnabled) return;
         for (int i = 0; i < NutritionState.COUNT; i++) {
-            int z = NutritionState.zone(m.nutrients[i], s.nutrientLow, s.balancedMin, s.balancedMax, s.nutrientHigh);
+            int z = s.nutrientZone(m.nutrients[i]);
             if (z == 2 || i == NutritionState.VITAMINS && z > 2) continue;
             out.add(new StatusLines.Line("rpculinary.exam." + NutritionState.NUTRIENTS[i] + "_" + NutritionState.ZONES[z]));
         }

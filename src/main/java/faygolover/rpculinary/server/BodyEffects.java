@@ -7,6 +7,7 @@ import faygolover.rpculinary.capability.NutritionData;
 import faygolover.rpculinary.core.Conditions;
 import faygolover.rpculinary.core.Food;
 import faygolover.rpculinary.core.Metabolism;
+import faygolover.rpculinary.core.Nutrients;
 import faygolover.rpculinary.core.NutritionState;
 import faygolover.rpculinary.core.Settings;
 import net.minecraft.ChatFormatting;
@@ -230,7 +231,7 @@ public final class BodyEffects {
             hidden(sp, MobEffects.CONFUSION, 120, 0);
             sense(sp, d, "fat_nausea", 1);
         }
-        if (s.nutrientsEnabled && m.nutrients[NutritionState.CARBS] > s.nutrientHigh && food.carbs() >= 30) {
+        if (Nutrients.high(m, NutritionState.CARBS, s) && food.carbs() >= 30) {
             d.drowsyUntil = sp.server.getTickCount() + 600 * 20L;
             sense(sp, d, "drowsy", 60);
         }

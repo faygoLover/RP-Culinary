@@ -120,14 +120,28 @@ public final class Metabolism {
         return Math.min(0, s.deadLow0 + s.kLowUnder * Math.min(0, w - s.thinBmi * b.h2()) + s.kLowOver * Math.max(0, w - idealKg(b, s)));
     }
 
+    /**
+     * Баланс для веса, стадий, аппетита и мышц (docs/11 §3): при {@link Settings#weightFromDayBalance} — съедено минус
+     * потрачено за последние RP-сутки (плавные счётчики {@code dayEaten}, {@code daySpent}), ккал за сутки; иначе пул.
+     */
+    public static double balance(NutritionState m, Settings s) {
+        return s.weightFromDayBalance ? m.dayEaten - m.daySpent : m.pool;
+    }
+
     /** Глубина недобора d, 0–1 (§5.2). */
     public static double deficit(NutritionState m, Body b, Settings s) {
-        return clamp((lower(m, b, s) - m.pool) / 1000, 0, 1);
+        return clamp((lower(m, b, s) - balance(m, s)) / 1000, 0, 1);
     }
 
     /** Глубина избытка s, 0–1. */
     public static double surplus(NutritionState m, Body b, Settings s, double shift) {
-        return clamp((m.pool - upper(m, b, s, shift)) / 1000, 0, 1);
+        return clamp((balance(m, s) - upper(m, b, s, shift)) / 1000, 0, 1);
+    }
+
+    /** Куда ведёт съеденное: 1 — вес растёт, −1 — падает, 0 — стоит (баланс в мёртвой зоне). */
+    public static int heading(NutritionState m, Body b, Settings s, double shift) {
+        double bal = balance(m, s);
+        return bal > upper(m, b, s, shift) ? 1 : bal < lower(m, b, s) ? -1 : 0;
     }
 
     /** Баланс для соседей: −d … +s. */
@@ -158,7 +172,7 @@ public final class Metabolism {
 
     /** Истощение: пул ниже доли нижней границы (§5.5). */
     public static boolean exhausted(NutritionState m, Settings s) {
-        return m.pool <= s.exhaustionPoolShare * s.poolMin;
+        return balance(m, s) <= s.exhaustionPoolShare * s.poolMin;
     }
 
     // ------------------------------------------------------------------ сытость
@@ -339,9 +353,20 @@ public final class Metabolism {
             double dig = m.gut * (1 - Math.exp(-dtd * 24 / Math.max(0.1, s.stomachEmptyRpHours)));
             m.gut -= dig;
             m.pool = clamp(m.pool + dig + ivKcal - spend, s.poolMin, s.poolMax);
+            // Баланс суток ведёт вес — пул держим в мёртвой зоне, чтобы при возврате к пулу не было скачка.
+            if (s.weightFromDayBalance) m.pool = clamp(m.pool, lower(m, b, s), upper(m, b, s, in.deadHighShift));
         }
+        m.dayEaten += ivKcal;
         if (body) {
-            weightStep(m, b, in, s, dtd);
+            if (s.weightStepRpHours <= 0) {
+                weightStep(m, b, in, s, dtd);
+            } else {
+                m.weightClock += dtd * 24;
+                if (m.weightClock >= s.weightStepRpHours) {
+                    weightStep(m, b, in, s, m.weightClock / 24);
+                    m.weightClock = 0;
+                }
+            }
             muscleStep(m, b, s, dtd);
         }
 
@@ -349,7 +374,11 @@ public final class Metabolism {
         m.daySpent = m.daySpent * fade + spend;
         m.dayEaten *= fade;
         m.dayLoad = m.dayLoad * fade + load + extra;
-        if (dtd > 0 && !in.advancing) m.trend += ((m.weightKg() - w0) / dtd - m.trend) * (1 - Math.exp(-dtd / 2));
+        if (s.weightFromDayBalance) {
+            if (!in.advancing) m.trend = heading(m, b, s, in.deadHighShift);
+        } else if (dtd > 0 && !in.advancing) {
+            m.trend += ((m.weightKg() - w0) / dtd - m.trend) * (1 - Math.exp(-dtd / 2));
+        }
         if (hunger && !in.advancing) {
             double h = dtd * 24;
             if (m.sat <= 0) m.satZeroHours += h;
@@ -405,27 +434,46 @@ public final class Metabolism {
         m.skillPart = part;
     }
 
-    /** Пул за мёртвой зоной уходит в вес (§5.3). */
+    /**
+     * Вес за {@code dtd} RP-суток (§5.3). Пул: что за мёртвой зоной, уходит в вес. Баланс суток (docs/11 §3): в вес
+     * идёт выход баланса за зону × время — излишек сверх верха в жир, недобор ниже низа — из жира и мышц.
+     */
     static void weightStep(NutritionState m, Body b, Input in, Settings s, double dtd) {
         double v = Math.max(0.01, s.weightSpeed);
         double u = upper(m, b, s, in.deadHighShift), l = lower(m, b, s);
+        if (s.weightFromDayBalance) {
+            double bal = balance(m, s);
+            if (bal > u) gainFat(m, in, s, (bal - u) * dtd, v);
+            else if (bal < l) loseWeight(m, b, s, (l - bal) * dtd, v, dtd);
+            return;
+        }
         if (m.pool > u) {
             double x = (m.pool - u) * (1 - Math.exp(-s.etaGain * dtd));
             m.pool -= x;
-            double k = in.gainMult * (m.condActive[Conditions.CARBS_HIGH] ? s.carbsFatMult : 1);
-            double maxFat = s.maxFatPercent >= 99 ? Double.MAX_VALUE : m.leanKg * s.maxFatPercent / (100 - s.maxFatPercent);
-            m.fatKg = Math.min(maxFat, m.fatKg + x * v * k / s.kcalPerKgFat);
+            gainFat(m, in, s, x, v);
         } else if (m.pool < l) {
             double x = (l - m.pool) * (1 - Math.exp(-s.etaLoss * dtd));
             m.pool += x;
-            if (m.weightKg() <= s.minBmi * b.h2()) return;  // дно: долг «прощается»
-            double mf = minFat(b, s), fp = m.fatPercent();
-            double phi = fp <= mf ? 1 : fp >= mf + 5 ? 0.10 : 1 - 0.9 * (fp - mf) / 5;
-            double dl = Math.min(phi * x * v / s.kcalPerKgLean, m.leanKg * s.leanLossCapPerRpDay * dtd);
-            m.leanKg -= dl;
-            double minFatKg = m.leanKg * mf / (100 - mf);
-            m.fatKg = Math.max(Math.min(m.fatKg, minFatKg), m.fatKg - (1 - phi) * x * v / s.kcalPerKgFat);
+            loseWeight(m, b, s, x, v, dtd);
         }
+    }
+
+    /** {@code x} ккал излишка — в жир (с множителями набора), не выше предела жира. */
+    private static void gainFat(NutritionState m, Input in, Settings s, double x, double v) {
+        double k = in.gainMult * (m.condActive[Conditions.CARBS_HIGH] ? s.carbsFatMult : 1);
+        double maxFat = s.maxFatPercent >= 99 ? Double.MAX_VALUE : m.leanKg * s.maxFatPercent / (100 - s.maxFatPercent);
+        m.fatKg = Math.min(maxFat, m.fatKg + x * v * k / s.kcalPerKgFat);
+    }
+
+    /** {@code x} ккал недобора — из жира и мышц (чем меньше жира, тем больше из мышц). */
+    private static void loseWeight(NutritionState m, Body b, Settings s, double x, double v, double dtd) {
+        if (m.weightKg() <= s.minBmi * b.h2()) return;  // дно: долг «прощается»
+        double mf = minFat(b, s), fp = m.fatPercent();
+        double phi = fp <= mf ? 1 : fp >= mf + 5 ? 0.10 : 1 - 0.9 * (fp - mf) / 5;
+        double dl = Math.min(phi * x * v / s.kcalPerKgLean, m.leanKg * s.leanLossCapPerRpDay * dtd);
+        m.leanKg -= dl;
+        double minFatKg = m.leanKg * mf / (100 - mf);
+        m.fatKg = Math.max(Math.min(m.fatKg, minFatKg), m.fatKg - (1 - phi) * x * v / s.kcalPerKgFat);
     }
 
     /** Мышцы к цели: растут, пока недобор не глубок и белка хватает; лишние уходят (§7.1). */
@@ -438,7 +486,9 @@ public final class Metabolism {
             double r = s.leanRegrowPerRpDay * (1 + s.leanTrainBonus * training(m, s)) * (1 - d / Math.max(1e-6, s.regrowMaxDeficit));
             double dl = (t - m.leanKg) * (1 - Math.exp(-r * dtd));
             m.leanKg += dl;
-            m.pool = Math.max(s.poolMin, m.pool - dl * s.kcalPerKgLean / Math.max(0.01, s.weightSpeed));
+            double cost = dl * s.kcalPerKgLean / Math.max(0.01, s.weightSpeed);
+            if (s.weightFromDayBalance) m.daySpent += cost;
+            else m.pool = Math.max(s.poolMin, m.pool - cost);
         } else if (m.leanKg > t) {
             m.leanKg -= (m.leanKg - t) * (1 - Math.exp(-s.leanDecayPerRpDay * dtd));
         }
@@ -489,6 +539,8 @@ public final class Metabolism {
         Body b = base.body != null ? base.body : Body.standard(s);
         double p0 = m.pool;
         double low = Math.min(p0, lower(m, b, s)), high = Math.max(p0, upper(m, b, s, base.deadHighShift));
+        double b0 = m.dayEaten - m.daySpent;
+        double bLow = Math.min(b0, lower(m, b, s)), bHigh = Math.max(b0, upper(m, b, s, base.deadHighShift));
         double startSat = m.sat, startWater = m.water;
         double left = hours * 3600;
         while (left > 0) {
@@ -508,6 +560,11 @@ public final class Metabolism {
             tick(m, in, s);
             left -= in.dt;
             m.pool = clamp(m.pool, low, high);
+            if (s.weightFromDayBalance) {
+                double bal = m.dayEaten - m.daySpent;
+                if (bal < bLow) m.daySpent = m.dayEaten - bLow;
+                else if (bal > bHigh) m.daySpent = m.dayEaten - bHigh;
+            }
             if (base.floor > 0) {
                 m.sat = Math.max(m.sat, Math.min(base.floor * 100, startSat));
                 if (base.ownWater) m.water = Math.max(m.water, Math.min(base.floor * 100, startWater));

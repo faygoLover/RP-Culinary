@@ -17,6 +17,9 @@ public final class Conditions {
     public static final String[] IDS = {"protein_deficiency", "kidney_stones", "high_pressure", "scurvy",
             "carbs_dizzy", "carbs_high", "fat_nausea"};
 
+    /** Состояния только от избытка (камни в почках — ещё и от воды, поэтому не здесь). */
+    static final int[] EXCESS = {HIGH_PRESSURE, CARBS_HIGH, FAT_NAUSEA};
+
     /** Есть ли состояние. */
     public static boolean active(NutritionState m, int i) {
         return m.condActive[i];
@@ -38,7 +41,12 @@ public final class Conditions {
             return;
         }
         double day = s.rpDayHours() * 3600;
-        double low = s.nutrientLow, high = s.nutrientHigh;
+        double low = s.nutrientLow, high = s.excessEffects ? s.nutrientHigh : Double.MAX_VALUE;
+        if (!s.excessEffects) for (int i : EXCESS) {  // избыток выключен (docs/11 §2): его состояния сразу снять
+            m.condActive[i] = false;
+            m.condProgress[i] = 0;
+            m.condRecover[i] = 0;
+        }
         double pr = m.nutrients[NutritionState.PROTEIN], fat = m.nutrients[NutritionState.FAT];
         double cb = m.nutrients[NutritionState.CARBS], vit = m.nutrients[NutritionState.VITAMINS];
         step(m, PROTEIN_DEFICIENCY, pr < low ? 1 / (s.proteinDeficiencyDays * day) : 0, s.proteinDeficiencyDays * day, dt);

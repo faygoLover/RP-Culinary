@@ -188,7 +188,7 @@ public final class FoodTooltips {
     private static String advice(Food f, Eater e, double got, long[] pct, Settings s) {
         if (e.satiety() >= 1 || e.satiety() * 100 + got > 140) return "advice_full";
         if (!list(e, pct, s).getString().isEmpty()) return "advice_covers";
-        if (e.nutrients().length > NutritionState.FAT && e.nutrients()[NutritionState.FAT] > s.nutrientHigh && pct[NutritionState.FAT] >= 25)
+        if (s.excessEffects && e.nutrients().length > NutritionState.FAT && e.nutrients()[NutritionState.FAT] > s.nutrientHigh && pct[NutritionState.FAT] >= 25)
             return "advice_too_fatty";
         double perPct = got > 0 ? f.kcal() / got : 0;
         String dense = perPct > 35 ? "dense" : perPct < 18 ? "light" : "normal";

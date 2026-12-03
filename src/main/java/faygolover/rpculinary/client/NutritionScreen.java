@@ -25,7 +25,8 @@ import java.util.Locale;
 
 /**
  * Окно «Питание» (клавиша K, Вес 2.0 — docs/08 §3.5, §11): что человек чувствует — сытость, жажда, стадия баланса
- * полоской и словом, тренд веса, нутриенты словами, телосложение, «Сила снижена на …». Без цифр; Диетолог видит
+ * полоской и словом, тренд веса (куда ведёт съеденное), нутриенты шкалами с зонами нехватки и словами (docs/11 §1),
+ * телосложение, «Сила снижена на …». Числа нутриентов — с 6-го уровня «Кулинарии»; Диетолог видит
  * сытость в процентах, запас и дневную норму нутриентов, расход и съеденное за день, мышечный потенциал. Границ пула,
  * скорости и адаптации обмена не видит никто. Высота по содержимому, строки переносятся по ширине окна.
  */
@@ -40,14 +41,27 @@ public class NutritionScreen extends Screen {
     /** Класс мышц по LMI / норме: слабые, норма, сильные, атлет (§8.1). */
     private static final String[] MUSCLE = {"weak", "normal", "strong", "athlete"};
 
-    /** Строка окна: значок (или null), текст, отступ после, полоска стадии −1…1 (NaN — без полоски). */
-    private record Row(String icon, Component text, int gapAfter, float bar) {
+    private static final int NUT_W = 96;
+
+    /**
+     * Строка окна: значок (или null), текст, отступ после, полоска стадии −1…1 и шкала нутриента 0…предел
+     * (NaN — без них).
+     */
+    private record Row(String icon, Component text, int gapAfter, float bar, float nut) {
         Row(String icon, Component text, int gapAfter) {
-            this(icon, text, gapAfter, Float.NaN);
+            this(icon, text, gapAfter, Float.NaN, Float.NaN);
+        }
+
+        Row(String icon, Component text, int gapAfter, float bar) {
+            this(icon, text, gapAfter, bar, Float.NaN);
         }
 
         Row gap(int g) {
-            return new Row(icon, text, g, bar);
+            return new Row(icon, text, g, bar, nut);
+        }
+
+        int sideW() {
+            return !Float.isNaN(nut) ? NUT_W + 6 : !Float.isNaN(bar) ? BAR_W + 6 : 0;
         }
     }
 
@@ -96,13 +110,17 @@ public class NutritionScreen extends Screen {
             boolean bal = true;
             double[] perDay = {s.proteinPerRpDay, s.fatPerRpDay, s.carbsPerRpDay, s.vitaminsPerRpDay};
             double[] perGram = {s.proteinPerGram, s.fatPerGram, s.carbsPerGram, s.vitaminsPerUnit};
+            int lvl = FoodTooltips.level();
             for (int i = 0; i < NutritionState.COUNT; i++) {
-                int z = NutritionState.zone(n[i], s.nutrientLow, s.balancedMin, s.balancedMax, s.nutrientHigh);
+                int z = s.nutrientZone(n[i]);
                 if (z != 2) bal = false;
                 String id = NutritionState.NUTRIENTS[i];
-                MutableComponent line = tr("label_" + id).withStyle(ChatFormatting.GRAY).append(": ")
-                        .append(tr("n_" + id + "_" + NutritionState.ZONES[z]).withStyle(ZONE_COLOR[z]));
-                out.add(new Row(ICONS[i], line, dietitian ? 1 : 5));
+                // Шкала с зонами нехватки (docs/11 §1); число — с 6-го уровня «Кулинарии» примерно, с 9-го и Диетологу точно.
+                MutableComponent label = tr("label_" + id).withStyle(ChatFormatting.GRAY);
+                if (lvl >= 9) label.append(Component.literal("  " + Math.round(n[i])).withStyle(ChatFormatting.LIGHT_PURPLE));
+                else if (lvl >= 6) label.append(Component.literal("  ≈" + Math.round(n[i] / 5) * 5).withStyle(ChatFormatting.GOLD));
+                out.add(new Row(ICONS[i], label, 0, Float.NaN, n[i]));
+                out.add(new Row(null, tr("n_" + id + "_" + NutritionState.ZONES[z]).withStyle(ZONE_COLOR[z]), dietitian ? 1 : 5));
                 if (dietitian) {
                     long need = Math.round(perDay[i] * FoodTooltips.dayShare(p.daySpent(), s) / perGram[i]);
                     out.add(new Row(null, tr("dietitian_norm_" + (i == NutritionState.VITAMINS ? "units" : "grams"), Math.round(n[i]),
@@ -185,7 +203,7 @@ public class NutritionScreen extends Screen {
         int contentH = 0;
         List<List<FormattedCharSequence>> split = new ArrayList<>();
         for (Row r : rows) {
-            var lines = font.split(r.text(), Float.isNaN(r.bar()) ? textW : textW - BAR_W - 6);
+            var lines = font.split(r.text(), textW - r.sideW());
             split.add(lines);
             contentH += Math.max(r.icon() != null ? 16 : 0, lines.size() * 10) + r.gapAfter();
         }
@@ -209,6 +227,7 @@ public class NutritionScreen extends Screen {
                 ty += 10;
             }
             if (!Float.isNaN(r.bar())) stageBar(g, l + w - PAD - BAR_W, y + 1, r.bar());
+            if (!Float.isNaN(r.nut())) nutrientBar(g, l + w - PAD - NUT_W, y + 5, r.nut());
             y += rowH + r.gapAfter();
         }
         super.render(g, mx, my, pt);
@@ -224,6 +243,27 @@ public class NutritionScreen extends Screen {
         else if (len > 0) g.fill(mid, y + 1, mid + len, y + 5, color);
         g.fill(mid, y, mid + 1, y + 6, 0xFFE0E0E0);
         g.renderOutline(x, y, BAR_W, 6, 0xC0303030);
+    }
+
+    /**
+     * Шкала нутриента 0…предел: красная зона — нехватка, жёлтая — скоро нехватка, черты на их границах. Заполнение —
+     * цветом зоны. Без чисел (числа — в подписи, по уровню).
+     */
+    private static void nutrientBar(GuiGraphics g, int x, int y, float v) {
+        Settings s = Settings.get();
+        double max = Math.max(1, s.nutrientMax);
+        int low = x + (int) Math.round(NUT_W * Math.min(1, s.nutrientLow / max));
+        int edge = x + (int) Math.round(NUT_W * Math.min(1, s.balancedMin / max));
+        g.fill(x, y, x + NUT_W, y + 6, 0xA0000000);
+        g.fill(x, y, low, y + 6, 0x60B03020);
+        g.fill(low, y, edge, y + 6, 0x50C0A030);
+        int len = (int) Math.round((NUT_W - 2) * Math.max(0, Math.min(1, v / max)));
+        int z = s.nutrientZone(v);
+        int color = z == 0 || z == 4 ? 0xFFC03828 : z == 1 || z == 3 ? 0xFFD0A030 : 0xFF58A858;
+        if (len > 0) g.fill(x + 1, y + 1, x + 1 + len, y + 5, color);
+        g.fill(low, y - 1, low + 1, y + 7, 0xFFE07060);
+        g.fill(edge, y - 1, edge + 1, y + 7, 0xFFE0C060);
+        g.renderOutline(x, y, NUT_W, 6, 0xC0303030);
     }
 
     @Override

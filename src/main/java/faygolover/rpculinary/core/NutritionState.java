@@ -84,6 +84,10 @@ public final class NutritionState {
     public double daySpent, dayEaten, dayLoad;
     /** Сглаженное изменение веса, кг за RP-сутки (слова тренда в окне K). */
     public double trend;
+    /** RP-часы с прошлого пересчёта веса ({@link Settings#weightStepRpHours}). */
+    public double weightClock;
+    /** Разовый переход 03.12 сделан: нутриенты не ниже нормы, болезни питания сняты (docs/11 §10). */
+    public boolean reset1203;
     /** RP-часов подряд: сытость на нуле; тело в истощении. */
     public double satZeroHours, exhaustHours;
     /** Сколько секунд игры подряд вода на нуле. */
@@ -164,6 +168,8 @@ public final class NutritionState {
         dayEaten = o.dayEaten;
         dayLoad = o.dayLoad;
         trend = o.trend;
+        weightClock = o.weightClock;
+        reset1203 = o.reset1203;
         satZeroHours = o.satZeroHours;
         exhaustHours = o.exhaustHours;
         dehydratedSeconds = o.dehydratedSeconds;

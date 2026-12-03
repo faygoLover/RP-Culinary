@@ -144,10 +144,12 @@ public final class Settings {
     public double poolMin = -2000;
     @Cfg(section = "energy", doc = "Пул калорий: нижняя и верхняя граница (запасаться впрок и копить долг без дна нельзя).")
     public double poolMax = 3000;
-    @Cfg(section = "energy", doc = "Мёртвая зона пула на идеальном весе: верх, низ (ккал). Между ними вес стоит.")
-    public double deadHigh0 = 900;
-    @Cfg(section = "energy", doc = "Мёртвая зона пула на идеальном весе: верх, низ (ккал). Между ними вес стоит.")
-    public double deadLow0 = -500;
+    @Cfg(section = "energy", doc = "Вес, стадии, аппетит, мышцы и истощение — от баланса последних RP-суток (съел − потратил), а не от пула калорий. false — пул, как до 03.12.")
+    public boolean weightFromDayBalance = true;
+    @Cfg(section = "energy", doc = "Мёртвая зона на идеальном весе: верх, низ (ккал; при балансе суток — ккал за сутки). Между ними вес стоит.")
+    public double deadHigh0 = 600;
+    @Cfg(section = "energy", doc = "Мёртвая зона на идеальном весе: верх, низ (ккал; при балансе суток — ккал за сутки). Между ними вес стоит.")
+    public double deadLow0 = -300;
     @Cfg(section = "energy", doc = "Верх мёртвой зоны не ниже, ккал.")
     public double deadHighMin = 200;
     @Cfg(section = "energy", doc = "Мёртвая зона: верх + это за кг сверх идеального веса; низ + за кг ниже «тонкого» веса и + за кг сверх идеального.")
@@ -166,6 +168,8 @@ public final class Settings {
     // ------------------------------------------------------------------ вес и тело (docs/08 §5, §7, §9)
     @Cfg(section = "weight", doc = "Один множитель скорости веса: набор и потеря жира и мышц. 2,5 = 3080 ккал на кг жира и 720 на кг мышц.")
     public double weightSpeed = 2.5;
+    @Cfg(section = "weight", doc = "Вес пересчитывается раз в столько RP-часов (0 — непрерывно).")
+    public double weightStepRpHours = 1;
     @Cfg(section = "weight", doc = "Сколько ккал в килограмме жира.")
     public double kcalPerKgFat = 7700;
     @Cfg(section = "weight", doc = "Сколько ккал в килограмме мышц.")
@@ -304,18 +308,20 @@ public final class Settings {
     public double carbsPerGram = 0.1;
     @Cfg(section = "nutrients", doc = "Запас за грамм белка, жира, углеводов и за единицу витаминов.")
     public double vitaminsPerUnit = 0.22;
-    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
-    public double proteinPerRpDay = 14;
-    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
-    public double fatPerRpDay = 17;
-    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
-    public double carbsPerRpDay = 26;
-    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины.")
-    public double vitaminsPerRpDay = 16;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины. 03.12: от «нормального дня» (два мясных блюда, хлеб или каша, овощное), docs/11 §8.")
+    public double proteinPerRpDay = 22;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины. 03.12: от «нормального дня» (два мясных блюда, хлеб или каша, овощное), docs/11 §8.")
+    public double fatPerRpDay = 15;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины. 03.12: от «нормального дня» (два мясных блюда, хлеб или каша, овощное), docs/11 §8.")
+    public double carbsPerRpDay = 24;
+    @Cfg(section = "nutrients", doc = "Трата запаса за RP-сутки при расходе 2000 ккал (растёт с расходом, с адаптацией обмена): белок, жиры, углеводы, витамины. 03.12: от «нормального дня» (два мясных блюда, хлеб или каша, овощное), docs/11 §8.")
+    public double vitaminsPerRpDay = 20;
     @Cfg(section = "nutrients", doc = "Предел запаса нутриента.")
     public double nutrientMax = 120;
     @Cfg(section = "nutrients", doc = "Запас нутриентов нового игрока.")
     public double nutrientStart = 60;
+    @Cfg(section = "nutrients", doc = "Последствия избытка нутриента (выше nutrient_high): камни от белка, давление и тошнота от жира, жир от углеводов, тяжесть, сонливость, советы и строки о переборе. false — шкала просто полная (решение 03.12).")
+    public boolean excessEffects = false;
     @Cfg(section = "nutrients", doc = "Нехватка (ниже), избыток (выше), баланс (все в полосе).")
     public double nutrientLow = 20;
     @Cfg(section = "nutrients", doc = "Нехватка (ниже), избыток (выше), баланс (все в полосе).")
@@ -592,6 +598,12 @@ public final class Settings {
     // ------------------------------------------------------------------ производные
 
     /** Сколько раз за RP-сутки пустеет шкала сытости на покое (N). */
+    /** Зона нутриента для текстов и шкал: без последствий избытка всё выше нормы — «норма». */
+    public int nutrientZone(double v) {
+        double hi = excessEffects ? nutrientHigh : Double.MAX_VALUE, bmax = excessEffects ? balancedMax : Double.MAX_VALUE;
+        return NutritionState.zone(v, nutrientLow, balancedMin, bmax, hi);
+    }
+
     public double barsPerRpDay() {
         return 24.0 / Math.max(1, fullBarRpHours);
     }

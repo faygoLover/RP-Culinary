@@ -17,6 +17,15 @@ class MetabolismTest {
         Settings s = new Settings();
         s.followRpDay = false;
         s.hoursPerRpDay = 3;
+        // Числа спецификации 08 — модель с пулом, как до упрощения 03.12 (docs/11); новая модель — CasualTest.
+        s.weightFromDayBalance = false;
+        s.weightStepRpHours = 0;
+        s.deadHigh0 = 900;
+        s.deadLow0 = -500;
+        s.proteinPerRpDay = 14;
+        s.fatPerRpDay = 17;
+        s.carbsPerRpDay = 26;
+        s.vitaminsPerRpDay = 16;
         return s;
     }
 
