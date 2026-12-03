@@ -1,0 +1,62 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "meat",
+ "seconds": 5,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "alexscaves:sulfur_dust"
+   },
+   "min": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:porkchop"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:bone_meal"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 5,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salt"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "alexscaves:slam",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "alexscaves"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "type": "farmersdelight:cooking",
+ "cookingtime": 200,
+ "experience": 1.0,
+ "ingredients": [
+  {
+   "item": "rpculinary:seasoned_mince"
+  },
+  {
+   "tag": "forge:pasta"
+  },
+  {
+   "item": "farmersdelight:tomato_sauce"
+  }
+ ],
+ "recipe_book_tab": "meals",
+ "result": {
+  "item": "farmersdelight:pasta_with_meatballs",
+  "count": 1
+ },
+ "container": {
+  "item": "minecraft:bowl"
+ },
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

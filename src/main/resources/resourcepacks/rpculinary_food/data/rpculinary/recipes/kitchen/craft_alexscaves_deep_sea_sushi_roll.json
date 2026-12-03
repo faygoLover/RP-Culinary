@@ -1,0 +1,69 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "fish",
+ "seconds": 6,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "alexscaves:tripodfish"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "item": "alexscaves:sea_pig"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "alexscaves:lanternfish"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:dried_kelp"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 5,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salt"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "alexscaves:deep_sea_sushi_roll",
+   "count": 2
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "alexscaves"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

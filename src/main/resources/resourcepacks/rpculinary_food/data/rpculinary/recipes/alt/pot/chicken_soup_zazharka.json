@@ -1,0 +1,37 @@
+{
+ "type": "farmersdelight:cooking",
+ "cookingtime": 200,
+ "experience": 1.0,
+ "ingredients": [
+  {
+   "tag": "forge:raw_chicken"
+  },
+  {
+   "item": "rpculinary:zazharka"
+  },
+  {
+   "item": "minecraft:potato"
+  },
+  {
+   "tag": "forge:salad_ingredients"
+  }
+ ],
+ "recipe_book_tab": "meals",
+ "result": {
+  "item": "farmersdelight:chicken_soup",
+  "count": 1
+ },
+ "container": {
+  "item": "minecraft:bowl"
+ },
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "salads",
+ "seconds": 5,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "minecraft:melon_slice"
+   },
+   "min": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:ice"
+   },
+   "min": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:stick"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:sugar_pack"
+   },
+   "min": 1,
+   "damage": 10,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:sugar"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "farmersdelight:melon_popsicle",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

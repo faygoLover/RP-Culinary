@@ -1,0 +1,55 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "baking",
+ "seconds": 4,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "camping:marshmallow"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:stick"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:sugar_pack"
+   },
+   "min": 1,
+   "damage": 10,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:sugar"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "camping:marshmallow_on_a_stick",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "camping"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

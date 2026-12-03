@@ -1,6 +1,6 @@
 # RP Culinary — карта
 
-Версия на момент написания: 1.0.0 (25.11.2026). Факты по классам, событиям, пакетам — `docs/INDEX.md`.
+Версия на момент написания: 1.1.0 (03.12.2026; упрощение и кухня — docs/11). Факты по классам, событиям, пакетам — `docs/INDEX.md`.
 
 ## 1. Что делает и чего не делает
 
@@ -50,6 +50,21 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 `onSmelted`) → стадия блюда и опыт по навыку (`core/Cooking`) → качество в NBT предмета. Состав блюда «что
 положил — то и получил»: `server/Provenance`. Техники по умению (без перка «нельзя»): `server/Techniques`.
 
+**Кухонный стол (1.1.0, docs/11 §9).** Стол и рецепты на сетке — RP Crafting (`rpcraft:grid`); наши рецепты стола —
+`tools/recipes_spec.py` (`kitchen_recipes`: тара, заготовки, копии холодных рецептов доски, миски и верстака) →
+датапак `rpculinary/recipes/kitchen/`. Готовое со стола приходит в `CookingService.onCrafted` с меткой
+`rpcraft_station` → `CookingService.kitchen`: масса от `rpcraft_amount` (вес в NBT), вид мяса из положенного
+(`Source.mix`), качество с добавками (`rpcraft_extras` × `kitchen_extra_level`). Состав блюда — как у любого
+рецепта (`NutritionTable` по `getIngredients`: обязательные части по минимуму, тара — её `as`). Книги для стола —
+тег `rpcraft:recipe_books` (поваренная по NBT `section`, личная по NBT `recipes`). Тара — `item/KitchenItems.Pack`
+(прочность = граммы).
+
+**Вес от баланса суток (1.1.0, docs/11 §3).** При `weight_from_day_balance` всё, что смотрело на пул (`deficit`,
+`surplus`, `exhausted`, адаптация, мышцы, вес), смотрит на `Metabolism.balance` = `dayEaten − daySpent`; вес
+пересчитывается раз в `weight_step_rp_hours` (`weightClock`), тренд — `Metabolism.heading` сразу после еды. Избыток
+нутриентов без последствий, пока `excess_effects` = false (`Conditions.EXCESS`, `Nutrients.high`, `Settings.nutrientZone`).
+Разовый переход при входе — `CulinaryService.reset1203` (флаг `reset_1203` в данных игрока).
+
 **Мясо.** туша Butchery → `server/Butchering` (разделка, добыча по навыку — `SkillYield`) → `server/Processing`
 (мясорубка, миска, колбаски; вид мяса `core/Source` идёт по всей цепочке) → блюдо. Подкраска — `client/MeatColors`.
 
@@ -78,7 +93,7 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 | `data` | правила из датапака: состав ингредиентов, вода в напитках | `NutritionRules`, `DrinkRules` |
 | `network` | пакеты | `Net` |
 | `client` | HUD, окно «Питание», подсказки, книги | `ClientSetup` |
-| `item` | поваренные книги, журналы и записи исследований | `CookbookItems`, `ResearchNotes` |
+| `item` | поваренные книги, журналы и записи исследований, тара и заготовки кухни | `CookbookItems`, `ResearchNotes`, `KitchenItems` |
 | `integration` | Legendary Survival Overhaul (жажда) | `Lso` (проверка), `LsoBridge` (классы LSO) |
 | `mixin` | чужие станции и стак по весу | по имени миксина |
 | `pack` | встроенный датапак «поверх всех модов» | `FoodPack` |
@@ -133,6 +148,9 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
 `serverconfig/rpculinary-server.toml` — по одному ключу на поле `Settings` с пометкой `@Cfg`; раздел и описание —
 из пометки. Вес 2.0 (24.11) заменил разделы `energy`, `hunger`, `weight`, `overfill` и добавил `satiety`,
 `body_effects` (таблица — `docs/08` §12). Описание в файле пишется с пробелом в начале и границы чисел −1e9…1e9.
+1.1.0 (03.12): новые `weight_from_day_balance`, `weight_step_rp_hours`, `excess_effects`, `kitchen_extra_level`,
+`kitchen_amount_max`; новые значения `dead_high0` 600, `dead_low0` −300, расход БЖУВ 22 / 15 / 24 / 20. На живом мире
+файл уже есть — значения туда приходят заплаткой сборки (docs/11 §5).
 Команды `/rpculinary speed` и `bar` меняют `consumptionSpeed` и `fullBarRpHours` на ходу через `CulinaryConfig.setDouble`.
 
 ## 8. Сеть

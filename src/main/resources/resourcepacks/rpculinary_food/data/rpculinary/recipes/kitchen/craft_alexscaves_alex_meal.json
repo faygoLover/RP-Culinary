@@ -1,0 +1,80 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "baking",
+ "seconds": 8,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "alexscaves:gingerbread_crumbs"
+   },
+   "min": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:baked_potato"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:carrot"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:honey_bottle"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:cooked_beef"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:bowl"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:sugar_pack"
+   },
+   "min": 1,
+   "damage": 10,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:sugar"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "alexscaves:alex_meal",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "alexscaves"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

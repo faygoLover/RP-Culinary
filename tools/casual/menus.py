@@ -1,6 +1,6 @@
 import csv, sys
 K = (0.2, 0.27, 0.1, 0.22)
-NEW = (25, 20, 100 / 3, 25)
+NEW = (22, 15, 24, 20)
 OLD = (14, 17, 26, 16)
 rows = {}
 for r in csv.reader(open(sys.argv[1], encoding='utf-8'), delimiter=';'):
@@ -30,7 +30,7 @@ MENUS = {
     'Паста + рис + салат + суп': ['farmersdelight:pasta_with_meatballs', 'farmersdelight:fried_rice', 'farmersdelight:mixed_salad',
                                   'farmersdelight:vegetable_soup', 'minecraft:bread'],
 }
-print('\nМеню за RP-сутки: ккал | Б Ж У В (новый расход 25 20 33 25, старый 14 17 26 16)')
+print('\nМеню за RP-сутки: ккал | Б Ж У В (новый расход 22 15 24 20, старый 14 17 26 16)')
 for name, items in MENUS.items():
     kc = sum(rows[i]['kcal'] for i in items)
     u = [sum(rows[i]['u'][k] for i in items) for k in range(4)]

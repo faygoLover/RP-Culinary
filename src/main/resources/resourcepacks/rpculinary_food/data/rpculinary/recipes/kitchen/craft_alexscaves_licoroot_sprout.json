@@ -1,0 +1,55 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "baking",
+ "seconds": 4,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "alexscaves:licoroot_vine"
+   },
+   "min": 3
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:sugar"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:sugar_pack"
+   },
+   "min": 1,
+   "damage": 10,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:sugar"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "alexscaves:licoroot_sprout",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "alexscaves"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

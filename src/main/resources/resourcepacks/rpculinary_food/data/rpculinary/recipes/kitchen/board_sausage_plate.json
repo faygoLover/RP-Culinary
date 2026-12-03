@@ -1,0 +1,60 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "meat",
+ "seconds": 4,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "butchery:cooked_sausage"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salad_ingredients"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 5,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salt"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "brewery:sausage",
+   "count": 4
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "brewery"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "butchery"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

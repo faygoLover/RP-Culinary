@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кулинария — рецепты</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Кулинария — рецепты</h1>
+  <p class="sub">Все рецепты еды сборки после правок 03.12. Калории: <b>живой сервер</b> → <b>после правок</b> за штуку.
+    Шкалы БЖУВ — сколько единиц даст штука (расход за RP-сутки: Б 22 · Ж 15 · У 24 · В 20).
+    На каждой карточке: <b>ок</b> или <b>поправить</b> и комментарий. Сохраняется само.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Поиск: блюдо или ингредиент">
+    <select id="st"><option value="">Все станции</option></select>
+    <span id="tabs"></span>
+    <span id="saved"></span>
+  </div>
+</header>
+<main id="list"></main>
+<script src="app.js"></script>
+</body>
+</html>

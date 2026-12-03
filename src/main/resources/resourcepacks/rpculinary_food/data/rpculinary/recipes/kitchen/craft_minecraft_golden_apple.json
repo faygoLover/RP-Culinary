@@ -1,0 +1,51 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "salads",
+ "seconds": 4,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "minecraft:gold_ingot"
+   },
+   "min": 8
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:apple"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:sugar_pack"
+   },
+   "min": 1,
+   "damage": 10,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:sugar"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:golden_apple",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

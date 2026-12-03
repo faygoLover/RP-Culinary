@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:smelting",
+ "ingredient": {
+  "item": "rpculinary:seasoned_mince"
+ },
+ "result": "farmersdelight:beef_patty",
+ "experience": 0.35,
+ "cookingtime": 200,
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

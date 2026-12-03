@@ -1,0 +1,56 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "fish",
+ "seconds": 4,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "farmersdelight:salmon_slice"
+   },
+   "min": 2,
+   "max": 4
+  },
+  {
+   "ingredient": {
+    "item": "farmersdelight:cooked_rice"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 5,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salt"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "farmersdelight:salmon_roll",
+   "count": 2
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

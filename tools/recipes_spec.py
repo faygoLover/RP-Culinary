@@ -12,6 +12,8 @@ def I(x):
 
 
 MINCES = ['farm_and_charm:minced_beef', 'butchery:raw_beef_mince', 'butchery:raw_lamb_mince']
+DISABLED = set()   # рецепты, убранные датапаком (их не копируем на кухонный стол)
+COLD = []          # холодные рецепты станций (доска, миска): (id, ингредиенты, результат, штук) — копия на кухонный стол
 BOARD = {}  # вход доски → [[предмет, штук, шанс], ...] — assets/rpculinary/board.json
 
 def generate(out, read_json, D):
@@ -23,6 +25,7 @@ def generate(out, read_json, D):
     STATION_MOD = {'refurbished_furniture:sweet_berry_jam_toast': 'refurbished_furniture'}
 
     def disable(rid, station='farmersdelight'):
+        DISABLED.add(rid)
         ns, path = rid.split(':', 1)
         # Свой рецепт мода убираем всегда; ванильный — только если стоит мод со станцией-заменой (иначе без еды останемся)
         cond = OFF if ns != 'minecraft' else [{'type': 'forge:not', 'value': {'type': 'forge:mod_loaded', 'modid': station}}]
@@ -67,6 +70,7 @@ def generate(out, read_json, D):
 
     # -------------------------------------------------- 2. бургеры и сэндвичи — доска Refurbished (сборка)
     def board(rid, ings, result, count=1):
+        COLD.append((f'board_{rid}', ings, result, count))
         rec(f'board/{rid}', {'type': 'refurbished_furniture:cutting_board_combining', 'count': count,
                              'ingredients': [I(x) for x in ings], 'result': result})
     SL = 'refurbished_furniture:bread_slice'
@@ -87,6 +91,7 @@ def generate(out, read_json, D):
 
     # -------------------------------------------------- 3. салаты — миска F&C
     def bowl(rid, ings, result, count=1):
+        COLD.append((f'bowl_{rid}', ings, result, count))
         rec(f'bowl/{rid}', {'type': 'farm_and_charm:crafting_bowl', 'ingredients': [I(x) for x in ings],
                             'result': {'item': result, 'count': count}})
     for it in ['farmersdelight:mixed_salad', 'farmersdelight:fruit_salad', 'farmersdelight:nether_salad', 'farmersdelight:pie_crust',
@@ -157,12 +162,12 @@ def generate(out, read_json, D):
     roast('roasted_mutton_chops', ['farmersdelight:mutton_chops', '#forge:crops/onion', '#forge:crops/tomato', 'farmersdelight:cooked_rice'], 'farmersdelight:roasted_mutton_chops')
 
     # -------------------------------------------------- 6. кастрюля FD: горячий шоколад, рагу AC/AM, праздничные блоки, консервы
-    def pot(rid, ings, result, container=None, count=1, time=200):
+    def pot(rid, ings, result, container=None, count=1, time=200, path='pot'):
         o = {'type': 'farmersdelight:cooking', 'cookingtime': time, 'experience': 1.0, 'ingredients': [I(x) for x in ings],
              'recipe_book_tab': 'meals', 'result': {'item': result, 'count': count}}
         if container:
             o['container'] = {'item': container}
-        rec(f'pot/{rid}', o)
+        rec(f'{path}/{rid}', o)
     for it in ['alexscaves:hot_chocolate_bottle', 'alexscaves:seething_stew', 'alexscaves:primordial_soup', 'alexsmobs:mosquito_repellent_stew',
                'farmersdelight:honey_glazed_ham_block', 'farmersdelight:shepherds_pie_block', 'farmersdelight:roast_chicken_block']:
         off_craft(it)
@@ -351,3 +356,153 @@ def generate(out, read_json, D):
                              'output': {'item': 'butchery:salt', 'count': 2}})
     rec('brewing/vodka', {'type': 'brewery:brewing', 'ingredients': [I('brewery:dried_wheat'), I('minecraft:potato'), I('farm_and_charm:yeast')],
                           'material': 'WOOD', 'result': {'item': 'sa_combat:vodka'}})
+
+    # -------------------------------------------------- 11. заготовки кухонного стола в горячем (docs/11 §9.3, 03.12)
+    # Папка alt/ — второй способ приготовить блюдо: состав блюда по ней не считается (NutritionTable), иначе «свой
+    # рецепт сначала» сделал бы жирнее всё рагу FD, а не только сваренное на зажарке.
+    Z, SM = 'rpculinary:zazharka', 'rpculinary:seasoned_mince'
+    pot('beef_stew_zazharka', ['#forge:raw_beef', Z, 'minecraft:potato'], 'farmersdelight:beef_stew', 'minecraft:bowl', path='alt/pot')
+    pot('vegetable_soup_zazharka', [Z, 'minecraft:potato', 'minecraft:beetroot', '#forge:salad_ingredients'], 'farmersdelight:vegetable_soup', 'minecraft:bowl', path='alt/pot')
+    pot('chicken_soup_zazharka', ['#forge:raw_chicken', Z, 'minecraft:potato', '#forge:salad_ingredients'], 'farmersdelight:chicken_soup', 'minecraft:bowl', path='alt/pot')
+    pot('pasta_meatballs_seasoned', [SM, '#forge:pasta', 'farmersdelight:tomato_sauce'], 'farmersdelight:pasta_with_meatballs', 'minecraft:bowl', path='alt/pot')
+    rec('alt/smelting/patty_seasoned', {'type': 'minecraft:smelting', 'ingredient': I(SM), 'result': 'farmersdelight:beef_patty',
+                                     'experience': 0.35, 'cookingtime': 200})
+
+    kitchen_recipes(rec, read_json, D)
+
+
+# ====================================================================== кухонный стол (docs/11 §9, решения 03.12)
+import csv as _csv, os as _os
+
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+SECTION = {'meat': 'meat', 'fish': 'fish', 'sweet': 'baking', 'grain': 'baking', 'dairy': 'baking', 'eggs': 'baking',
+           'vegetables': 'salads', 'fruit': 'salads', 'mushrooms': 'salads'}
+SAVORY = {'meat', 'fish', 'vegetables', 'mushrooms', 'eggs', 'grain', 'dairy'}
+MEATY = ('meat', 'beef', 'pork', 'mutton', 'chicken', 'fish', 'cod', 'salmon', 'mince', 'sausage', 'bacon', 'ham')
+SALT_PACK, SUGAR_PACK, FLOUR_PACK = 'rpculinary:salt_pack', 'rpculinary:sugar_pack', 'rpculinary:flour_pack'
+KITCHEN = []       # для галереи: (id, станция-источник, результат)
+
+
+def _food_cats():
+    cats = {}
+    p = _os.path.join(_HERE, '..', 'docs', 'reference', 'kbju_2026-11-29_after.csv')
+    for r in _csv.reader(open(p, encoding='utf-8'), delimiter=';'):
+        if r and not r[0].startswith('#'):
+            cats[r[0]] = r[11]
+    return cats
+
+
+def part(x, n=1, mx=None, optional=False, damage=0, as_=None, as_count=1):
+    ing = x if isinstance(x, (dict, list)) else I(x)
+    o = {'ingredient': ing, 'min': n}
+    if mx and mx > n:
+        o['max'] = mx
+    if damage:
+        o['damage'] = damage
+    if as_:
+        o['as'] = I(as_) if isinstance(as_, str) else as_
+        o['as_count'] = as_count
+    if optional:
+        o['optional'] = True
+    return o
+
+
+def kitchen(rec, rid, parts, results, book='', seconds=4, skill=0):
+    o = {'type': 'rpcraft:grid', 'station': 'kitchen', 'book': book, 'seconds': seconds, 'parts': parts,
+         'results': [{'item': r, 'count': n} for r, n in results]}
+    if skill:
+        o['skills'] = {'rpcore:cooking': skill}
+    rec(f'kitchen/{rid}', o)
+    KITCHEN.append((f'rpculinary:kitchen/{rid}', results[0][0]))
+
+
+def _ings(j):
+    """Ингредиенты рецепта верстака (с повторами), как JSON-элементы."""
+    if not isinstance(j, dict):
+        return None
+    if 'ingredients' in j:
+        return list(j['ingredients'])
+    if 'pattern' in j and 'key' in j:
+        out = []
+        for row in j['pattern']:
+            for ch in row:
+                if ch != ' ':
+                    out.append(j['key'].get(ch))
+        return out
+    return None
+
+
+def _key(x):
+    import json as _j
+    return _j.dumps(x, sort_keys=True)
+
+
+def _meaty(x):
+    t = _key(x).lower()
+    return any(w in t for w in MEATY)
+
+
+def mirror(rec, rid, ings, result, count, cat):
+    """Копия холодного рецепта на кухонный стол: одинаковое — одной частью, мясо и рыба — «от и до» (вдвое больше —
+    блюдо тяжелее), соль или сахар — по желанию (из пачки или россыпью)."""
+    groups = {}
+    order = []
+    for x in ings:
+        if x is None:
+            continue
+        x = I(x) if isinstance(x, str) else x
+        k = _key(x)
+        if k not in groups:
+            groups[k] = [x, 0]
+            order.append(k)
+        groups[k][1] += 1
+    if len(order) < 2 or sum(g[1] for g in groups.values()) > 25:
+        return
+    parts = []
+    for k in order:
+        x, n = groups[k]
+        parts.append(part(x, n, n * 2 if _meaty(x) else None))
+    if cat in SAVORY:
+        parts += [part(SALT_PACK, optional=True, damage=5), part('#forge:salt', optional=True)]
+    elif cat in ('sweet', 'fruit'):
+        parts += [part(SUGAR_PACK, optional=True, damage=10), part('minecraft:sugar', optional=True)]
+    kitchen(rec, rid, parts, [(result, count)], SECTION.get(cat, 'salads'), seconds=2 + len(order))
+
+
+def kitchen_recipes(rec, read_json, D):
+    cats = _food_cats()
+    # ---- тара: пачки из россыпи и обратно (решение 03.12: штука = столовая ложка 20 г)
+    kitchen(rec, 'sugar_pack', [part('minecraft:sugar', 50), part('minecraft:paper')], [(SUGAR_PACK, 1)], seconds=3)
+    kitchen(rec, 'salt_pack', [part('#forge:salt', 50), part('minecraft:paper')], [(SALT_PACK, 1)], seconds=3)
+    kitchen(rec, 'flour_pack', [part('#forge:flour', 20), part('minecraft:paper')], [(FLOUR_PACK, 1)], seconds=3)
+    kitchen(rec, 'sugar_from_pack', [part(SUGAR_PACK, damage=20, as_='minecraft:sugar')], [('minecraft:sugar', 1)], seconds=1)
+    kitchen(rec, 'salt_from_pack', [part(SALT_PACK, damage=20, as_='butchery:salt')], [('butchery:salt', 1)], seconds=1)
+    kitchen(rec, 'flour_from_pack', [part(FLOUR_PACK, damage=100, as_='farm_and_charm:flour')], [('farm_and_charm:flour', 1)], seconds=1)
+    # ---- заготовки
+    FAT = [I('butchery:animal_fat'), I('farm_and_charm:butter'), I('sa_combat:butter')]
+    kitchen(rec, 'zazharka', [part('#forge:crops/onion', 1, 2), part('minecraft:carrot', 1, 2), part(FAT),
+                              part(SALT_PACK, optional=True, damage=5)], [('rpculinary:zazharka', 2)], 'soups', seconds=6, skill=2)
+    kitchen(rec, 'seasoned_mince', [part('#rpculinary:mince', 2), part('#forge:crops/onion'),
+                                    part(SALT_PACK, damage=10), part('#forge:crops/garlic', optional=True)],
+            [('rpculinary:seasoned_mince', 2)], 'meat', seconds=6, skill=2)
+    # ---- холодное со станций (доска, миска) — и на столе
+    for rid, ings, result, count in COLD:
+        mirror(rec, rid, ings, result, count, cats.get(result, ''))
+    # ---- еда с верстака, что осталась на верстаке — и на столе («везде, где помещается»)
+    seen = set(r for _, _, r, _ in COLD)
+    for r in D['recipes']:
+        if r['type'] not in CRAFT or r['id'] in DISABLED:
+            continue
+        outs = [o for o in r['out'] if cats.get(o, '-') not in ('-', '')]
+        if not outs or outs[0] in seen:
+            continue
+        ns, path = r['id'].split(':', 1)
+        j = read_json(f'data/{ns}/recipes/{path}.json')
+        ings = _ings(j)
+        if not ings:
+            continue
+        res = j.get('result', {})
+        count = res.get('count', 1) if isinstance(res, dict) else 1
+        seen.add(outs[0])
+        mirror(rec, 'craft_' + r['id'].replace(':', '_').replace('/', '_'), ings, outs[0], count, cats.get(outs[0], ''))
+

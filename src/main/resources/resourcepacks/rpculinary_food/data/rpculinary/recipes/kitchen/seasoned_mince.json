@@ -1,0 +1,53 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "meat",
+ "seconds": 6,
+ "parts": [
+  {
+   "ingredient": {
+    "tag": "rpculinary:mince"
+   },
+   "min": 2
+  },
+  {
+   "ingredient": {
+    "tag": "forge:crops/onion"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 10
+  },
+  {
+   "ingredient": {
+    "tag": "forge:crops/garlic"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "rpculinary:seasoned_mince",
+   "count": 2
+  }
+ ],
+ "skills": {
+  "rpcore:cooking": 2
+ },
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

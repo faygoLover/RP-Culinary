@@ -4,7 +4,7 @@ from scipy.optimize import linprog
 path = sys.argv[1]
 K = (0.2, 0.27, 0.1, 0.22)          # ед. шкалы на г Б, Ж, У и на ед. витаминов
 OLD = (14, 17, 26, 16)
-NEW = (25, 20, 100 / 3, 25)
+NEW = (22, 15, 24, 20)
 rows = []
 for r in csv.reader(open(path, encoding='utf-8'), delimiter=';'):
     if not r or r[0].startswith('#'):
@@ -38,7 +38,7 @@ def lp(need, pool, label):
         print(f"   {x:5.2f} × {r['id']} ({r['kcal']:.0f} ккал)")
 
 lp(OLD, eat, 'Старый расход (14/17/26/16), любая еда')
-lp(NEW, eat, 'Новый расход (25/20/33/25), любая еда')
+lp(NEW, eat, 'Новый расход (22/15/24/20), любая еда')
 dishes = [r for r in eat if r['src'] == 'RECIPE']
 lp(NEW, dishes, 'Новый расход, только блюда по рецептам')
 

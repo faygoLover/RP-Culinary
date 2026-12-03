@@ -1,0 +1,34 @@
+{
+ "type": "farmersdelight:cooking",
+ "cookingtime": 200,
+ "experience": 1.0,
+ "ingredients": [
+  {
+   "tag": "forge:raw_beef"
+  },
+  {
+   "item": "rpculinary:zazharka"
+  },
+  {
+   "item": "minecraft:potato"
+  }
+ ],
+ "recipe_book_tab": "meals",
+ "result": {
+  "item": "farmersdelight:beef_stew",
+  "count": 1
+ },
+ "container": {
+  "item": "minecraft:bowl"
+ },
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "farmersdelight"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

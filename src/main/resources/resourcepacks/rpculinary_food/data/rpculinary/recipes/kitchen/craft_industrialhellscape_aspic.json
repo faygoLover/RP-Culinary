@@ -1,0 +1,68 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "fish",
+ "seconds": 6,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "industrialhellscape:inhell_haven_device"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:bone"
+   },
+   "min": 3
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:water_bucket"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:cooked_cod"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 5,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salt"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "industrialhellscape:aspic",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "industrialhellscape"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

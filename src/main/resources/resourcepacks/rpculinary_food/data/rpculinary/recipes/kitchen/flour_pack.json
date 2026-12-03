@@ -1,0 +1,36 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "",
+ "seconds": 3,
+ "parts": [
+  {
+   "ingredient": {
+    "tag": "forge:flour"
+   },
+   "min": 20
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:paper"
+   },
+   "min": 1
+  }
+ ],
+ "results": [
+  {
+   "item": "rpculinary:flour_pack",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}

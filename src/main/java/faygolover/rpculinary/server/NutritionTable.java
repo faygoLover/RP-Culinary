@@ -211,6 +211,7 @@ public final class NutritionTable {
         // полными есть «гибкие» с минимумом); при равенстве — первый по id.
         for (Recipe<?> r : recipes) {
             boolean ours = RpCulinary.MODID.equals(r.getId().getNamespace());
+            if (ours && r.getId().getPath().startsWith("alt/")) continue;  // второй способ (на заготовке): состав блюда — по основному
             List<Ingredient> ings = r.getIngredients().stream().filter(i -> !i.isEmpty()).toList();
             if (ings.isEmpty()) continue;
             int count = Math.max(1, r.getResultItem(access).getCount());

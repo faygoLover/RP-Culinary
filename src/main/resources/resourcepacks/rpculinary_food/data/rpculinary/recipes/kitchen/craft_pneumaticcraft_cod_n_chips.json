@@ -1,0 +1,62 @@
+{
+ "type": "rpcraft:grid",
+ "station": "kitchen",
+ "book": "fish",
+ "seconds": 5,
+ "parts": [
+  {
+   "ingredient": {
+    "item": "pneumaticcraft:chips"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:cooked_cod"
+   },
+   "min": 1,
+   "max": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:paper"
+   },
+   "min": 1
+  },
+  {
+   "ingredient": {
+    "item": "rpculinary:salt_pack"
+   },
+   "min": 1,
+   "damage": 5,
+   "optional": true
+  },
+  {
+   "ingredient": {
+    "tag": "forge:salt"
+   },
+   "min": 1,
+   "optional": true
+  }
+ ],
+ "results": [
+  {
+   "item": "pneumaticcraft:cod_n_chips",
+   "count": 1
+  }
+ ],
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "pneumaticcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpcraft"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "rpculinary"
+  }
+ ]
+}
