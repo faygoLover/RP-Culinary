@@ -674,8 +674,8 @@
    16
   ],
   "butchery:salt": [
-   100,
-   32
+   20,
+   64
   ],
   "butchery:slime_chunks": [
    250,
@@ -970,8 +970,8 @@
    32
   ],
   "mekanism:salt": [
-   100,
-   32
+   20,
+   64
   ],
   "minecraft:apple": [
    150,
@@ -1122,8 +1122,8 @@
    0
   ],
   "minecraft:sugar": [
-   100,
-   32
+   20,
+   64
   ],
   "minecraft:sugar_cane": [
    100,
@@ -1148,6 +1148,14 @@
   "minecraft:wheat": [
    100,
    32
+  ],
+  "pneumaticcraft:sourdough": [
+   500,
+   16
+  ],
+  "pneumaticcraft:sourdough_bread": [
+   450,
+   16
   ],
   "quark:ancient_fruit": [
    150,
@@ -1202,8 +1210,8 @@
    32
   ],
   "refurbished_furniture:sea_salt": [
-   100,
-   32
+   20,
+   64
   ],
   "sa_combat:butter": [
    100,
@@ -1218,8 +1226,8 @@
    0
   ],
   "soviet:misc/sugar": [
-   100,
-   32
+   20,
+   64
   ],
   "stardew_fishing:blazing_oarfish": [
    500,

@@ -51,6 +51,9 @@
       {
        "function": "minecraft:set_count",
        "count": 8
+      },
+      {
+       "function": "rpculinary:skill_yield"
       }
      ]
     }

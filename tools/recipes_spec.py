@@ -315,7 +315,7 @@ def generate(out, read_json, D):
     rec('smoking/smoked_ham', {'type': 'minecraft:smoking', 'ingredient': I('butchery:raw_ham'), 'result': 'farmersdelight:smoked_ham',
                                'experience': 0.35, 'cookingtime': 600})
     # Бульон из костей и обрезков (q:bones) — полуфабрикат для супов
-    pot('bone_broth_scraps', ['minecraft:bone', 'minecraft:bone', 'butchery:meat_scraps'], 'farmersdelight:bone_broth', 'minecraft:bowl')
+    pot('bone_broth_scraps', ['minecraft:bone', 'minecraft:bone', 'butchery:meat_scraps'], 'farmersdelight:bone_broth', 'minecraft:bowl', 4)  # 4 миски (Алекс 03.12)
     # Шкварки из жира (q:fat): жар — костёр, печь, коптильня
     for kind, t in (('campfire_cooking', 600), ('smelting', 200), ('smoking', 100)):
         rec(f'{kind}/crackling_from_fat', {'type': f'minecraft:{kind}', 'ingredient': I('butchery:animal_fat'), 'result': 'butchery:crackling',

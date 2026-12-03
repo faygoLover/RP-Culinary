@@ -1,0 +1,11 @@
+{
+  "items": [
+    "pneumaticcraft:sourdough_bread"
+  ],
+  "protein": 8.8,
+  "fat": 3.2,
+  "carbs": 49,
+  "vitamins": 2,
+  "category": "grain",
+  "per_grams": 100
+}

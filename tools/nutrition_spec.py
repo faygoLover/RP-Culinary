@@ -54,7 +54,7 @@ RULES = [
     # ---------------------------------------------------------------- зерно, сахар, орехи
     R('grain_wheat', ['minecraft:wheat'], 12.6, 1.5, 71, 2, 'grain'),
     R('grain_other', ['farm_and_charm:barley', 'farm_and_charm:oat', 'farmersdelight:rice'], 11, 2.5, 70, 3, 'grain'),
-    R('sugar', ['minecraft:sugar', 'soviet:misc/sugar'], 0, 0, 100, 0, 'sweet', w=100, stack=32),
+    R('sugar', ['minecraft:sugar', 'soviet:misc/sugar'], 0, 0, 100, 0, 'sweet', w=20, stack=64),  # штука = столовая ложка (Алекс 03.12)
     R('sugar_cane', ['minecraft:sugar_cane'], 0.4, 0, 13, 0, 'sweet', w=100, stack=0),
     R('cocoa', ['minecraft:cocoa_beans'], 13, 46, 28, 2, 'sweet'),
     R('nuts', ['alexscaves:pine_nuts'], 14, 68, 13, 2, 'grain'),
@@ -230,6 +230,9 @@ RULES = [
                      'herbalbrews:dried_black_tea', 'herbalbrews:dried_oolong_tea', 'herbalbrews:hibiscus', 'herbalbrews:lavender',
                      'farm_and_charm:nettle', 'farm_and_charm:ribwort'], 0, 0, 1, 2, per=None, exempt=True),
     R('yeast', ['farm_and_charm:yeast'], 40, 5, 40, 20, exempt=True),
+    # PneumaticCraft: закваска (тесто) и хлеб на закваске — без правила рецепт давал 1 ккал (аудит 03.12)
+    R('sourdough', ['pneumaticcraft:sourdough'], 7.5, 1.2, 45, 1, 'grain', w=500, stack=16),
+    R('sourdough_bread', ['pneumaticcraft:sourdough_bread'], 8.8, 3.2, 49, 2, 'grain', w=450, stack=16),
 ]
 
 # Не еда, хоть и съедается (тег rpculinary:not_food): калорий нет. Таблетки и шприцы с сытостью 0 — и так без калорий.

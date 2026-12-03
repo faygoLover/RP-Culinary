@@ -61,9 +61,11 @@ GROUPS = {
     (60, 16): ['minecraft:egg', 'minecraft:turtle_egg'],
     (1000, 8): ['farmersdelight:cabbage', 'farm_and_charm:lettuce'],
     (100, 32): ['farmersdelight:cabbage_leaf', 'minecraft:wheat', 'farm_and_charm:barley', 'farm_and_charm:oat', 'farmersdelight:rice',
-                'minecraft:sugar', 'butchery:salt', 'mekanism:salt', 'refurbished_furniture:sea_salt', 'farm_and_charm:butter', 'sa_combat:butter',
+                'farm_and_charm:butter', 'sa_combat:butter',
                 'minecraft:dried_kelp'],
     (10, 64): ['farm_and_charm:yeast'],
+    # Добавки: штука = столовая ложка 20 г (Алекс 03.12); пачки с остатком в граммах — предметы rpculinary:*_pack
+    (20, 64): ['minecraft:sugar', 'soviet:misc/sugar', 'butchery:salt', 'mekanism:salt', 'refurbished_furniture:sea_salt'],
     (3000, 4): ['minecraft:pumpkin', 'minecraft:melon'],
 }
 # Ключи словаря не повторять: второй такой же затирает первый (так до 29.11 пропали веса теста, сыра и хлеба)
