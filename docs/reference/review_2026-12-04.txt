@@ -1,0 +1,442 @@
+## 1. Еда без веса: 192 из 718 (укусы — только по сытости, стак не по весу, подсказка без веса)
+  candlelight:beef_wellington                      beef_wellington                RECIPE   2901 ккал  meat
+  survival_instinct:gallon_of_milk                 Галлон молока                  RULE     2415 ккал  dairy
+  sa_combat:peanut_butter                          Арахисовое масло               RULE     2142 ккал  grain
+  alexscaves:block_of_chocolate                    Шоколадный блок                RULE     2080 ккал  sweet
+  alexscaves:block_of_polished_chocolate           Полированный шоколадный блок   RECIPE   2080 ккал  sweet
+  alexscaves:block_of_chiseled_chocolate           Резной шоколадный блок         RECIPE   2080 ккал  sweet
+  alexscaves:chiseled_candy_cane_block             Резной леденцовый блок         RECIPE   1440 ккал  sweet
+  alexscaves:alex_meal                             Завтрак Alex'а                 RECIPE   1198 ккал  sweet
+  alexscaves:block_of_frosted_chocolate            Глазированный шоколадный блок  RECIPE   1160 ккал  sweet
+  alexscaves:frosted_gingerbread_door              Глазированная пряничная дверь  RECIPE   1156 ккал  sweet
+  alexscaves:caramel_apple                         Карамельное яблоко             RECIPE   1105 ккал  sweet
+  candlelight:mushroom_soup                        Грибной суп                    RECIPE    976 ккал  dairy
+  alexscaves:dough_block                           Блок теста                     RULE      974 ккал  grain
+  alexscaves:frosted_gingerbread_stairs            Глазированные пряничные ступен RECIPE    867 ккал  sweet
+  alexscaves:frosted_gingerbread_brick_stairs      Ступеньки из глазированного пр RECIPE    867 ккал  sweet
+  sa_combat:canned_spaghetti_bolognese_open        Открытая банка спагетти болонь RECIPE    810 ккал  meat
+  alexscaves:biome_treat                           Биомное лакомство              RECIPE    800 ккал  sweet
+  sa_combat:milk_box                               Коробка молока                 RECIPE    778 ккал  dairy
+  alexscaves:hot_chocolate_bottle                  Бутылочка горячего шоколада    RECIPE    774 ккал  sweet
+  pneumaticcraft:cod_n_chips                       Треска и Чипсы                 RECIPE    735 ккал  fish
+  alexscaves:large_peppermint                      Большой мятный леденец         RECIPE    720 ккал  sweet
+  sa_combat:hot_dog_rotten                         Гнилой хот-дог                 RULE      719 ккал  meat
+  sa_combat:big_burger_rotten                      Гнилой большой бургер          RULE      700 ккал  meat
+  alexscaves:sundae                                Сандей                         RECIPE    698 ккал  sweet
+  candlelight:roasted_lamb_with_lettuce            Запечённая баранина с салатом  RECIPE    695 ккал  meat
+  candlelight:pasta_with_bolognese                 Спагетти болоньезе             RECIPE    683 ккал  meat
+  alexscaves:gingerbread_door                      Пряничная дверь                RECIPE    656 ккал  sweet
+  alexscaves:gingerbarrel                          Пряничная бочка                RECIPE    656 ккал  sweet
+  farmersdelight:honey_glazed_ham                  Тарелка ветчины в медовой глаз RECIPE    653 ккал  meat
+  minecraft:milk_bucket                            Ведро молока                   RULE      644 ккал  dairy
+  alexscaves:candy_cane_block                      Леденцовый блок                RECIPE    640 ккал  sweet
+  survival_instinct:meat_can                       Мясные консервы                RECIPE    601 ккал  meat
+  alexscaves:frosted_gingerbread_block             Глазированный пряничный блок   RECIPE    578 ккал  sweet
+  alexscaves:frosted_gingerbread_wall              Глазированная пряничная ограда RECIPE    578 ккал  sweet
+  alexscaves:frosted_gingerbread_bricks            Глазированные пряничные кирпич RECIPE    578 ккал  sweet
+  alexscaves:frosted_gingerbread_brick_wall        Ограда из глазированного пряни RECIPE    578 ккал  sweet
+  scpo:pizza_fleshy                                Мясная пицца                   RULE      565 ккал  meat
+  candlelight:pork_ribs                            pork_ribs                      RECIPE    536 ккал  meat
+  sa_combat:brigadeiro                             Бригадейру                     RECIPE    507 ккал  dairy
+  alexscaves:vanilla_ice_cream                     Ванильное мороженое            RECIPE    504 ккал  sweet
+  alexscaves:chocolate_ice_cream                   Шоколадное мороженое           RECIPE    504 ккал  sweet
+  alexscaves:sweetberry_ice_cream                  Сладкоягодное мороженое        RECIPE    504 ккал  sweet
+  alexscaves:block_of_chocolate_frosting           Блок шоколадной глазури        RECIPE    500 ккал  sweet
+  alexscaves:gingerbread_stairs                    Пряничные ступеньки            RECIPE    492 ккал  sweet
+  alexscaves:gingerbread_brick_stairs              Ступеньки из пряничного кирпич RECIPE    492 ккал  sweet
+  sa_combat:cheese_burger_rotten                   Гнилой чизбургер               RULE      486 ккал  meat
+  alexscaves:stripped_candy_cane_block             Обтёсанный леденцовый блок     RULE      480 ккал  sweet
+  alexscaves:candy_cane_pole                       Леденцовый столб               RECIPE    480 ккал  sweet
+  farm_and_charm:potato_with_roast_meat            potato_with_roast_meat         RECIPE    479 ккал  meat
+  sa_combat:burger                                 Бургер                         RULE      420 ккал  meat
+  sa_combat:burger_rotten                          Гнилой бургер                  RULE      420 ккал  meat
+  sa_combat:burrito_rotten                         Гнилое буррито                 RULE      415 ккал  grain
+  alexscaves:sundrop                               Солнцесвет                     RECIPE    406 ккал  sweet
+  pneumaticcraft:chips                             Чипсы                          RULE      405 ккал  grain
+  survival_instinct:potato_chips                   Картофельные чипсы             RULE      405 ккал  grain
+  survival_instinct:cheese_chips                   Сырные чипсы                   RULE      405 ккал  grain
+  zombie_extreme:chips                             Чипсы                          RULE      405 ккал  grain
+  pneumaticcraft:salmon_tempura                    Лосось Темпура                 RULE      400 ккал  fish
+  csaugmentations:mead                             Синтетическая медовуха         RECIPE    400 ккал  sweet
+  scpo:baja_dile_can                               Банка мяса                     RULE      398 ккал  meat
+  survival_instinct:military_can                   Военные консервы               RULE      398 ккал  meat
+  superbwarfare:crust                              Корочка                        RULE      370 ккал  grain
+  alexsmobs:shrimp_fried_rice                      Рис с креветками               RULE      368 ккал  grain
+  candlelight:lasagne                              lasagne                        RECIPE    342 ккал  meat
+  alexscaves:gingerbread_block                     Пряничный блок                 RECIPE    328 ккал  sweet
+  alexscaves:gingerbread_wall                      Пряничная ограда               RECIPE    328 ккал  sweet
+  alexscaves:gingerbread_bricks                    Пряничные кирпичи              RECIPE    328 ккал  sweet
+  alexscaves:gingerbread_brick_wall                Ограда из пряничного кирпича   RECIPE    328 ккал  sweet
+  alexscaves:cake_layer                            Блок коржа                     RULE      324 ккал  sweet
+  survival_instinct:milk                           Молоко                         RULE      322 ккал  dairy
+  minecraft:honey_bottle                           Бутылочка мёда                 RULE      320 ккал  sweet
+  alexscaves:small_peppermint                      Маленький мятный леденец       RECIPE    320 ккал  sweet
+  alexscaves:sugar_glass                           Сахарное стекло                RECIPE    320 ккал  sweet
+  survival_instinct:bean_can                       Консервированная фасоль        RULE      318 ккал  vegetables
+  zombie_extreme:canned_beans                      Консервированные Бобы          RULE      318 ккал  vegetables
+  sa_combat:canned_fruit_beverage_open             Открытая банка фруктового напи RECIPE    307 ккал  vegetables
+  candlelight:bolognese                            Болоньезе                      RECIPE    295 ккал  meat
+  alexscaves:frosted_gingerbread_slab              Глазированная пряничная плита  RECIPE    289 ккал  sweet
+  alexscaves:frosted_gingerbread_brick_slab        Плита из глазированного прянич RECIPE    289 ккал  sweet
+  farmersdelight:gleaming_salad                    Миска блестящего салата        RECIPE    285 ккал  vegetables
+
+## 2. Укусы и сытость: подозрительное
+  alexscaves:block_of_chiseled_chocolate           Резной шоколадный блок         2080 ккал     0 г  укусов  7  + 83 %  — сытость 83 %
+  alexscaves:block_of_chocolate                    Шоколадный блок                2080 ккал     0 г  укусов  7  + 83 %  — сытость 83 %
+  alexscaves:block_of_polished_chocolate           Полированный шоколадный блок   2080 ккал     0 г  укусов  7  + 83 %  — сытость 83 %
+  alexscaves:pine_nuts                             Кедровые орехи                  360 ккал    50 г  укусов  1  +  6 %  — 1 укус на сытное, 720 ккал/100 г
+  alexscaves:serene_salad                          Салат спокойствия               367 ккал    63 г  укусов  1  +  7 %  — 1 укус на сытное
+  alexscaves:slam                                  Бутер                           633 ккал   250 г  укусов  1  + 18 %  — 1 укус на сытное
+  alexscaves:sundrop                               Солнцесвет                      406 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+  alexscaves:wafer_cookie_stairs                   Ступеньки из вафельного пече    391 ккал   165 г  укусов  1  + 11 %  — 1 укус на сытное
+  alexsmobs:shrimp_fried_rice                      Рис с креветками                368 ккал     0 г  укусов  1  + 15 %  — 1 укус на сытное
+  brewery:sausage                                  Колбаска                        679 ккал   175 г  укусов  1  + 15 %  — 1 укус на сытное
+  butchery:animal_fat                              Животный жир                   2045 ккал   250 г  укусов  3  + 37 %  — 818 ккал/100 г
+  butchery:cooked_bee_back_meat                    Сырое мясо спины пчелы          405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_beef_mince                       Приготовленный говяжий фарш     465 ккал   175 г  укусов  1  + 14 %  — 1 укус на сытное
+  butchery:cooked_camel_meat                       Приготовленное верблюжье мяс    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_cat_meat                         Приготовленное кошачье мясо     405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_chicken_leg                      Приготовленная куриная ножка    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_chuck_steak                      Приготовленный чак стейк        405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_creeper_steak                    Приготовленный стейк крипера    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_dolphin_meat                     Приготовленное дельфинье мяс    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_donkey_steak                     Приготовленный ослиный стейк    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_dragon_meat                      Драконье мясо                   405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_elder_guardian_meat              Приготовленное мясо древнего    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_enderman_steak                   Приготовленный стейк эндерме    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_evoker_meat                      Приготовленное мясо чаровник    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_fox_meat                         Приготовленное лисье мясо       405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_guardian_meat                    Приготовленное мясо стража      405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_ham                              Приготовленный окорок          3240 ккал  1400 г  укусов  8  +105 %  — сытость 105 %
+  butchery:cooked_hoglin_chunk                     Приготовленный кусок хоглина    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_horse_meat                       Приготовленное лошадиное мяс    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_lamb_mince                       Приготовленный ягненок фарш     507 ккал   175 г  укусов  1  + 14 %  — 1 укус на сытное
+  butchery:cooked_lamb_shoulder                    Приготовленная спинка ягненк    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_leg_of_lamb                      Приготовленная ножка ягненка    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_llama_steak                      Приготовленный ламный стейк     405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_mule_steak                       Приготовленный ослиный стейк    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_ocelot_meat                      Приготовленное мясо оцелота     405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_panda_steak                      Приготовленный панда стейк      405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_pillager_meat                    Приготовленное мясо грабител    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_polar_bear_meat                  Приготовленное мясо белого м    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_pork_belly                       Приготовленная свиная грудин    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_pork_shoulder                    Приготовленная свиная лопатк    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_ravager_meat                     Жареное мясо опустошителя       405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_rump_steak                       Приготовленный огузок           405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_shulker_meat                     Приготовленное мясо шалкера     405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_sniffer_steak                    Приготовленный стейк обнюхив    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_strider_meat                     Приготовленное мясо эндермен    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_turtle_meat                      Приготовленное черепаховое м    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_villager_steak                   Приготовленный стейк жителя     405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_vindicator_meat                  Приготовленное мясо опустоши    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_warden_meat                      Приготовленное мясо смотрите    405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cooked_witch_meat                       Приготовленное мясо ведьмы      405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:cooked_wolf_meat                        Приготовленное волчье мясо      405 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  butchery:cookedhumanmeat                         Приготовленное человеческое     405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:crackling                               Хрустящая шкура                 535 ккал   100 г  укусов  1  + 11 %  — 1 укус на сытное
+  butchery:raw_bee_back_meat                       Сырое мясо спины пчелы          405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_beef_mince                          Сырой говяжий фарш              465 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_camel_meat                          Сырое верблюжье мясо            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_cat_meat                            Сырое кошачье мясо              405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_chicken_leg                         Сырая куриная ножка             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_chuck_steak                         Сырой чак стейк                 405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_creeper_steak                       Сырой стейк крипера             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_dolphin_meat                        Сырое дельфинье мясо            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_donkey_steak                        Сырой ослиный стейк             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_dragon_meat                         Сырое драконье мясо             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_elder_guardian_meat                 Сырое мясо древнего стража      405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_enderman_steak                      Сырой стейк эндермена           405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_evoker_meat                         Сырое мясо чаровника            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_fox_meat                            Сырое лисье мясо                405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_guardian_meat                       Сырое мясо стража               405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_ham                                 Сырой окорок                   3240 ккал  2000 г  укусов 10  +125 %  — сытость 125 %
+  butchery:raw_hoglin_chunk                        Сырой кусок хоглина             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_horse_meat                          Сырое лошадиное мясо            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_lamb_mince                          Сырой ягненок фарш              507 ккал   250 г  укусов  1  + 17 %  — 1 укус на сытное
+  butchery:raw_lamb_shoulder                       Сырая спинка ягненка            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_leg_of_lamb                         Сырая ножка ягненка             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_llama_steak                         Сырой ламный стейк              405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_mule_steak                          Сырой ослиный стейк             405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_ocelot_meat                         Сырое мясо оцелота              405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_panda_steak                         Сырой панда стейк               405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_pillager_meat                       Сырое мясо грабителя            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_polar_bear_meat                     Сырое мясо белого медведя       405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_pork_belly                          Сырая свиная грудинка           405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_pork_shoulder                       Сырая свиная лопатка            405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_ravager_meat                        Сырое мясо опустошителя         405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_rump_steak                          Сырой огузок                    405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_shulker_meat                        Сырое мясо шалкера              405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_sniffer_steak                       Сырой стейк обнюхивателя        405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_strider_meat                        Сырое мясо эндермена лавы       405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_turtle_meat                         Сырое черепаховое мясо          405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_villager_steak                      Сырой стейк жителя              405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_vindicator_meat                     Сырое мясо опустошителя         405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_warden_meat                         Сырое мясо смотрителя           405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_witch_meat                          Сырое мясо ведьмы               405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:raw_wolf_meat                           Сырое волчье мясо               405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  butchery:rawhumanmeat                            Сырое человеческое мясо         405 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  candlelight:beef_wellington                      beef_wellington                2901 ккал     0 г  укусов  9  +116 %  — сытость 116 %
+  csaugmentations:mead                             Синтетическая медовуха          400 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+  farm_and_charm:bacon                             Бекон                           416 ккал   100 г  укусов  1  +  9 %  — 1 укус на сытное
+  farm_and_charm:bacon_with_eggs                   Яичница с беконом               577 ккал   140 г  укусов  1  + 12 %  — 1 укус на сытное
+  farm_and_charm:butter                            Масло                           733 ккал   100 г  укусов  1  + 13 %  — 1 укус на сытное, 733 ккал/100 г
+  farm_and_charm:minced_beef                       Фарш                            465 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  farm_and_charm:oat_pancake                       oat_pancake                     663 ккал   203 г  укусов  1  + 16 %  — 1 укус на сытное
+  farm_and_charm:stuffed_rabbit                    stuffed_rabbit                 2160 ккал  1600 г  укусов  8  + 94 %  — сытость 94 %
+  farmersdelight:bacon                             Сырой бекон                     416 ккал   100 г  укусов  1  +  9 %  — 1 укус на сытное
+  farmersdelight:bacon_and_eggs                    Яичница с беконом               499 ккал   130 г  укусов  1  + 11 %  — 1 укус на сытное
+  farmersdelight:beef_patty                        Говяжья котлета                 465 ккал   175 г  укусов  1  + 14 %  — 1 укус на сытное
+  farmersdelight:chicken_cuts                      Сырое куриное филе              380 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  farmersdelight:cooked_bacon                      Жареный бекон                   416 ккал    70 г  укусов  1  +  7 %  — 1 укус на сытное
+  farmersdelight:cooked_chicken_cuts               Жареное куриное филе            380 ккал   175 г  укусов  1  + 13 %  — 1 укус на сытное
+  farmersdelight:cooked_mutton_chops               Жареные бараньи отбивные        633 ккал   175 г  укусов  1  + 15 %  — 1 укус на сытное
+  farmersdelight:minced_beef                       Говяжий фарш                    465 ккал   250 г  укусов  1  + 16 %  — 1 укус на сытное
+  farmersdelight:mutton_chops                      Сырые бараньи отбивные          633 ккал   250 г  укусов  1  + 18 %  — 1 укус на сытное
+  farmersdelight:salmon_roll                       Ролл с лососем                  370 ккал   150 г  укусов  1  + 11 %  — 1 укус на сытное
+  farmersdelight:smoked_ham                        Копчёная ветчина               2688 ккал  1400 г  укусов  8  + 95 %  — сытость 95 %
+  farmersdelight:wheat_dough                       Пшеничное тесто                 376 ккал   120 г  укусов  1  +  9 %  — 1 укус на сытное
+  minecraft:beef                                   Сырая говядина                  524 ккал   250 г  укусов  1  + 17 %  — 1 укус на сытное
+  minecraft:bread                                  Хлеб                            376 ккал   120 г  укусов  1  +  9 %  — 1 укус на сытное
+  minecraft:cooked_beef                            Стейк                           524 ккал   175 г  укусов  1  + 14 %  — 1 укус на сытное
+  minecraft:cooked_mutton                          Жареная баранина                633 ккал   175 г  укусов  1  + 15 %  — 1 укус на сытное
+  minecraft:cooked_porkchop                        Жареная свинина                 633 ккал   175 г  укусов  1  + 15 %  — 1 укус на сытное
+  minecraft:cooked_salmon                          Жареный лосось                 3940 ккал  1400 г  укусов  9  +114 %  — сытость 114 %
+  minecraft:mutton                                 Сырая баранина                  633 ккал   250 г  укусов  1  + 18 %  — 1 укус на сытное
+  minecraft:porkchop                               Сырая свинина                   633 ккал   250 г  укусов  1  + 18 %  — 1 укус на сытное
+  minecraft:pumpkin                                Тыква                           927 ккал  3000 г  укусов 12  + 73 %  — 12 укусов
+  minecraft:rabbit                                 Сырая крольчатина              2028 ккал  1300 г  укусов  7  + 83 %  — сытость 83 %
+  minecraft:salmon                                 Сырой лосось                   3940 ккал  2000 г  укусов 11  +136 %  — сытость 136 %
+  pneumaticcraft:chips                             Чипсы                           405 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+  pneumaticcraft:salmon_tempura                    Лосось Темпура                  400 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+  refurbished_furniture:cheese_sandwich            Сэндвич с сыром                 473 ккал   140 г  укусов  1  + 12 %  — 1 укус на сытное
+  refurbished_furniture:cheese_toastie             Гренки с сыром                  473 ккал   140 г  укусов  1  + 12 %  — 1 укус на сытное
+  refurbished_furniture:meatlovers_pizza_slice     Кусок мясной пиццы              445 ккал   143 г  укусов  1  + 12 %  — 1 укус на сытное
+  rpculinary:zazharka                              Зажарка                         432 ккал   200 г  укусов  1  + 13 %  — 1 укус на сытное
+  sa_combat:burger                                 Бургер                          420 ккал     0 г  укусов  1  + 17 %  — 1 укус на сытное
+  sa_combat:burger_rotten                          Гнилой бургер                   420 ккал     0 г  укусов  1  + 17 %  — 1 укус на сытное
+  sa_combat:burrito_rotten                         Гнилое буррито                  415 ккал     0 г  укусов  1  + 17 %  — 1 укус на сытное
+  sa_combat:butter                                 Масло                           733 ккал   100 г  укусов  1  + 13 %  — 1 укус на сытное, 733 ккал/100 г
+  sa_combat:canned_tuna                            Консервированный тунец          493 ккал   250 г  укусов  1  + 17 %  — 1 укус на сытное
+  sa_combat:hot_dog                                Хот-дог                         730 ккал   218 г  укусов  1  + 18 %  — 1 укус на сытное
+  sa_combat:peanut_butter                          Арахисовое масло               2142 ккал     0 г  укусов  7  + 86 %  — сытость 86 %
+  sa_combat:raw_cheese_pastel                      Сырая пастель с сыром           770 ккал   220 г  укусов  1  + 18 %  — 1 укус на сытное
+  sa_combat:raw_wind_pastel                        Сырая воздушная пастель         654 ккал   187 г  укусов  1  + 15 %  — 1 укус на сытное
+  sa_combat:wind_pastel                            Воздушная пастель               654 ккал   187 г  укусов  1  + 15 %  — 1 укус на сытное
+  scpo:baja_dile_can                               Банка мяса                      398 ккал     0 г  укусов  1  + 17 %  — 1 укус на сытное
+  superbwarfare:crust                              Корочка                         370 ккал     0 г  укусов  1  + 15 %  — 1 укус на сытное
+  survival_instinct:cheese_chips                   Сырные чипсы                    405 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+  survival_instinct:gallon_of_milk                 Галлон молока                  2415 ккал     0 г  укусов  8  + 97 %  — сытость 97 %
+  survival_instinct:military_can                   Военные консервы                398 ккал     0 г  укусов  1  + 17 %  — 1 укус на сытное
+  survival_instinct:potato_chips                   Картофельные чипсы              405 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+  zombie_extreme:chips                             Чипсы                           405 ккал     0 г  укусов  1  + 16 %  — 1 укус на сытное
+
+## 3. Рецепт даёт по составу заметно не то, что пишет таблица (|разница| > 35 %; таблица считает по одному рецепту блюда)
+  Ломтик сырого лосося       farmersdelight:cutting/salmon                           по рецепту   1970  в таблице    197  (таблица по )
+  Ломтик жареного лосося     farmersdelight:cutting/cooked_salmon                    по рецепту   1970  в таблице    197  (таблица по farmersdelight:cooked_salmon_slice)
+  Ломтик жареной трески      farmersdelight:cutting/cooked_cod                       по рецепту    582  в таблице     78  (таблица по farmersdelight:cooked_cod_slice)
+  Ломтик сырой трески        farmersdelight:cutting/cod                              по рецепту    582  в таблице     78  (таблица по )
+  Голубцы                    farmersdelight:cooking/cabbage_rolls                    по рецепту    380  в таблице     56  (таблица по farmersdelight:cooking/cabbage_rolls)
+  Тушёная рыба               farmersdelight:cooking/fish_stew                        по рецепту   1290  в таблице    194  (таблица по farmersdelight:cooking/fish_stew)
+  Лист капусты               farmersdelight:integration/create/mixing/cabbage_slice_from_mixing по рецепту    146  в таблице     29  (таблица по )
+  Луковый суп                farmersdelight:cooking/onion_soup                       по рецепту   1942  в таблице    397  (таблица по farmersdelight:cooking/onion_soup)
+  Кальцоне                   rpculinary:stove/pizza_calzone                          по рецепту   3910  в таблице    888  (таблица по rpculinary:stove/pizza_calzone)
+  Пельмени                   farmersdelight:cooking/dumplings                        по рецепту    518  в таблице    162  (таблица по farmersdelight:cooking/dumplings)
+  Ломтик сырого лосося       farmersdelight:cutting/salmon_slice                     по рецепту    591  в таблице    197  (таблица по )
+  Ломтик сырой трески        farmersdelight:cutting/cod_slice                        по рецепту    232  в таблице     78  (таблица по )
+  Пончик                     rpculinary:roaster/donut                                по рецепту    625  в таблице    240  (таблица по )
+  Фаршированный картофель    rpculinary:kitchen/craft_farmersdelight_stuffed_potato  по рецепту   1407  в таблице    601  (таблица по rpculinary:kitchen/craft_farmersdelight_stuffed_potato)
+  Фаршированный картофель    farmersdelight:stuffed_potato                           по рецепту   1407  в таблице    601  (таблица по rpculinary:kitchen/craft_farmersdelight_stuffed_potato)
+  Пицца Бьянка               rpculinary:stove/pizza_bianca                           по рецепту   1314  в таблице    564  (таблица по rpculinary:stove/pizza_bianca)
+  Пицца пепперони            rpculinary:roaster/pizza_pepperoni                      по рецепту   3527  в таблице   1534  (таблица по rpculinary:roaster/pizza_pepperoni)
+  Жареная свинина            farmersdelight:cutting/smoked_ham                       по рецепту   1344  в таблице    633  (таблица по minecraft:cooked_porkchop)
+  Сырая паста                farmersdelight:cutting/tag_dough                        по рецепту    376  в таблице    189  (таблица по farmersdelight:cutting/tag_dough)
+  Жареное куриное филе       farmersdelight:cutting/cooked_chicken                   по рецепту    720  в таблице    380  (таблица по farmersdelight:cooked_chicken_cuts)
+  Сырое куриное филе         rpculinary:cutting/chicken_carcass                      по рецепту    720  в таблице    380  (таблица по )
+  Сырое куриное филе         farmersdelight:cutting/chicken                          по рецепту    720  в таблице    380  (таблица по )
+  Тушёная говядина           rpculinary:alt/pot/beef_stew_zazharka                   по рецепту   1195  в таблице    648  (таблица по farmersdelight:cooking/beef_stew)
+  Капуста                    farmersdelight:cabbage_from_leaves                      по рецепту     58  в таблице    293  (таблица по )
+  Тыква                      farmersdelight:pumpkin_from_slices                      по рецепту    184  в таблице    927  (таблица по )
+  Маршмеллоу                 rpculinary:kitchen/craft_camping_marshmallow            по рецепту     41  в таблице     24  (таблица по )
+  Маршмеллоу                 camping:marshmallow                                     по рецепту     41  в таблице     24  (таблица по )
+  Сырой лосось               rpculinary:cutting/salmon_whole                         по рецепту   1970  в таблице   1182  (таблица по )
+  Сырая свинина              farmersdelight:cutting/ham                              по рецепту   1035  в таблице    633  (таблица по )
+  Пицца с печеньем           rpculinary:stove/pizza_biscuit                          по рецепту    483  в таблице    296  (таблица по rpculinary:stove/pizza_biscuit)
+  Ролл с лососем             farmersdelight:salmon_roll                              по рецепту    568  в таблице    370  (таблица по rpculinary:kitchen/craft_farmersdelight_salmon_roll)
+  Квадратная пицца           rpculinary:roaster/pizza_square                         по рецепту   1109  в таблице    725  (таблица по rpculinary:roaster/pizza_square)
+  Сырой бекон                rpculinary:cutting/pork_belly                           по рецепту    202  в таблице    416  (таблица по )
+  Жареные бараньи отбивные   farmersdelight:cutting/cooked_mutton                    по рецепту    316  в таблице    633  (таблица по farmersdelight:cooked_mutton_chops)
+  Сырое куриное филе         farmersdelight:cutting/chicken_cuts                     по рецепту    202  в таблице    380  (таблица по )
+  Сырая баранина             rpculinary:cutting/lamb_ham                             по рецепту    868  в таблице    633  (таблица по )
+  Сырая свинина              rpculinary:cutting/raw_pork_shoulder                    по рецепту    405  в таблице    633  (таблица по )
+  Сырая свинина              rpculinary:cutting/raw_pork_leg                         по рецепту    405  в таблице    633  (таблица по )
+  Сырая баранина             rpculinary:cutting/raw_lamb_shoulder                    по рецепту    405  в таблице    633  (таблица по )
+
+## 4. Группы еды: по названию ждём одно, в таблице другое (проверить глазами)
+  alexscaves:cooked_trilocaris_tail                Жареный хвост трилокариса    группа fish       ждём grain (по «рис»)
+  alexscaves:cookie_block                          Блок печенья                 группа grain      ждём sweet (по «печенье»)
+  alexscaves:frosted_gingerbread_block             Глазированный пряничный блок группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_brick_slab        Плита из глазированного прян группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_brick_stairs      Ступеньки из глазированного  группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_brick_wall        Ограда из глазированного пря группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_bricks            Глазированные пряничные кирп группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_door              Глазированная пряничная двер группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_slab              Глазированная пряничная плит группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_stairs            Глазированные пряничные ступ группа sweet      ждём grain (по «хлеб»)
+  alexscaves:frosted_gingerbread_wall              Глазированная пряничная огра группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_block                     Пряничный блок               группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_brick_slab                Плита из пряничного кирпича  группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_brick_stairs              Ступеньки из пряничного кирп группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_brick_wall                Ограда из пряничного кирпича группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_bricks                    Пряничные кирпичи            группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_crumbs                    Пряничная крошка             группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_door                      Пряничная дверь              группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_slab                      Пряничная плита              группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_stairs                    Пряничные ступеньки          группа sweet      ждём grain (по «хлеб»)
+  alexscaves:gingerbread_wall                      Пряничная ограда             группа sweet      ждём grain (по «хлеб»)
+  alexscaves:serene_salad                          Салат спокойствия            группа grain      ждём vegetables (по «салат»)
+  alexscaves:sweetish_fish_blue                    Синяя сладкая рыбка          группа sweet      ждём fish (по «рыб»)
+  alexscaves:sweetish_fish_green                   Зелёная сладкая рыбка        группа sweet      ждём fish (по «рыб»)
+  alexscaves:sweetish_fish_pink                    Розовая сладкая рыбка        группа sweet      ждём fish (по «рыб»)
+  alexscaves:sweetish_fish_red                     Красная сладкая рыбка        группа sweet      ждём fish (по «рыб»)
+  alexscaves:sweetish_fish_yellow                  Жёлтая сладкая рыбка         группа sweet      ждём fish (по «рыб»)
+  alexscaves:trilocaris_tail                       Сырой хвост трилокариса      группа fish       ждём grain (по «рис»)
+  alexscaves:wafer_cookie_block                    Блок вафельного печенья      группа grain      ждём sweet (по «печенье»)
+  alexscaves:wafer_cookie_slab                     Плита из вафельного печенья  группа grain      ждём sweet (по «печенье»)
+  alexscaves:wafer_cookie_stairs                   Ступеньки из вафельного пече группа grain      ждём sweet (по «печенье»)
+  alexscaves:wafer_cookie_wall                     Ограда из вафельного печенья группа grain      ждём sweet (по «печенье»)
+  alexsmobs:kangaroo_meat                          Сырая кенгурятина            группа meat       ждём dairy (по «сыр»)
+  alexsmobs:moose_ribs                             Сырые лосиные рёбра          группа meat       ждём dairy (по «сыр»)
+  alexsmobs:raw_catfish                            Сырой сом                    группа fish       ждём dairy (по «сыр»)
+  butchery:cooked_bee_back_meat                    Сырое мясо спины пчелы       группа meat       ждём dairy (по «сыр»)
+  butchery:cooked_silverfish_chunks                Приготовленные куски чешуйни группа meat       ждём fish (по «рыб»)
+  butchery:enderman_intestines                     Сырые кишки эндермена        группа meat       ждём dairy (по «сыр»)
+  butchery:enderman_kidney                         Сырая почка эндермена        группа meat       ждём dairy (по «сыр»)
+  butchery:enderman_liver                          Сырая печень эндермена       группа meat       ждём dairy (по «сыр»)
+  butchery:enderman_lungs                          Сырые лёгкие эндермена       группа meat       ждём dairy (по «сыр»)
+  butchery:enderman_stomach                        Сырой желудок эндермена      группа meat       ждём dairy (по «сыр»)
+  butchery:raw_bat_meat                            Сырое мясо летучей мыши      группа meat       ждём dairy (по «сыр»)
+  butchery:raw_bee_back_meat                       Сырое мясо спины пчелы       группа meat       ждём dairy (по «сыр»)
+  butchery:raw_beef_mince                          Сырой говяжий фарш           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_blood_sausage                       Сырая кровяная колбаса       группа meat       ждём dairy (по «сыр»)
+  butchery:raw_blue_axolotl_fillet                 Сырое филе аксолотля         группа fish       ждём dairy (по «сыр»)
+  butchery:raw_brown_axolotl_fillet                Сырое филе аксолотля         группа fish       ждём dairy (по «сыр»)
+  butchery:raw_camel_meat                          Сырое верблюжье мясо         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_cat_meat                            Сырое кошачье мясо           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_cave_spider_leg                     Сырая ножка пещерного паука  группа meat       ждём dairy (по «сыр»)
+  butchery:raw_chicken_leg                         Сырая куриная ножка          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_chicken_wing                        Сырое куриное крыло          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_chuck_steak                         Сырой чак стейк              группа meat       ждём dairy (по «сыр»)
+  butchery:raw_cod_fillet                          Сырое филе трески            группа fish       ждём dairy (по «сыр»)
+  butchery:raw_creeper_leg                         Сырая ножка крипера          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_creeper_steak                       Сырой стейк крипера          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_cyan_axolotl_fillet                 Сырое филе аксолотля         группа fish       ждём dairy (по «сыр»)
+  butchery:raw_dolphin_meat                        Сырое дельфинье мясо         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_donkey_steak                        Сырой ослиный стейк          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_dragon_meat                         Сырое драконье мясо          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_elder_guardian_meat                 Сырое мясо древнего стража   группа meat       ждём dairy (по «сыр»)
+  butchery:raw_enderman_steak                      Сырой стейк эндермена        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_endermite_chunks                    Сырые куски эндермита        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_evoker_meat                         Сырое мясо чаровника         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_fox_meat                            Сырое лисье мясо             группа meat       ждём dairy (по «сыр»)
+  butchery:raw_gold_axolotl_fillet                 Сырое филе аксолотля         группа fish       ждём dairy (по «сыр»)
+  butchery:raw_gray_frog_leg                       Сырая серая лягушачья ножка  группа meat       ждём dairy (по «сыр»)
+  butchery:raw_green_frog_leg                      Сырая зелёная лягушачья ножк группа meat       ждём dairy (по «сыр»)
+  butchery:raw_guardian_meat                       Сырое мясо стража            группа meat       ждём dairy (по «сыр»)
+  butchery:raw_ham                                 Сырой окорок                 группа meat       ждём dairy (по «сыр»)
+  butchery:raw_hoglin_chunk                        Сырой кусок хоглина          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_horse_meat                          Сырое лошадиное мясо         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_lamb_loin                           Сырая поясница ягненка       группа meat       ждём dairy (по «сыр»)
+  butchery:raw_lamb_mince                          Сырой ягненок фарш           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_lamb_rib                            Сырое ребро ягненка          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_lamb_shoulder                       Сырая спинка ягненка         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_lamb_sirloin                        Сырая спинка ягненка         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_leg_of_lamb                         Сырая ножка ягненка          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_llama_steak                         Сырой ламный стейк           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_mule_steak                          Сырой ослиный стейк          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_ocelot_meat                         Сырое мясо оцелота           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_orange_frog_leg                     Сырая оранжевая лягушачья но группа meat       ждём dairy (по «сыр»)
+  butchery:raw_panda_steak                         Сырой панда стейк            группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pillager_meat                       Сырое мясо грабителя         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pink_axolotl_fillet                 Сырое филе аксолотля         группа fish       ждём dairy (по «сыр»)
+  butchery:raw_polar_bear_meat                     Сырое мясо белого медведя    группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pork_belly                          Сырая свиная грудинка        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pork_leg                            Сырая свиная ножка           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pork_loin                           Сырая свиная поясница        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pork_shoulder                       Сырая свиная лопатка         группа meat       ждём dairy (по «сыр»)
+  butchery:raw_pufferfish                          Сырой иглобрюх               группа fish       ждём dairy (по «сыр»)
+  butchery:raw_ravager_meat                        Сырое мясо опустошителя      группа meat       ждём dairy (по «сыр»)
+  butchery:raw_ribeye_steak                        Сырой рибай стейк            группа meat       ждём dairy (по «сыр»)
+  butchery:raw_rump_steak                          Сырой огузок                 группа meat       ждём dairy (по «сыр»)
+  butchery:raw_salmon                              Сырой лосось                 группа fish       ждём dairy (по «сыр»)
+  butchery:raw_sausage                             Сырая колбаса                группа meat       ждём dairy (по «сыр»)
+  butchery:raw_shulker_meat                        Сырое мясо шалкера           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_silverfish_chunks                   Сырые куски чешуйницы        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_sirloin_steak                       Сырой спинной стейк          группа meat       ждём dairy (по «сыр»)
+  butchery:raw_sniffer_steak                       Сырой стейк обнюхивателя     группа meat       ждём dairy (по «сыр»)
+  butchery:raw_spider_leg                          Сырая паучья ножка           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_strider_meat                        Сырое мясо эндермена лавы    группа meat       ждём dairy (по «сыр»)
+  butchery:raw_tbone_steak                         Сырой Т-костный стейк        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_turtle_meat                         Сырое черепаховое мясо       группа meat       ждём dairy (по «сыр»)
+  butchery:raw_villager_steak                      Сырой стейк жителя           группа meat       ждём dairy (по «сыр»)
+  butchery:raw_vindicator_meat                     Сырое мясо опустошителя      группа meat       ждём dairy (по «сыр»)
+  butchery:raw_warden_meat                         Сырое мясо смотрителя        группа meat       ждём dairy (по «сыр»)
+  butchery:raw_witch_meat                          Сырое мясо ведьмы            группа meat       ждём dairy (по «сыр»)
+  butchery:raw_wolf_meat                           Сырое волчье мясо            группа meat       ждём dairy (по «сыр»)
+  butchery:rawhumanmeat                            Сырое человеческое мясо      группа meat       ждём dairy (по «сыр»)
+  candlelight:chicken_alfredo                      Паста «Альфредо» с курицей   группа meat       ждём grain (по «паста»)
+  candlelight:chocolate_mousse                     Шоколадный мусс              группа dairy      ждём sweet (по «шоколад»)
+  candlelight:pasta_with_bolognese                 Спагетти болоньезе           группа meat       ждём grain (по «паста»)
+  candlelight:pasta_with_lettuce                   Паста с салатом латук        группа vegetables ждём grain (по «паста»)
+  candlelight:pasta_with_mozzarella                Спагетти с моцареллой        группа dairy      ждём grain (по «паста»)
+  candlelight:roasted_lamb_with_lettuce            Запечённая баранина с салато группа meat       ждём vegetables (по «салат»)
+  farm_and_charm:corn                              Кукуруза                     группа grain      ждём meat (по «кур»)
+  farm_and_charm:corn_grits                        Кукурузная каша              группа grain      ждём meat (по «кур»)
+  farm_and_charm:grandmothers_strawberry_cake      grandmothers_strawberry_cake группа grain      ждём sweet (по «торт»)
+  farm_and_charm:oat_pancake                       oat_pancake                  группа grain      ждём sweet (по «торт»)
+  farm_and_charm:pasta_with_onion_sauce            Лапша с луковым соусом       группа vegetables ждём grain (по «паста»)
+  farm_and_charm:raw_pasta                         Сырая лапша                  группа grain      ждём dairy (по «сыр»)
+  farmersdelight:bacon                             Сырой бекон                  группа meat       ждём dairy (по «сыр»)
+  farmersdelight:cake_slice                        Кусочек торта                группа dairy      ждём sweet (по «торт»)
+  farmersdelight:chicken_cuts                      Сырое куриное филе           группа meat       ждём dairy (по «сыр»)
+  farmersdelight:chocolate_pie_slice               Кусочек шоколадного пирога   группа dairy      ждём sweet (по «шоколад»)
+  farmersdelight:cod_slice                         Ломтик сырой трески          группа fish       ждём dairy (по «сыр»)
+  farmersdelight:fried_rice                        Жареный рис                  группа vegetables ждём grain (по «рис»)
+  farmersdelight:fruit_salad                       Фруктовый салат              группа fruit      ждём vegetables (по «салат»)
+  farmersdelight:mushroom_rice                     Рис с грибами                группа mushrooms  ждём grain (по «рис»)
+  farmersdelight:mutton_chops                      Сырые бараньи отбивные       группа meat       ждём dairy (по «сыр»)
+  farmersdelight:nether_salad                      Незерский салат              группа mushrooms  ждём vegetables (по «салат»)
+  farmersdelight:pasta_with_meatballs              Паста с фрикадельками        группа meat       ждём grain (по «паста»)
+  farmersdelight:pasta_with_mutton_chop            Паста с рубленой бараниной   группа meat       ждём grain (по «паста»)
+  farmersdelight:raw_pasta                         Сырая паста                  группа grain      ждём dairy (по «сыр»)
+  farmersdelight:salmon_slice                      Ломтик сырого лосося         группа fish       ждём dairy (по «сыр»)
+  farmersdelight:squid_ink_pasta                   Паста с чернилами спрута     группа fish       ждём grain (по «паста»)
+  farmersdelight:sweet_berry_cheesecake_slice      Кусочек чизкейка со сладкими группа dairy      ждём sweet (по «торт»)
+  farmersdelight:sweet_berry_cookie                Печенье со сладкими ягодами  группа grain      ждём sweet (по «печенье»)
+  minecraft:beef                                   Сырая говядина               группа meat       ждём dairy (по «сыр»)
+  minecraft:chicken                                Сырая курица                 группа meat       ждём dairy (по «сыр»)
+  minecraft:cod                                    Сырая треска                 группа fish       ждём dairy (по «сыр»)
+  minecraft:cookie                                 Печенье                      группа grain      ждём sweet (по «печенье»)
+  minecraft:mutton                                 Сырая баранина               группа meat       ждём dairy (по «сыр»)
+  minecraft:porkchop                               Сырая свинина                группа meat       ждём dairy (по «сыр»)
+  minecraft:rabbit                                 Сырая крольчатина            группа meat       ждём dairy (по «сыр»)
+  minecraft:salmon                                 Сырой лосось                 группа fish       ждём dairy (по «сыр»)
+  sa_combat:biscuit                                Печенье                      группа dairy      ждём sweet (по «печенье»)
+  sa_combat:canned_corn_open                       Открытая банка кукурузы      группа grain      ждём meat (по «кур»)
+  sa_combat:canned_evaporated_milk_open            Открытая банка концентрирова группа vegetables ждём dairy (по «молок»)
+  sa_combat:cheese_bread                           Сырный хлеб                  группа grain      ждём dairy (по «сыр»)
+  sa_combat:cheese_burger                          Чизбургер                    группа meat       ждём dairy (по «сыр»)
+  sa_combat:cheese_burger_rotten                   Гнилой чизбургер             группа meat       ждём dairy (по «сыр»)
+  sa_combat:raw_cheese_pastel                      Сырая пастель с сыром        группа grain      ждём dairy (по «сыр»)
+  sa_combat:raw_coxinha                            Сырая коксинья               группа meat       ждём dairy (по «сыр»)
+  sa_combat:raw_meat_pastel                        Сырая пастель с мясом        группа meat       ждём dairy (по «сыр»)
+  sa_combat:raw_wind_pastel                        Сырая воздушная пастель      группа grain      ждём dairy (по «сыр»)
+  scpo:pizza_biscuit                               Пицца с печеньем             группа grain      ждём sweet (по «печенье»)
+  scpo:pizza_cheese                                Сырная пицца                 группа vegetables ждём dairy (по «сыр»)
+  stardew_fishing:crystalline_snakehead            Кристальный змееголов        группа fish       ждём grain (по «рис»)
+  survival_instinct:cheese_chips                   Сырные чипсы                 группа grain      ждём dairy (по «сыр»)
+  survival_instinct:rice_cookie                    Рисовое печенье              группа grain      ждём sweet (по «печенье»)
+
+## 4б. Сколько еды в каждой группе: meat 287, sweet 131, vegetables 80, fish 80, grain 62, fruit 35, dairy 27, mushrooms 12, eggs 4
+  dairy: Ведро молока, Тыквенный пирог, Пицца Бьянка, Галлон молока, Молоко, Заготовка для пирога, Кусочек торта, Кусочек яблочного пиро, Кусочек чизкейка со сл, Кусочек шоколадного пи, Кусочек тыквенного пир, Крем из светящихся яго, Масло, Овсянка с клубникой, Грибной суп, Спагетти с моцареллой, Моцарелла, Шоколадный мусс, Сыр, Сэндвич с сыром, Гренки с сыром, Коробка молока, Вафли, Печенье, Бригадейру, Масло, Сыр
+  eggs: Яйцо, Варёное яйцо эму, Яичница, Сэндвич с яйцом
+  mushrooms: Коричневый гриб, Красный гриб, Багровый гриб, Искажённый гриб, Тушёные грибы, Загадочное рагу, Суп из обезьян, Гонгилидии, Незерский салат, Рис с грибами, Бурлящая похлёбка, Весперский суп

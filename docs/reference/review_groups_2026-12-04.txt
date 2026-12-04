@@ -1,0 +1,154 @@
+== Бургеры и сэндвичи (15)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   Тост                                 63    20       315     1           1       2%  grain       refurbished_furniture:toasting/toast
+   Тост                                 81     0         —     1           1       3%  grain       
+   Сэндвич с яйцом                     208   100       208     1           1       6%  eggs        rpculinary:board/egg_sandwich
+   Тост с вареньем из сладких ягод     255     0         —     1           1      10%  sweet       refurbished_furniture:combining/sweet_berry_j
+   Тост с вареньем из светящихся яг    255     0         —     1           1      10%  sweet       refurbished_furniture:combining/glow_berry_ja
+   Сэндвич с курицей                   328   400        82     2           4      16%  meat        rpculinary:board/chicken_sandwich
+   Бургер из кенгуру                   404   390       104     2           4      21%  meat        rpculinary:board/kangaroo_burger
+   Бургер                              420     0         —     1           1      17%  meat        
+   Сэндвич с сыром                     473   140       338     1           2      12%  dairy       refurbished_furniture:combining/cheese_sandwi
+   Гренки с сыром                      473   140       338     1           2      12%  dairy       refurbished_furniture:frying/cheese_toastie
+   Сэндвич с беконом                   602   360       167     2           4      20%  vegetables  rpculinary:board/bacon_sandwich
+   Гамбургер                           651   465       140     2           5      26%  meat        rpculinary:board/hamburger
+   Хот-дог                             730   218       335     1           3      18%  meat        rpculinary:board/hot_dog
+   Чизбургер                           914   415       220     2           5      29%  meat        rpculinary:board/cheese_burger
+   Большой бургер                     1349   490       275     3           5      38%  meat        rpculinary:board/big_burger
+== Пиццы (19)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   Кусок овощной пиццы                 188   118       159     1           2       7%  vegetables  refurbished_furniture:slicing/vegetable_pizza
+   Кусок пиццы                         266     0         —     1           1      11%  grain       
+   Пицца с печеньем                    296   230       129     1           3      11%  grain       rpculinary:stove/pizza_biscuit
+   Кусок мясной пиццы                  445   143       311     1           2      12%  meat        refurbished_furniture:slicing/meatlovers_pizz
+   Пицца Бьянка                        564   510       111     3           6      24%  dairy       rpculinary:stove/pizza_bianca
+   Мясная пицца                        565     0         —     2           2      23%  meat        
+   Пицца Маргарита                     565   610        93     3           7      26%  vegetables  rpculinary:roaster/pizza_margherita
+   Пицца с зелёным перцем              565   610        93     3           7      26%  vegetables  rpculinary:roaster/pizza_greenpepper
+   Пицца неаполитанская                597   760        79     4           8      30%  vegetables  rpculinary:roaster/pizza_neopolitan
+   Пицца оливки и лук                  599   660        91     3           7      28%  vegetables  rpculinary:roaster/pizza_olive_onion
+   Квадратная пицца                    725   670       108     3           7      31%  grain       rpculinary:roaster/pizza_square
+   Сырная пицца                        830   610       136     3           7      32%  vegetables  rpculinary:roaster/pizza_cheese
+   Кальцоне                            888   510       174     3           6      32%  meat        rpculinary:stove/pizza_calzone
+   Такос пицца                         891   960        93     4          10      42%  meat        rpculinary:roaster/pizza_taco
+   Гавайская пицца                     941   760       124     4           8      40%  meat        rpculinary:roaster/pizza_hawaiian
+   Шведская банановая пицца           1064   835       127     4           9      44%  meat        rpculinary:roaster/pizza_swedish
+   Бразильская пицца с курицей        1068   835       128     4           9      44%  meat        rpculinary:roaster/pizza_chicken
+   Пицца глубокого блюда              1484  1020       145     5          11      57%  meat        rpculinary:roaster/pizza_deepdish
+   Пицца пепперони                    1534   760       202     4           8      48%  meat        rpculinary:roaster/pizza_pepperoni
+== Супы (18)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   Томатный суп                         46     0         —     1           1       2%  vegetables  farm_and_charm:pot_cooking/tomato_soup
+   Томатный суп                        114     0         —     1           1       5%  vegetables  
+   Томатный суп                        143   320        45     2           4       9%  vegetables  farm_and_charm:pot_cooking/simple_tomato_soup
+   Картофельный суп                    179   300        60     2           3      10%  vegetables  farm_and_charm:pot_cooking/potato_soup
+   Первичный бульон                    194   250        78     1           3      13%  fish        rpculinary:pot/primordial_soup
+   Открытая банка грибного супа        197   500        39     2           5      14%  vegetables  rpculinary:kitchen/craft_sa_combat_canned_ope
+   Свекольный суп                      217   450        48     2           5      14%  vegetables  farmersdelight:cooking/beetroot_soup
+   Костный бульон                      243    63       386     1           1       5%  meat        rpculinary:pot/bone_broth_scraps
+   Открытая банка овощного супа        247   500        49     2           5      15%  vegetables  rpculinary:kitchen/craft_sa_combat_canned_ope
+   Куриный суп                         276   400        69     2           4      16%  meat        farmersdelight:cooking/chicken_soup
+   Консервированный Суп                285   550        52     3           6      17%  vegetables  rpculinary:pot/can_soup_ze
+   Овощной суп                         285   550        52     3           6      17%  vegetables  farmersdelight:cooking/vegetable_soup
+   Луковый суп                         317   460        69     2           5      17%  vegetables  farm_and_charm:pot_cooking/onion_soup
+   Луковый суп                         397   710        56     3           8      23%  vegetables  farmersdelight:cooking/onion_soup
+   Тыквенный суп                       572   600        95     3           6      26%  vegetables  farmersdelight:cooking/pumpkin_soup
+   Лапшичный суп                       644   340       189     2           4      21%  meat        farmersdelight:cooking/noodle_soup
+   Ячменный суп                        776   260       298     2           3      20%  grain       farm_and_charm:pot_cooking/barley_soup
+   Грибной суп                         976     0         —     3           3      39%  dairy       farm_and_charm:pot_cooking/mushroom_soup
+== Рагу и тушёное (11)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   Весперский суп                       74   183        40     1           2       6%  mushrooms   rpculinary:kitchen/craft_alexscaves_vesper_st
+   Тушёные грибы                        85   300        28     2           3       8%  mushrooms   rpculinary:cooking/mushroom_stew_brown
+   Загадочное рагу                      85     0         —     1           1       3%  mushrooms   
+   Бурлящая похлёбка                    85     0         —     1           1       3%  mushrooms   
+   Комаро отпугивающее рагу             94     0         —     1           1       4%  vegetables  
+   Тушёная рыба                        194   500        39     2           5      15%  fish        farmersdelight:cooking/fish_stew
+   Запечённая тушёная треска           308   460        67     2           5      18%  fish        farmersdelight:cooking/baked_cod_stew
+   Тушёный кролик                      616   700        88     3           7      32%  meat        farmersdelight:cooking/rabbit_stew
+   Консервированныя Говядина           648   550       118     3           6      28%  meat        rpculinary:pot/can_stew_ze
+   Тушёная говядина                    648   550       118     3           6      28%  meat        farmersdelight:cooking/beef_stew
+   Гуляш                               764   950        80     4          10      39%  meat        farm_and_charm:pot_cooking/goulash
+== Пироги и торты (12)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   grandmothers_strawberry_cake        148   115       129     1           2       6%  grain       farm_and_charm:stove/grandmothers_strawberry_
+   Кусочек торта                       173   119       145     1           2       6%  dairy       farmersdelight:cutting/cake
+   Кусочек тыквенного пирога           173   120       144     1           2       6%  dairy       farmersdelight:cutting/pumpkin_pie
+   Тарелка пастушьего пирога           186   263        71     2           3      10%  meat        serving:farmersdelight:shepherds_pie_block
+   Кекс                                200     0         —     1           1       8%  sweet       
+   Кусочек яблочного пирога            306   205       149     1           3      11%  dairy       farmersdelight:cutting/apple_pie
+   Блок коржа                          324     0         —     1           1      13%  sweet       
+   Кусочек чизкейка со сладкими яго    342   168       204     1           2      11%  dairy       farmersdelight:cutting/sweet_berry_cheesecake
+   Кусочек шоколадного пирога          374   268       140     2           3      14%  dairy       farmersdelight:cutting/chocolate_pie
+   oat_pancake                         663   203       327     1           3      16%  grain       farm_and_charm:roaster/oat_pancake
+   Тыквенный пирог                     693   480       144     2           5      25%  dairy       rpculinary:roaster/pumpkin_pie
+   Заготовка для пирога                966   500       193     2           5      30%  dairy       rpculinary:bowl/pie_crust
+== Паста и рис (18)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   Лапша с луковым соусом               56    95        59     1           1       3%  vegetables  farm_and_charm:stove/pasta_with_onion_sauce
+   Сырая лапша                          95    80       119     1           1       4%  grain       farm_and_charm:mincer/raw_pasta
+   Рисовое печенье                     127    45       282     1           1       3%  grain       rpculinary:stove/rice_cookie
+   Спагетти с моцареллой               148     0         —     1           1       6%  dairy       farm_and_charm:pot_cooking/pasta_with_mozzare
+   Сырая паста                         189   160       118     1           2       8%  grain       farmersdelight:cutting/tag_dough
+   Паста с чернилами спрута            204   330        62     2           4      13%  fish        farmersdelight:cooking/squid_ink_pasta
+   Овощная лапша                       261   530        49     3           6      16%  vegetables  farmersdelight:cooking/vegetable_noodles
+   Рис                                 347   100       347     1           1       8%  grain       
+   Варёный рис                         347   100       347     1           1       8%  grain       farmersdelight:cooking/cooked_rice
+   Рис с креветками                    368     0         —     1           1      15%  grain       
+   Паста с салатом латук               418   280       149     2           3      15%  vegetables  farm_and_charm:roaster/pasta_broccoli
+   Рис с грибами                       500   550        91     3           6      23%  mushrooms   rpculinary:cooking/mushroom_rice_brown
+   Жареный рис                         562   460       122     2           5      22%  vegetables  farmersdelight:cooking/fried_rice
+   Паста с фрикадельками               612   580       106     3           6      28%  meat        farmersdelight:cooking/pasta_with_meatballs
+   Лапшичный суп                       644   340       189     2           4      21%  meat        farmersdelight:cooking/noodle_soup
+   Спагетти болоньезе                  683     0         —     2           2      28%  meat        farm_and_charm:roaster/pasta_with_bolognese
+   Паста с рубленой бараниной          780   580       134     3           6      30%  meat        farmersdelight:cooking/pasta_with_mutton_chop
+   Открытая банка спагетти болоньез    810     0         —     3           3      33%  meat        rpculinary:kitchen/craft_sa_combat_canned_ope
+== Салаты (11)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   fresh_garden_salad                   68   206        33     1           3       5%  vegetables  farm_and_charm:crafting_bowl/fresh_garden_sal
+   Фермерский салат                     76   225        34     1           3       6%  vegetables  farm_and_charm:crafting_bowl/farmer_salad
+   Овощной салат                        90    91        99     1           1       4%  vegetables  farm_and_charm:crafting_bowl/salad
+   Незерский салат                      92   313        29     2           4       8%  mushrooms   rpculinary:bowl/nether_salad
+   Картофельный салат                  124   275        45     2           3       8%  vegetables  farm_and_charm:crafting_bowl/potato_salad
+   Смешанный салат                     140   413        34     2           5      11%  vegetables  rpculinary:bowl/mixed_salad
+   Фруктовый салат                     174   363        48     2           4      11%  fruit       rpculinary:bowl/fruit_salad
+   Салат из свёклы                     187   131       143     1           2       7%  vegetables  farm_and_charm:crafting_bowl/beetroot_salad
+   Миска блестящего салата             285     0         —     1           1      11%  vegetables  serving:farmersdelight:gleaming_salad_block
+   tomato_mozzarella_salad             332   263       126     2           3      13%  vegetables  farm_and_charm:crafting_bowl/tomato_mozzarell
+   Салат спокойствия                   367    63       583     1           1       7%  grain       rpculinary:kitchen/craft_alexscaves_serene_sa
+== Каши и выпечка (34)
+   блюдо                              ккал     г ккал/100г укусы (при 100 г)  сытость  группа      рецепт по таблице
+   Печенье со сладкими ягодами          32    28       114     1           1       1%  grain       rpculinary:stove/sweet_berry_cookie
+   Медовое печенье                      59     0         —     1           1       2%  sweet       rpculinary:stove/honey_cookie
+   Ломтик хлеба                         63    20       315     1           1       2%  grain       refurbished_furniture:slicing/bread_slice_fro
+   Печенье                              65    28       232     1           1       2%  grain       rpculinary:stove/cookie
+   Пряничная крошка                     82     0         —     1           1       3%  sweet       
+   Рисовое печенье                     127    45       282     1           1       3%  grain       rpculinary:stove/rice_cookie
+   Плита из вафельного печенья         130    55       236     1           1       4%  grain       alexscaves:wafer_cookie_slab
+   Пряничная плита                     164     0         —     1           1       7%  sweet       alexscaves:gingerbread_slab
+   Плита из пряничного кирпича         164     0         —     1           1       7%  sweet       alexscaves:gingerbread_brick_slab
+   farmers_bread                       189   160       118     1           2       8%  grain       farm_and_charm:stove/farmers_bread
+   Пончик                              240     0         —     1           1      10%  sweet       
+   Вафли                               257   370        69     2           4      14%  dairy       rpculinary:roaster/waffles
+   Ограда из вафельного печенья        261   110       237     1           2       7%  grain       alexscaves:wafer_cookie_wall
+   Печенье                             262   188       139     1           2      10%  dairy       rpculinary:stove/biscuit
+   Сырный хлеб                         283   160       177     1           2      10%  grain       rpculinary:stove/cheese_bread
+   Глазированная пряничная плита       289     0         —     1           1      12%  sweet       alexscaves:frosted_gingerbread_slab
+   Плита из глазированного прянично    289     0         —     1           1      12%  sweet       alexscaves:frosted_gingerbread_brick_slab
+   Пицца с печеньем                    296   230       129     1           3      11%  grain       rpculinary:stove/pizza_biscuit
+   Пряничная ограда                    328     0         —     1           1      13%  sweet       alexscaves:gingerbread_wall
+   Пряничные кирпичи                   328     0         —     1           1      13%  sweet       alexscaves:gingerbread_bricks
+   Ограда из пряничного кирпича        328     0         —     1           1      13%  sweet       alexscaves:gingerbread_brick_wall
+   Хлеб                                376   120       313     1           2       9%  grain       farmersdelight:bread_from_smelting
+   Ступеньки из вафельного печенья     391   165       237     1           2      11%  grain       alexscaves:wafer_cookie_stairs
+   Пряничные ступеньки                 492     0         —     2           2      20%  sweet       alexscaves:gingerbread_stairs
+   Ступеньки из пряничного кирпича     492     0         —     2           2      20%  sweet       alexscaves:gingerbread_brick_stairs
+   Глазированная пряничная ограда      578     0         —     2           2      23%  sweet       alexscaves:frosted_gingerbread_wall
+   Глазированные пряничные кирпичи     578     0         —     2           2      23%  sweet       alexscaves:frosted_gingerbread_bricks
+   Ограда из глазированного пряничн    578     0         —     2           2      23%  sweet       alexscaves:frosted_gingerbread_brick_wall
+   Пряничная дверь                     656     0         —     2           2      26%  sweet       alexscaves:gingerbread_door
+   oat_pancake                         663   203       327     1           3      16%  grain       farm_and_charm:roaster/oat_pancake
+   Глазированные пряничные ступеньк    867     0         —     3           3      35%  sweet       alexscaves:frosted_gingerbread_stairs
+   Ступеньки из глазированного прян    867     0         —     3           3      35%  sweet       alexscaves:frosted_gingerbread_brick_stairs
+   Глазированная пряничная дверь      1156     0         —     4           4      46%  sweet       alexscaves:frosted_gingerbread_door
+   Хлеб на сыворотке                  1170   450       260     3           5      32%  grain       
