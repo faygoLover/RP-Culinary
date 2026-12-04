@@ -50,6 +50,17 @@ public final class NutritionTable {
     private static final Map<Item, Food> CACHE = new HashMap<>();
     /** Вид еды (−1 — не считается). */
     private static final Map<Item, Integer> CATEGORY = new HashMap<>();
+    /** Все ингредиенты — одно и то же (одинаковый набор предметов). */
+    private static boolean sameAll(List<Ingredient> ings) {
+        ItemStack[] a = ings.get(0).getItems();
+        for (Ingredient i : ings) {
+            ItemStack[] b = i.getItems();
+            if (b.length != a.length) return false;
+            for (int k = 0; k < a.length; k++) if (b[k].getItem() != a[k].getItem()) return false;
+        }
+        return true;
+    }
+
     /** Откуда состав: датапак, рецепт, оценка по ванильной сытости (для {@code /rpculinary audit}). */
     public enum Source { RULE, RECIPE, ESTIMATE }
 
@@ -215,6 +226,11 @@ public final class NutritionTable {
             List<Ingredient> ings = r.getIngredients().stream().filter(i -> !i.isEmpty()).toList();
             if (ings.isEmpty()) continue;
             int count = Math.max(1, r.getResultItem(access).getCount());
+            // Пакетная готовка «N одинаковых → N» (Kaleidoscope: 9 говядины в кастрюле → 9 стейков) — та же жарка 1 → 1.
+            if (ings.size() > 1 && count == ings.size() && sameAll(ings)) {
+                ings = List.of(ings.get(0));
+                count = 1;
+            }
             boolean single = ings.size() == 1;
             Food sum = Food.ZERO, meat = Food.ZERO;
             double grams = 0, meatG = 0;

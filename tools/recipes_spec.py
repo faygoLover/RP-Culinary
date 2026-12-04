@@ -12,6 +12,9 @@ def I(x):
 
 
 MINCES = ['farm_and_charm:minced_beef', 'butchery:raw_beef_mince', 'butchery:raw_lamb_mince']
+# Кухонный стол и его рецепты (docs/11 §9). 04.12 Алекс: выпустить упрощение без стола, рецепты — после проверки в
+# галерее. False — рецепты стола, альтернативы на заготовках и рецепт самого стола (RP Crafting) выключены.
+KITCHEN_ON = False
 DISABLED = set()   # рецепты, убранные датапаком (их не копируем на кухонный стол)
 COLD = []          # холодные рецепты станций (доска, миска): (id, ингредиенты, результат, штук) — копия на кухонный стол
 BOARD = {}  # вход доски → [[предмет, штук, шанс], ...] — assets/rpculinary/board.json
@@ -357,6 +360,11 @@ def generate(out, read_json, D):
     rec('brewing/vodka', {'type': 'brewery:brewing', 'ingredients': [I('brewery:dried_wheat'), I('minecraft:potato'), I('farm_and_charm:yeast')],
                           'material': 'WOOD', 'result': {'item': 'sa_combat:vodka'}})
 
+    if not KITCHEN_ON:
+        # стол уже мог появиться у игроков (выпуск 04.12 06:13): блок остаётся, новый не скрафтить, рецептов на нём нет
+        out('rpcraft/recipes/kitchen_table.json', {'type': 'minecraft:crafting_shapeless', 'ingredients': [{'item': 'minecraft:barrier'}],
+                                                   'result': {'item': 'minecraft:barrier'}, 'conditions': OFF})
+        return
     # -------------------------------------------------- 11. заготовки кухонного стола в горячем (docs/11 §9.3, 03.12)
     # Папка alt/ — второй способ приготовить блюдо: состав блюда по ней не считается (NutritionTable), иначе «свой
     # рецепт сначала» сделал бы жирнее всё рагу FD, а не только сваренное на зажарке.
