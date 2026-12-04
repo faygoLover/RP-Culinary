@@ -50,6 +50,10 @@ public abstract class ButcheryGrinderMixin {
         ItemStack bundle = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("butchery", bloody ? "raw_blood_sausage" : "raw_sausage")));
         Source.copy(input, bundle);
         MeatFood.carryFlags(List.of(input), bundle);
+        if (bloody) {  // кровь из пакета Медицины — человечина (и порча) переходят на колбасу (запрос 03.12)
+            if (Source.marked(blood)) Source.add(bundle, Source.list(blood));
+            MeatFood.carrySpoiled(List.of(blood), bundle);
+        }
         if (!out.isEmpty() && (!ItemStack.isSameItemSameTags(out, bundle) || out.getCount() >= out.getMaxStackSize())) return;
         var pd = be.getPersistentData();
         int t = pd.getInt("rpculinary:grind") + 1;

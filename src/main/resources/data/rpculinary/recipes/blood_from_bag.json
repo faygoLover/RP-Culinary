@@ -1,0 +1,8 @@
+{
+  "conditions": [
+    {"type": "forge:mod_loaded", "modid": "rpmedicine"},
+    {"type": "forge:mod_loaded", "modid": "butchery"}
+  ],
+  "type": "rpculinary:blood_from_bag",
+  "category": "misc"
+}

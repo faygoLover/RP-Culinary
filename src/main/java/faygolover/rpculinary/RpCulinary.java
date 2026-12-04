@@ -80,6 +80,7 @@ public class RpCulinary {
         modBus.addListener(this::creativeTab);
         FoodPack.register(modBus);
         SkillYield.TYPES.register(modBus);
+        faygolover.rpculinary.server.BloodFromBagRecipe.SERIALIZERS.register(modBus);
 
         var bus = MinecraftForge.EVENT_BUS;
         bus.addListener(this::reloadListeners);
