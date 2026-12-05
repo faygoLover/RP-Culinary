@@ -3,23 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кулинария — рецепты</title>
+<title>Кулинария — еда</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Кулинария — рецепты</h1>
-  <p class="sub">Все рецепты еды сборки после правок 03.12. Калории: <b>живой сервер</b> → <b>после правок</b> за штуку.
-    Шкалы БЖУВ — сколько единиц даст штука (расход за RP-сутки: Б 22 · Ж 15 · У 24 · В 20).
-    На каждой карточке: <b>ок</b> или <b>поправить</b> и комментарий. Сохраняется само.</p>
+  <h1>Кулинария — еда</h1>
+  <p class="sub">Все 718 видов еды сборки, одна карточка на блюдо. Данные — сервер аудита (состав как в 1.2.1 на живом).
+    Калории за штуку: <b>до 1.0.1</b> → <b>сейчас</b>. Укусы: сейчас (укус 250 г) → если укус 100 г.
+    Рецепты блюда — внутри карточки. Отметка <b>ок</b> или <b>поправить</b> и комментарий, сохраняется само.</p>
+  <details id="about">
+    <summary>Сводка 04.12 и вопросы (docs/13)</summary>
+    <div id="problems"></div>
+    <div id="questions"></div>
+  </details>
   <div class="bar">
-    <input id="q" type="search" placeholder="Поиск: блюдо или ингредиент">
-    <select id="st"><option value="">Все станции</option></select>
-    <span id="tabs"></span>
+    <input id="q" type="search" placeholder="Поиск: блюдо, ингредиент, id">
+    <select id="grp"><option value="">Все группы</option></select>
+    <select id="mod"><option value="">Все моды</option></select>
+    <label class="chk"><input id="kitchen" type="checkbox"> рецепты стола</label>
     <span id="saved"></span>
   </div>
+  <div class="bar" id="tabs"></div>
 </header>
 <main id="list"></main>
+<div id="more"></div>
 <script src="app.js"></script>
 </body>
 </html>
