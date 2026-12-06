@@ -119,8 +119,9 @@ public final class Processing {
     /** Отнятая конечность: сначала на доску (на кости), выход — по части тела. Орган — сразу в мясорубку, ливерный фарш. */
     static final String LIMB = "rpmedicine:severed_limb", ORGAN = "rpmedicine:organ";
     private static final String HUMAN_STEAK = "butchery:raw_villager_steak";
-    private static final Map<String, List<Unit>> LIMB_PLANS = Map.of(
-            "arm", limbPlan(2), "leg", limbPlan(4), "foot", limbPlan(1));
+    /** Стейков с каждой части руки и ноги, от туловища к кисти и стопе (RP Medicine 0.18: отнимают и по частям). */
+    private static final List<String> ARM = List.of("upper_arm", "forearm", "hand"), LEG = List.of("thigh", "shin", "foot");
+    private static final int[] ARM_STEAKS = {1, 1, 0}, LEG_STEAKS = {2, 1, 1};
     /** Сколько фарша даёт орган, граммы (кратно порции 250 г). */
     private static final Map<String, Integer> ORGAN_GRAMS = Map.of("liver", 750, "lungs", 500, "brain", 500,
             "intestines", 500, "heart", 250, "kidneys", 250, "spleen", 250);
@@ -132,12 +133,23 @@ public final class Processing {
         return List.copyOf(out);
     }
 
-    /** План доски: по предмету, у конечности — по части тела ({@code Part}: right_arm, left_leg…). */
+    /** План доски: по предмету, у конечности — по отнятым частям ({@code Part} … {@code To}; старые right_arm, left_leg — целиком). */
     static List<Unit> planFor(ItemStack st) {
         String id = id(st.getItem());
         if (!LIMB.equals(id)) return plans().get(id);
-        String part = st.getTag() != null ? st.getTag().getString("Part") : "";
-        return LIMB_PLANS.get(part.endsWith("leg") ? "leg" : part.endsWith("foot") ? "foot" : "arm");
+        String from = st.getTag() != null ? segment(st.getTag().getString("Part")) : "";
+        String to = st.getTag() != null ? segment(st.getTag().getString("To")) : "";
+        boolean leg = LEG.contains(from) || from.equals("leg");
+        List<String> limb = leg ? LEG : ARM;
+        int a = Math.max(0, limb.indexOf(from)), b = limb.indexOf(to), steaks = 0;
+        if (b < a) b = 2;
+        for (int i = a; i <= b; i++) steaks += (leg ? LEG_STEAKS : ARM_STEAKS)[i];
+        return limbPlan(steaks);
+    }
+
+    /** {@code right_upper_arm} -> {@code upper_arm}. */
+    private static String segment(String part) {
+        return part.substring(part.indexOf('_') + 1);
     }
 
     /** Вес штуки для мясорубки: у органа — по органу, иначе по таблице весов. */

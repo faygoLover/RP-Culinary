@@ -141,7 +141,7 @@ RP-сутки, вода → `server/BodyEffects.step` (зоны переедан
   баланса, мышечный потенциал); шлёт `FoodEatenEvent`, `RpConsumeEvent`, `RpMoodEvent`.
 - Соседей по семейству не импортирует и не ищет отражением (до 0.9.3 так было с Psyche, Medicine, Perks).
 - RP Medicine — только по id и NBT (03.12): конечность `rpmedicine:severed_limb` на доске FD — человеческие стейки и
-  кость по части тела (`Processing.planFor`), орган `rpmedicine:organ` в мясорубке — ливерный фарш (`ORGAN_GRAMS`),
+  кость по отнятым частям (NBT `Part` и `To`, `Processing.planFor`), орган `rpmedicine:organ` в мясорубке — ливерный фарш (`ORGAN_GRAMS`),
   пакет крови + стеклянная бутылка — бутылка крови Butchery, пакет пустеет на 225 мл (`server/BloodFromBagRecipe`,
   рецепт `data/rpculinary/recipes/blood_from_bag.json`). Испорченное (`MeatFood.SPOILED`, у Медицины NBT `Spoiled`)
   переходит по цепочке (`MeatFood.carrySpoiled`, `Source.copy`) и при еде даёт группу «Испорченное».
